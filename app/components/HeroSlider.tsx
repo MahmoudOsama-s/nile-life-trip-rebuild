@@ -35,9 +35,9 @@ export default function HeroSlider({ slides }: { slides: Slide[] }) {
         <Image key={slide.id} src={slide.image} alt={slide.title ?? "Nile Life Trip"} fill priority className="object-cover" />
       )}
       <div className="absolute inset-0 bg-gradient-to-r from-nile/90 via-nile/60 to-nile/20" />
-      <div className="relative mx-auto flex h-full max-w-5xl flex-col justify-center px-16 pt-20 text-sand md:px-20">
+      <div className="relative mx-auto flex h-full max-w-6xl flex-col items-start justify-center px-6 pt-16 text-left text-sand md:px-10">
         <p className="mb-3 inline-block w-fit rounded-full border border-white/30 bg-white/10 px-4 py-1 text-sm backdrop-blur-md">Day tours in Cairo, Giza and Alexandria</p>
-        <h1 className="text-4xl font-bold md:text-6xl">{slide.title}</h1>
+        <h1 className="max-w-3xl text-4xl font-bold md:text-6xl">{slide.title}</h1>
         <p className="mt-4 max-w-xl text-lg">{slide.subtitle}</p>
         <div className="mt-8 flex flex-wrap gap-4">
           <Link href="/tours" className="rounded-full bg-gold px-6 py-3 font-bold text-nile">Browse Tours</Link>
