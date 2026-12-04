@@ -36,7 +36,7 @@ export default function TourCard({
       <div className="absolute inset-0 bg-gradient-to-t from-nile/95 via-nile/30 to-transparent" />
       <span className="absolute left-4 top-4 rounded-full bg-nile/85 px-3 py-1 text-xs font-bold text-sand backdrop-blur-md">{city}</span>
       {topRated && (
-        <span className="absolute right-4 top-4 rounded-full bg-gold px-3 py-1 text-xs font-bold text-nile">★ {rating} Top rated</span>
+        <span className="absolute right-4 top-4 whitespace-nowrap rounded-full bg-gold px-3 py-1 text-xs font-bold text-nile">★ {rating} Top rated</span>
       )}
       <div className="absolute inset-x-0 bottom-0 p-5">
         <div className="rounded-2xl border border-white/30 bg-white/15 p-4 backdrop-blur-md">
@@ -51,12 +51,12 @@ export default function TourCard({
               href={`https://wa.me/201060576267?text=${encodeURIComponent(`Hello Nile Life Trip, I want to book: ${title} - $${price}`)}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-full bg-gold px-4 py-2 text-sm font-bold text-nile"
+              className="flex-1 whitespace-nowrap rounded-full bg-gold px-3 py-2 text-center text-sm font-bold text-nile"
             >
               WhatsApp
             </a>
-            <Link href={`/tours/${slug}`} className="rounded-full border border-white/50 bg-white/15 px-4 py-2 text-sm font-bold text-white backdrop-blur-md">
-              View Details →
+            <Link href={`/tours/${slug}`} className="flex-1 whitespace-nowrap rounded-full border border-white/50 bg-white/15 px-3 py-2 text-center text-sm font-bold text-white backdrop-blur-md">
+              Details →
             </Link>
           </div>
         </div>
