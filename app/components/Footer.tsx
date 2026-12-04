@@ -6,11 +6,11 @@ export default function Footer() {
     <footer className="relative overflow-hidden">
       <Image src="/nile-cruise-sunset.webp" alt="Nile sunset" fill className="object-cover" />
       <div className="absolute inset-0 bg-nile/85" />
-      <div className="relative mx-auto grid max-w-6xl gap-6 p-10 md:grid-cols-4">
+      <div className="relative mx-auto grid max-w-6xl gap-6 p-10 md:grid-cols-[1.2fr_0.9fr_1fr_1.3fr]">
         <div className="space-y-4 rounded-3xl border border-white/30 bg-white/15 p-6 backdrop-blur-md">
           <Image src="/logo-light.svg" alt="Nile Life Trip" width={180} height={34} className="h-9 w-auto" />
           <p className="text-sand/90">See Egypt in One Perfect Day — private day tours in Cairo, Giza and Alexandria, plus Nile dinner cruises.</p>
-          <a href="https://wa.me/201060576267" target="_blank" rel="noopener noreferrer" className="inline-block rounded-full bg-gold px-5 py-2 font-bold text-nile">Chat on WhatsApp</a>
+          <a href="https://wa.me/201060576267" target="_blank" rel="noopener noreferrer" className="inline-block whitespace-nowrap rounded-full bg-gold px-5 py-2 font-bold text-nile">Chat on WhatsApp</a>
         </div>
         <div className="space-y-3 rounded-3xl border border-white/30 bg-white/15 p-6 backdrop-blur-md">
           <h3 className="font-bold text-gold">Explore</h3>
@@ -34,9 +34,9 @@ export default function Footer() {
         <div className="space-y-3 rounded-3xl border border-white/30 bg-white/15 p-6 backdrop-blur-md">
           <h3 className="font-bold text-gold">Contact</h3>
           <ul className="space-y-2 text-sand/90">
-            <li>Cairo, Giza and Alexandria, Egypt</li>
-            <li>WhatsApp: +20 106 057 6267</li>
-            <li>Every day, 9:00 AM – 10:00 PM</li>
+            <li>Cairo, Giza &amp; Alexandria</li>
+            <li className="whitespace-nowrap">WhatsApp +20 106 057 6267</li>
+            <li className="whitespace-nowrap">Daily, 9:00 AM – 10:00 PM</li>
           </ul>
         </div>
       </div>
