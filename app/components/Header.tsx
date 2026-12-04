@@ -5,8 +5,18 @@ import { usePathname } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 
+const LINKS = [
+  { href: "/", label: "Home" },
+  { href: "/tours", label: "Tours" },
+  { href: "/cruises", label: "Cruises" },
+  { href: "/blog", label: "Blog" },
+  { href: "/contact", label: "Contact" },
+  { href: "/about", label: "About" },
+];
+
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
   const pathname = usePathname();
   useEffect(() => {
     function onScroll() { setScrolled(window.scrollY > 40); }
@@ -14,23 +24,36 @@ export default function Header() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-  const solid = scrolled || pathname !== "/";
+  useEffect(() => { setOpen(false); }, [pathname]);
+  const solid = scrolled || pathname !== "/" || open;
   return (
-    <header className={`fixed inset-x-0 top-0 z-50 text-sand transition-all duration-300 ${solid ? "border-b border-white/10 bg-nile/90 shadow-lg backdrop-blur-md" : "bg-transparent"}`}>
+    <header className={`fixed inset-x-0 top-0 z-50 text-sand transition-all duration-300 ${solid ? "border-b border-white/10 bg-nile/95 shadow-lg backdrop-blur-md" : "bg-transparent"}`}>
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-3">
         <Link href="/" className="flex items-center">
           <Image src="/logo-light.svg" alt="Nile Life Trip" width={180} height={34} className="h-9 w-auto" priority />
         </Link>
-        <nav className="flex items-center gap-1 md:gap-2">
-          <Link href="/" className="rounded-full px-3 py-2 hover:bg-white/10 hover:text-gold">Home</Link>
-          <Link href="/tours" className="rounded-full px-3 py-2 hover:bg-white/10 hover:text-gold">Tours</Link>
-          <Link href="/cruises" className="rounded-full px-3 py-2 hover:bg-white/10 hover:text-gold">Cruises</Link>
-          <Link href="/blog" className="rounded-full px-3 py-2 hover:bg-white/10 hover:text-gold">Blog</Link>
-          <Link href="/contact" className="rounded-full px-3 py-2 hover:bg-white/10 hover:text-gold">Contact</Link>
-          <Link href="/about" className="rounded-full px-3 py-2 hover:bg-white/10 hover:text-gold">About</Link>
+        <nav className="hidden items-center gap-1 md:flex md:gap-2">
+          {LINKS.map((link) => (
+            <Link key={link.href} href={link.href} className="rounded-full px-3 py-2 hover:bg-white/10 hover:text-gold">{link.label}</Link>
+          ))}
         </nav>
         <a href="https://wa.me/201060576267" target="_blank" rel="noopener noreferrer" className="hidden rounded-full bg-gold px-4 py-2 font-bold text-nile md:inline-block">WhatsApp</a>
+        <button onClick={() => setOpen(!open)} aria-label="Menu" aria-expanded={open} className="flex h-11 w-11 flex-col items-center justify-center gap-1.5 rounded-full border border-white/30 bg-nile/60 backdrop-blur-md md:hidden">
+          <span className={`h-0.5 w-6 bg-sand transition-all ${open ? "translate-y-2 rotate-45" : ""}`} />
+          <span className={`h-0.5 w-6 bg-sand transition-all ${open ? "opacity-0" : ""}`} />
+          <span className={`h-0.5 w-6 bg-sand transition-all ${open ? "-translate-y-2 -rotate-45" : ""}`} />
+        </button>
       </div>
+      {open && (
+        <nav className="border-t border-white/10 bg-nile/95 px-6 py-4 backdrop-blur-md md:hidden">
+          <div className="flex flex-col gap-1">
+            {LINKS.map((link) => (
+              <Link key={link.href} href={link.href} className="rounded-full px-4 py-3 font-bold hover:bg-white/10 hover:text-gold">{link.label}</Link>
+            ))}
+            <a href="https://wa.me/201060576267" target="_blank" rel="noopener noreferrer" className="mt-2 rounded-full bg-gold px-4 py-3 text-center font-bold text-nile">WhatsApp</a>
+          </div>
+        </nav>
+      )}
     </header>
   );
 }
