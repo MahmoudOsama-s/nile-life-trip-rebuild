@@ -8,6 +8,8 @@ import BookingSteps from "./components/BookingSteps";
 import Reviews from "./components/Reviews";
 import FinalCta from "./components/FinalCta";
 import Faq from "./components/Faq";
+import AboutSection from "./components/AboutSection";
+import ContactSection from "./components/ContactSection";
 export const instant = false;
 
 export default async function Home() {
@@ -26,7 +28,9 @@ export default async function Home() {
         <WhyUs />
         <BookingSteps />
         <Reviews />
+        <AboutSection />
         <Faq />
+        <ContactSection />
         <FinalCta />
       </div>
     </main>
