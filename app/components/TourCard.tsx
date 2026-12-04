@@ -44,7 +44,6 @@ export default function TourCard({
         <p className="mt-1 text-sm text-gray-600">
           📍 {city} • ⏱ {duration}h
         </p>
-        <p className="mt-1 h-6 font-bold text-gold">{topRated ? `★ ${rating} — Loved by guests` : ""}</p>
         <p className="mt-1 text-xl font-bold text-nile">
           From ${price}{" "}
           {oldPrice && (
