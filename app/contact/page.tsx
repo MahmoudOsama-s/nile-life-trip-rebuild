@@ -1,17 +1,54 @@
+import Image from "next/image";
+import Link from "next/link";
+
 export default function ContactPage() {
   return (
-    <main className="space-y-4 p-6">
-      <h1 className="text-3xl font-bold text-nile">Contact us</h1>
-      <p className="text-gray-600">
-        Have a question about a tour or a cruise? Send us a message and we
-        will reply on WhatsApp to confirm your day.
-      </p>
-      <div className="rounded-2xl bg-white p-4 shadow">
-        <p className="font-bold text-nile">Nile Life Trip</p>
-        <p className="text-gray-600">
-          Day tours in Cairo, Giza and Alexandria, plus Nile dinner cruises.
-        </p>
-      </div>
+    <main className="bg-sand pt-24">
+      <section className="relative overflow-hidden">
+        <Image src="/nile-cruise-sunset.webp" alt="Nile sunset" fill className="object-cover" />
+        <div className="absolute inset-0 bg-nile/75" />
+        <div className="relative mx-auto max-w-6xl p-10 text-center text-sand md:p-16">
+          <p className="font-bold tracking-widest text-gold">CONTACT US</p>
+          <h1 className="text-4xl font-bold">Let&apos;s plan your perfect day</h1>
+          <p className="mx-auto mt-3 max-w-xl text-sand/90">Have a question about a tour or a cruise? Message us on WhatsApp and we reply to confirm your day, step by step.</p>
+        </div>
+      </section>
+      <section className="mx-auto grid max-w-6xl gap-6 p-6 md:grid-cols-2 md:p-10">
+        <div className="space-y-4">
+          <div className="rounded-3xl border border-white/40 bg-white/70 p-6 shadow-lg backdrop-blur-md">
+            <h2 className="text-xl font-bold text-nile">💬 WhatsApp — fastest way</h2>
+            <p className="mt-2 text-gray-600">Chat with us, tell us your date and group size, and we confirm your tour.</p>
+            <a href="https://wa.me/201060576267" target="_blank" rel="noopener noreferrer" className="mt-4 inline-block rounded-full bg-gold px-6 py-3 font-bold text-nile">Chat on WhatsApp</a>
+            <p className="mt-2 text-sm text-gray-500">+20 106 057 6267</p>
+          </div>
+          <div className="rounded-3xl border border-white/40 bg-white/70 p-6 shadow-lg backdrop-blur-md">
+            <h2 className="text-xl font-bold text-nile">📍 Where we operate</h2>
+            <p className="mt-2 text-gray-600">Day tours in Cairo, Giza and Alexandria, plus Nile dinner cruises in Cairo. Pick-up from your hotel in Cairo or Giza.</p>
+          </div>
+          <div className="rounded-3xl border border-white/40 bg-white/70 p-6 shadow-lg backdrop-blur-md">
+            <h2 className="text-xl font-bold text-nile">⏰ When we reply</h2>
+            <p className="mt-2 text-gray-600">Every day, 9:00 AM – 10:00 PM (Cairo time). We usually reply within an hour on WhatsApp.</p>
+          </div>
+        </div>
+        <form className="h-fit space-y-4 rounded-3xl border border-white/40 bg-white/70 p-6 shadow-lg backdrop-blur-md" onSubmit={(e) => e.preventDefault()}>
+          <h2 className="text-xl font-bold text-nile">Send us a message</h2>
+          <input required placeholder="Your name" className="w-full rounded-full border px-4 py-3" />
+          <input placeholder="WhatsApp number" className="w-full rounded-full border px-4 py-3" />
+          <select className="w-full rounded-full border px-4 py-3">
+            <option>Giza Pyramids Day Tour</option>
+            <option>Cairo Old City Tour</option>
+            <option>Alexandria Day Tour</option>
+            <option>Nile Dinner Cruise</option>
+            <option>Something else</option>
+          </select>
+          <textarea required placeholder="Your message — date, group size, questions..." rows={4} className="w-full rounded-3xl border px-4 py-3" />
+          <a href="https://wa.me/201060576267?text=Hello%20Nile%20Life%20Trip%2C%20I%20have%20a%20question%20about%20a%20tour." target="_blank" rel="noopener noreferrer" className="block rounded-full bg-nile px-6 py-3 text-center font-bold text-sand">Send via WhatsApp</a>
+          <p className="text-center text-sm text-gray-500">The form opens WhatsApp with your message — no account needed.</p>
+        </form>
+      </section>
+      <section className="mx-auto max-w-6xl p-6 md:p-10">
+        <Link href="/tours" className="font-bold text-nile">Browse Tours →</Link>
+      </section>
     </main>
   );
 }
