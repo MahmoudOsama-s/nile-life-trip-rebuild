@@ -9,6 +9,7 @@ import AdminToursList from "../components/AdminToursList";
 import AdminReviewsList from "../components/AdminReviewsList";
 import AdminBookingsList from "../components/AdminBookingsList";
 import EditTourForm from "../components/EditTourForm";
+import AdminSlidesManager from "../components/AdminSlidesManager";
 
 type Booking = {
   id: number;
@@ -124,6 +125,7 @@ async function deleteReview(id: number) {
         bookingsCount={bookings.length}
         reviewsCount={reviews.length}
       />
+      <AdminSlidesManager />
       <AddTourForm onAdded={loadTours} />
       <AdminToursList
         tours={tours}
