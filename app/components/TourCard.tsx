@@ -22,14 +22,14 @@ export default function TourCard({
   image,
 }: TourCardProps) {
   return (
-    <article className="overflow-hidden rounded-2xl bg-white shadow transition hover:-translate-y-1 hover:shadow-lg">
+    <article className="overflow-hidden rounded-3xl border border-white/40 bg-white/70 shadow-lg backdrop-blur-md transition duration-300 hover:-translate-y-2 hover:shadow-2xl">
       {image && (
         <Image
           src={image}
           alt={title}
           width={800}
           height={600}
-          className="h-48 w-full object-cover"
+          className="h-48 w-full object-cover transition duration-500 hover:scale-105"
         />
       )}
       <div className="space-y-2 p-4">
@@ -58,7 +58,7 @@ export default function TourCard({
         >
           WhatsApp
         </a>
-        <Link href={`/tours/${slug}`} className="font-bold text-blue-600">
+        <Link href={`/tours/${slug}`} className="ml-3 font-bold text-nile">
           View Details →
         </Link>
       </div>
