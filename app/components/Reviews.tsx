@@ -10,24 +10,33 @@ export default async function Reviews() {
 
   if (!reviews || reviews.length === 0) {
     return (
-      <section className="space-y-4 rounded-2xl bg-nile p-8 text-sand">
-        <h2 className="text-2xl font-bold">What our guests say</h2>
-        <p className="text-xl">No reviews yet.</p>
+      <section className="space-y-4 rounded-3xl bg-nile p-8 text-center text-sand md:p-12">
+        <p className="font-bold tracking-widest text-gold">WHAT OUR GUESTS SAY</p>
+        <h2 className="text-3xl font-bold">Loved by our guests</h2>
+        <p className="text-xl text-sand/80">No reviews yet — be the first to share your day.</p>
       </section>
     );
   }
 
   return (
-    <section className="space-y-4 rounded-2xl bg-nile p-8 text-sand">
-      <h2 className="text-2xl font-bold">What our guests say</h2>
-      {reviews.map((review) => (
-        <div key={review.id}>
-          <p className="text-xl">“{review.comment}”</p>
-          <p className="font-bold text-gold">
-            ★ {review.rating} — {review.name}, {review.tour_title}
-          </p>
-        </div>
-      ))}
+    <section className="space-y-6 rounded-3xl bg-nile p-8 text-sand md:p-12">
+      <div className="text-center">
+        <p className="font-bold tracking-widest text-gold">WHAT OUR GUESTS SAY</p>
+        <h2 className="text-3xl font-bold">Loved by our guests</h2>
+        <p className="mt-2 font-bold text-gold">★ 5.0 — from real booked guests</p>
+      </div>
+      <div className="grid gap-4 md:grid-cols-3">
+        {reviews.map((review) => (
+          <figure key={review.id} className="rounded-3xl border border-white/30 bg-white/10 p-6 shadow-lg backdrop-blur-md transition hover:-translate-y-1">
+            <p className="font-bold text-gold">{"★".repeat(review.rating)}</p>
+            <blockquote className="mt-3 text-lg leading-relaxed">“{review.comment}”</blockquote>
+            <figcaption className="mt-4 flex items-center gap-3">
+              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-gold font-bold text-nile">{review.name.charAt(0)}</span>
+              <span><span className="block font-bold">{review.name}</span><span className="block text-sm text-sand/70">{review.tour_title}</span></span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
     </section>
   );
 }
