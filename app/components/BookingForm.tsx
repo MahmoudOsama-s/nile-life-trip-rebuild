@@ -31,7 +31,7 @@ export default function BookingForm({ title }: { title: string }) {
 
   if (sent) {
     return (
-      <p className="font-bold">
+      <p className="font-bold text-nile">
         Thanks {name}! Your booking request for {title} on {date} for{" "}
         {guests} guests was received. We will contact you on WhatsApp to
         confirm.
@@ -44,8 +44,9 @@ export default function BookingForm({ title }: { title: string }) {
       onSubmit={handleSubmit}
       className="space-y-4 rounded-2xl bg-white p-4 shadow"
     >
-      <h2 className="text-xl font-bold text-gray-900">Book this tour</h2>
+      <h2 className="text-xl font-bold text-nile">Book this tour</h2>
 
+      <label className="block text-sm font-bold text-nile">Your name</label>
       <input
         type="text"
         placeholder="Your name"
@@ -55,6 +56,7 @@ export default function BookingForm({ title }: { title: string }) {
         className="w-full rounded border p-2 text-gray-900"
       />
 
+      <label className="block text-sm font-bold text-nile">Date</label>
       <input
         type="date"
         required
@@ -63,6 +65,7 @@ export default function BookingForm({ title }: { title: string }) {
         className="w-full rounded border p-2 text-gray-900"
       />
 
+      <label className="block text-sm font-bold text-nile">Guests</label>
       <input
         type="number"
         min={1}
@@ -75,7 +78,7 @@ export default function BookingForm({ title }: { title: string }) {
 
       <button
         type="submit"
-        className="rounded-full bg-blue-900 px-6 py-2 font-bold text-white"
+        className="w-full rounded-full bg-nile px-6 py-3 font-bold text-sand"
       >
         Send booking request
       </button>
