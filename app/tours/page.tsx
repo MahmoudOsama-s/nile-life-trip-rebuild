@@ -1,5 +1,5 @@
 import { supabase } from "../lib/supabase";
-import TourCard from "../components/TourCard";
+import ToursFilter from "../components/ToursFilter";
 export const instant = false;
 
 export default async function Tours() {
@@ -23,21 +23,7 @@ export default async function Tours() {
       <p className="text-gray-600">
         Day tours in Cairo, Giza and Alexandria, plus Nile cruises.
       </p>
-      <div className="grid gap-4 md:grid-cols-3">
-        {tours.map((tour) => (
-          <TourCard
-            key={tour.id}
-            slug={tour.slug}
-            title={tour.title}
-            city={tour.city}
-            price={tour.price}
-            oldPrice={tour.old_price}
-            rating={tour.rating}
-            duration={tour.duration}
-            image={tour.image}
-          />
-        ))}
-      </div>
+      <ToursFilter tours={tours} />
     </main>
   );
 }
