@@ -12,10 +12,10 @@ type Slide = {
 };
 
 const FALLBACK_SLIDES: Slide[] = [
-  { id: 1, title: "See Egypt in One Perfect Day", subtitle: "Private day tours and Nile dinner cruises, with a local guide and WhatsApp confirmation.", image: "https://quhnwjgexfurajpagyzx.supabase.co/storage/v1/object/public/tour-images/1796328571248-3d3c6fcfb0356a36_1786469547.webp" },
-  { id: 2, title: "Giza Pyramids Day Tour", subtitle: "Pyramids, Sphinx and the Valley Temple with a local guide.", image: "https://quhnwjgexfurajpagyzx.supabase.co/storage/v1/object/public/tour-images/1796328571248-3d3c6fcfb0356a36_1786469547.webp" },
-  { id: 3, title: "Nile Dinner Cruise", subtitle: "Dinner and a show on the Nile at night.", image: "https://quhnwjgexfurajpagyzx.supabase.co/storage/v1/object/public/tour-images/1796413329034-gettyimages-157316325-612x612.jpg" },
-  { id: 4, title: "Alexandria Day Tour", subtitle: "Qaitbay Citadel and the Corniche by the sea.", image: "https://quhnwjgexfurajpagyzx.supabase.co/storage/v1/object/public/tour-images/1796413152860-gettyimages-458681095-612x612.jpg" },
+  { id: 1, title: "See Egypt in One Perfect Day", subtitle: "Private day tours and Nile dinner cruises, with a local guide and WhatsApp confirmation.", image: "/giza-pyramids.jpg" },
+  { id: 2, title: "Giza Pyramids Day Tour", subtitle: "Pyramids, Sphinx and the Valley Temple with a local guide.", image: "/giza-pyramids.jpg" },
+  { id: 3, title: "Nile Dinner Cruise", subtitle: "Dinner and a show on the Nile at night.", image: "/nile-cruise-sunset.webp" },
+  { id: 4, title: "Alexandria Day Tour", subtitle: "Qaitbay Citadel and the Corniche by the sea.", image: "/alexandria-harbour.jpg" },
 ];
 
 export default function HeroSlider({ slides }: { slides: Slide[] }) {
