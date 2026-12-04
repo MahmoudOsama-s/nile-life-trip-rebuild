@@ -23,49 +23,42 @@ export default function TourCard({
 }: TourCardProps) {
   const topRated = rating !== null && rating >= 4;
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-nile/10 bg-white/90 shadow-xl backdrop-blur-xl transition duration-300 hover:-translate-y-3 hover:shadow-2xl hover:ring-2 hover:ring-gold">
+    <article className="group relative h-[420px] overflow-hidden rounded-3xl shadow-xl transition duration-300 hover:-translate-y-2 hover:shadow-2xl">
       {image && (
-        <div className="relative h-56 shrink-0 overflow-hidden">
-          <Image
-            src={image}
-            alt={title}
-            width={800}
-            height={600}
-            className="h-full w-full object-cover transition duration-500 group-hover:scale-110"
-          />
-          <span className="absolute left-3 top-3 rounded-full bg-nile/85 px-3 py-1 text-xs font-bold text-sand backdrop-blur-md">{city}</span>
-          {topRated && (
-            <span className="absolute right-3 top-3 rounded-full bg-gold px-3 py-1 text-xs font-bold text-nile">★ {rating} Top rated</span>
-          )}
-        </div>
+        <Image
+          src={image}
+          alt={title}
+          width={800}
+          height={1000}
+          className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-110"
+        />
       )}
-      <div className="flex flex-1 flex-col p-5">
-        <h2 className="min-h-[3.5rem] text-xl font-bold leading-snug text-nile">{title}</h2>
-        <p className="mt-1 text-sm text-gray-600">
-          📍 {city} • ⏱ {duration}h
-        </p>
-        <p className="mt-1 text-xl font-bold text-nile">
-          From ${price}{" "}
-          {oldPrice && (
-            <span className="text-base font-semibold text-red-600/80 line-through">
-              ${oldPrice}
-            </span>
-          )}
-        </p>
-        <div className="mt-auto space-y-2 pt-4">
-          <a
-            href={`https://wa.me/201060576267?text=${encodeURIComponent(
-              `Hello Nile Life Trip, I want to book: ${title} - $${price}`
-            )}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="block rounded-full bg-gold px-4 py-2.5 text-center font-bold text-nile"
-          >
-            WhatsApp to Book
-          </a>
-          <Link href={`/tours/${slug}`} className="block rounded-full border-2 border-nile px-4 py-2.5 text-center font-bold text-nile">
-            View Details →
-          </Link>
+      <div className="absolute inset-0 bg-gradient-to-t from-nile/95 via-nile/30 to-transparent" />
+      <span className="absolute left-4 top-4 rounded-full bg-nile/85 px-3 py-1 text-xs font-bold text-sand backdrop-blur-md">{city}</span>
+      {topRated && (
+        <span className="absolute right-4 top-4 rounded-full bg-gold px-3 py-1 text-xs font-bold text-nile">★ {rating} Top rated</span>
+      )}
+      <div className="absolute inset-x-0 bottom-0 p-5">
+        <div className="rounded-2xl border border-white/30 bg-white/15 p-4 backdrop-blur-md">
+          <h2 className="text-xl font-bold leading-snug text-white">{title}</h2>
+          <p className="mt-1 text-sm text-white/85">📍 {city} • ⏱ {duration}h</p>
+          <p className="mt-2 text-xl font-bold text-white">
+            From ${price}{" "}
+            {oldPrice && <span className="text-base font-semibold text-gold line-through">${oldPrice}</span>}
+          </p>
+          <div className="mt-3 flex gap-2">
+            <a
+              href={`https://wa.me/201060576267?text=${encodeURIComponent(`Hello Nile Life Trip, I want to book: ${title} - $${price}`)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-full bg-gold px-4 py-2 text-sm font-bold text-nile"
+            >
+              WhatsApp
+            </a>
+            <Link href={`/tours/${slug}`} className="rounded-full border border-white/50 bg-white/15 px-4 py-2 text-sm font-bold text-white backdrop-blur-md">
+              View Details →
+            </Link>
+          </div>
         </div>
       </div>
     </article>
