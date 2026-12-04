@@ -2,7 +2,7 @@ import BookingForm from "../../components/BookingForm";
 import { supabase } from "../../lib/supabase";
 import ReviewForm from "../../components/ReviewForm";
 import ReviewsList from "../../components/ReviewsList";
-import Image from "next/image";
+import TourGallery from "../../components/TourGallery";
 import Link from "next/link";
 export const instant = false;
 export async function generateMetadata({
@@ -65,6 +65,7 @@ export default async function TourDetails({
 
   const included: string[] = tour.included ?? ["Local guide", "Private transport", "Entrance tickets"];
   const excluded: string[] = tour.excluded ?? ["Personal expenses", "Tips"];
+  const gallery: string[] = (tour.images && tour.images.length > 0 ? tour.images : [tour.image]).filter(Boolean) as string[];
 
   return (
     <main className="mx-auto max-w-6xl space-y-8 bg-sand p-6 pt-24">
@@ -76,9 +77,7 @@ export default async function TourDetails({
             <h1 className="text-3xl font-bold text-nile md:text-4xl">{tour.title}</h1>
             {tour.rating && <p className="mt-2 font-bold text-gold">★ {tour.rating} — Loved by our guests</p>}
           </div>
-          {tour.image && (
-            <Image src={tour.image} alt={tour.title} width={1200} height={800} className="h-96 w-full rounded-3xl object-cover shadow-lg" />
-          )}
+          <TourGallery images={gallery} title={tour.title} />
           <p className="text-lg leading-relaxed text-gray-700">{tour.description}</p>
           <div className="grid items-start gap-4 md:grid-cols-2">
             <div className="rounded-3xl border border-white/40 bg-white/70 p-5 shadow-lg backdrop-blur-md">
