@@ -30,9 +30,9 @@ export default function ContactPage() {
             <p className="mt-2 text-gray-600">Every day, 9:00 AM – 10:00 PM (Cairo time). We usually reply within an hour on WhatsApp.</p>
           </div>
         </div>
-        <form className="h-fit space-y-4 rounded-3xl border border-white/40 bg-white/70 p-6 shadow-lg backdrop-blur-md" onSubmit={(e) => e.preventDefault()}>
+        <div className="h-fit space-y-4 rounded-3xl border border-white/40 bg-white/70 p-6 shadow-lg backdrop-blur-md">
           <h2 className="text-xl font-bold text-nile">Send us a message</h2>
-          <input required placeholder="Your name" className="w-full rounded-full border px-4 py-3" />
+          <input placeholder="Your name" className="w-full rounded-full border px-4 py-3" />
           <input placeholder="WhatsApp number" className="w-full rounded-full border px-4 py-3" />
           <select className="w-full rounded-full border px-4 py-3">
             <option>Giza Pyramids Day Tour</option>
@@ -41,10 +41,10 @@ export default function ContactPage() {
             <option>Nile Dinner Cruise</option>
             <option>Something else</option>
           </select>
-          <textarea required placeholder="Your message — date, group size, questions..." rows={4} className="w-full rounded-3xl border px-4 py-3" />
+          <textarea placeholder="Your message — date, group size, questions..." rows={4} className="w-full rounded-3xl border px-4 py-3" />
           <a href="https://wa.me/201060576267?text=Hello%20Nile%20Life%20Trip%2C%20I%20have%20a%20question%20about%20a%20tour." target="_blank" rel="noopener noreferrer" className="block rounded-full bg-nile px-6 py-3 text-center font-bold text-sand">Send via WhatsApp</a>
-          <p className="text-center text-sm text-gray-500">The form opens WhatsApp with your message — no account needed.</p>
-        </form>
+          <p className="text-center text-sm text-gray-500">The button opens WhatsApp with your message — no account needed.</p>
+        </div>
       </section>
       <section className="mx-auto max-w-6xl p-6 md:p-10">
         <Link href="/tours" className="font-bold text-nile">Browse Tours →</Link>
