@@ -16,6 +16,7 @@ export default function Footer() {
             <li><Link href="/" className="hover:text-gold">Home</Link></li>
             <li><Link href="/tours" className="hover:text-gold">All Tours</Link></li>
             <li><Link href="/cruises" className="hover:text-gold">Nile Cruises</Link></li>
+            <li><Link href="/blog" className="hover:text-gold">Blog</Link></li>
             <li><Link href="/about" className="hover:text-gold">About Us</Link></li>
             <li><Link href="/contact" className="hover:text-gold">Contact Us</Link></li>
           </ul>
