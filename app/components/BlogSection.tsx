@@ -1,9 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
-import { BLOG_POSTS } from "../data/blog";
+import { getPublishedPosts } from "../lib/blog";
 
-export default function BlogSection() {
-  const [featured, ...rest] = BLOG_POSTS;
+export default async function BlogSection() {
+  const posts = await getPublishedPosts();
+  if (posts.length === 0) return null;
+  const [featured, ...rest] = posts;
   const small = rest.slice(0, 2);
   return (
     <section className="space-y-6">
@@ -16,25 +18,25 @@ export default function BlogSection() {
       </div>
       <div className="grid gap-6 md:grid-cols-2">
         <Link href={`/blog/${featured.slug}`} className="group relative block h-[420px] overflow-hidden rounded-3xl shadow-lg">
-          <Image src={featured.image} alt={featured.title} width={900} height={700} className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-110" />
+          {featured.image && <Image src={featured.image} alt={featured.title} width={900} height={700} className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-110" />}
           <div className="absolute inset-0 bg-gradient-to-t from-nile/95 via-nile/30 to-transparent" />
           <span className="absolute left-4 top-4 rounded-full bg-gold px-3 py-1 text-xs font-bold text-nile">{featured.category}</span>
           <div className="absolute inset-x-0 bottom-0 p-5">
             <h3 className="text-2xl font-bold leading-snug text-white">{featured.title}</h3>
             <p className="mt-1 text-sm text-white/85">{featured.excerpt}</p>
-            <p className="mt-2 text-sm font-bold text-gold">{featured.date} • {featured.readTime}</p>
+            <p className="mt-2 text-sm font-bold text-gold">{featured.read_time}</p>
           </div>
         </Link>
         <div className="grid gap-6">
           {small.map((post) => (
             <Link key={post.slug} href={`/blog/${post.slug}`} className="group grid grid-cols-[160px_1fr] gap-4 overflow-hidden rounded-3xl bg-white/80 shadow-lg backdrop-blur-md">
               <div className="relative h-full min-h-[180px] overflow-hidden">
-                <Image src={post.image} alt={post.title} fill className="object-cover transition duration-500 group-hover:scale-110" />
+                {post.image && <Image src={post.image} alt={post.title} fill className="object-cover transition duration-500 group-hover:scale-110" />}
               </div>
               <div className="space-y-2 p-5">
                 <span className="inline-block rounded-full bg-gold px-3 py-1 text-xs font-bold text-nile">{post.category}</span>
                 <h3 className="text-lg font-bold leading-snug text-nile">{post.title}</h3>
-                <p className="text-sm font-bold text-gray-600">{post.date} • {post.readTime}</p>
+                <p className="text-sm font-bold text-gray-600">{post.read_time}</p>
               </div>
             </Link>
           ))}
