@@ -12,6 +12,8 @@ import EditTourForm from "../components/EditTourForm";
 import AdminSlidesManager from "../components/AdminSlidesManager";
 import AddBlogForm from "../components/AddBlogForm";
 import AdminBlogList from "../components/AdminBlogList";
+import AdminSidebar from "../components/AdminSidebar";
+import AdminOverview from "../components/AdminOverview";
 import type { BlogPost } from "../lib/blog";
 
 type Booking = {
@@ -124,44 +126,31 @@ async function deleteReview(id: number) {
   }
 
   return (
-    <main className="p-6 space-y-6">
-      <h1 className="text-2xl font-bold">Admin Dashboard</h1>
-      <button
-        onClick={handleSignOut}
-        className="rounded-full bg-nile px-4 py-1 font-bold text-sand"
-      >
-        Sign out
-      </button>
-      <AdminStats
-        toursCount={tours.length}
-        bookingsCount={bookings.length}
-        reviewsCount={reviews.length}
-      />
-      <AdminSlidesManager />
-      <AddTourForm onAdded={loadTours} />
-      <AdminToursList
-        tours={tours}
-        onDelete={deleteTour}
-        onEdit={setEditingTour}
-      />
-      {editingTour && (
-        <EditTourForm
-          tour={editingTour}
-          onSaved={() => {
-            setEditingTour(null);
-            loadTours();
-          }}
-          onCancel={() => setEditingTour(null)}
-        />
-      )}
-      <AddBlogForm onAdded={loadPosts} />
-      <AdminBlogList posts={posts} onChanged={loadPosts} />
-      <AdminBookingsList bookings={bookings} />
-      <AdminReviewsList
-        reviews={reviews}
-        onApprove={approveReview}
-        onDelete={deleteReview}
-      />
-    </main>
+    <div className="flex min-h-screen bg-sand pt-24">
+      <div className="hidden md:block"><AdminSidebar onSignOut={handleSignOut} /></div>
+      <main className="flex-1 space-y-10 p-6 md:p-10">
+        <div className="flex items-center justify-between">
+          <h1 className="text-3xl font-bold text-nile">Admin Dashboard</h1>
+          <button onClick={handleSignOut} className="rounded-full bg-nile px-4 py-2 font-bold text-sand md:hidden">Sign out</button>
+        </div>
+        <AdminOverview tours={tours} bookings={bookings} reviews={reviews} />
+        <section id="hero-slides"><AdminSlidesManager /></section>
+        <section id="tours" className="space-y-6">
+          <h2 className="text-2xl font-bold text-nile">Tours</h2>
+          <AddTourForm onAdded={loadTours} />
+          <AdminToursList tours={tours} onDelete={deleteTour} onEdit={setEditingTour} />
+          {editingTour && (
+            <EditTourForm tour={editingTour} onSaved={() => { setEditingTour(null); loadTours(); }} onCancel={() => setEditingTour(null)} />
+          )}
+        </section>
+        <section id="blog" className="space-y-6">
+          <h2 className="text-2xl font-bold text-nile">Blog</h2>
+          <AddBlogForm onAdded={loadPosts} />
+          <AdminBlogList posts={posts} onChanged={loadPosts} />
+        </section>
+        <section id="bookings"><AdminBookingsList bookings={bookings} /></section>
+        <section id="reviews"><AdminReviewsList reviews={reviews} onApprove={approveReview} onDelete={deleteReview} /></section>
+      </main>
+    </div>
   );
 }
