@@ -35,7 +35,7 @@ export default function HeroSlider({ slides }: { slides: Slide[] }) {
         <Image key={slide.id} src={slide.image} alt={slide.title ?? "Nile Life Trip"} fill priority className="object-cover" />
       )}
       <div className="absolute inset-0 bg-gradient-to-r from-nile/90 via-nile/60 to-nile/20" />
-      <div className="relative mx-auto flex h-full max-w-5xl flex-col justify-center px-6 text-sand">
+      <div className="relative mx-auto flex h-full max-w-5xl flex-col justify-center px-16 text-sand md:px-20">
         <p className="mb-3 inline-block w-fit rounded-full border border-white/30 bg-white/10 px-4 py-1 text-sm backdrop-blur-md">Day tours in Cairo, Giza and Alexandria</p>
         <h1 className="text-4xl font-bold md:text-6xl">{slide.title}</h1>
         <p className="mt-4 max-w-xl text-lg">{slide.subtitle}</p>
@@ -49,8 +49,8 @@ export default function HeroSlider({ slides }: { slides: Slide[] }) {
           <button key={s.id} onClick={() => setIndex(i)} aria-label={`Slide ${i + 1}`} className={`h-2.5 rounded-full transition-all ${i === index ? "w-8 bg-gold" : "w-2.5 bg-white/50"}`} />
         ))}
       </div>
-      <button onClick={() => setIndex((index - 1 + items.length) % items.length)} aria-label="Previous slide" className="absolute left-4 top-1/2 -translate-y-1/2 rounded-full border border-white/30 bg-white/10 px-4 py-2 text-sand backdrop-blur-md">‹</button>
-      <button onClick={() => setIndex((index + 1) % items.length)} aria-label="Next slide" className="absolute right-4 top-1/2 -translate-y-1/2 rounded-full border border-white/30 bg-white/10 px-4 py-2 text-sand backdrop-blur-md">›</button>
+      <button onClick={() => setIndex((index - 1 + items.length) % items.length)} aria-label="Previous slide" className="absolute left-4 top-1/2 hidden -translate-y-1/2 rounded-full border border-white/30 bg-nile/60 px-4 py-2 text-sand backdrop-blur-md md:block">‹</button>
+      <button onClick={() => setIndex((index + 1) % items.length)} aria-label="Next slide" className="absolute right-4 top-1/2 hidden -translate-y-1/2 rounded-full border border-white/30 bg-nile/60 px-4 py-2 text-sand backdrop-blur-md md:block">›</button>
     </section>
   );
 }
