@@ -10,6 +10,7 @@ import FinalCta from "./components/FinalCta";
 import Faq from "./components/Faq";
 import AboutSection from "./components/AboutSection";
 import ContactSection from "./components/ContactSection";
+import BlogSection from "./components/BlogSection";
 export const instant = false;
 
 export default async function Home() {
@@ -29,6 +30,7 @@ export default async function Home() {
         <BookingSteps />
         <Reviews />
         <AboutSection />
+        <BlogSection />
         <Faq />
         <ContactSection />
         <FinalCta />
