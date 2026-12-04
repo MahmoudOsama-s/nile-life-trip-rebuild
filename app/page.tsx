@@ -7,6 +7,7 @@ import WhyUs from "./components/WhyUs";
 import BookingSteps from "./components/BookingSteps";
 import Reviews from "./components/Reviews";
 import FinalCta from "./components/FinalCta";
+import Faq from "./components/Faq";
 export const instant = false;
 
 export default async function Home() {
@@ -16,7 +17,7 @@ export default async function Home() {
     .order("id");
 
   return (
-    <main className="p-6 space-y-6">
+    <main className="space-y-16 bg-sand p-6 md:p-10">
       <Hero />
       <ChooseYourDay />
       {tours && <PopularTours tours={tours} />}
@@ -24,6 +25,7 @@ export default async function Home() {
       <WhyUs />
       <BookingSteps />
       <Reviews />
+      <Faq />
       <FinalCta />
   </main>
   );
