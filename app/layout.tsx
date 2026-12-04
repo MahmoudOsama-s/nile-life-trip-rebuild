@@ -13,7 +13,6 @@ const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
 });
-
 export const metadata: Metadata = {
   title: "Nile Life Trip | See Egypt in One Perfect Day",
   description: "Day tours in Cairo, Giza and Alexandria, plus Nile dinner cruises.",
@@ -27,7 +26,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
         <Header />
-        {children}
+        <main className="flex-1">{children}</main>
         <Footer />
         </body>
     </html>
