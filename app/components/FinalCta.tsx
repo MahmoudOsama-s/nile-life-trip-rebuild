@@ -1,16 +1,19 @@
 import Link from "next/link";
+import Image from "next/image";
 
 export default function FinalCta() {
   return (
-    <section className="rounded-2xl bg-gold p-8 text-center text-nile">
-      <h2 className="text-2xl font-bold">Ready for your perfect day?</h2>
-      <p className="mt-2">Browse our tours and pick your day in Egypt.</p>
-      <Link
-        href="/tours"
-        className="mt-4 inline-block rounded-full bg-nile px-6 py-2 font-bold text-sand"
-      >
-        Browse Tours
-      </Link>
+    <section className="relative overflow-hidden rounded-3xl text-center">
+      <Image src="/giza-pyramids.jpg" alt="Giza Pyramids" fill className="object-cover" />
+      <div className="absolute inset-0 bg-nile/75" />
+      <div className="relative space-y-4 p-10 md:p-16">
+        <h2 className="text-3xl font-bold text-sand md:text-4xl">Ready for your perfect day?</h2>
+        <p className="mx-auto max-w-xl text-lg text-sand/90">Browse our tours, pick your day in Egypt, and we confirm everything on WhatsApp.</p>
+        <div className="flex flex-wrap justify-center gap-4">
+          <Link href="/tours" className="rounded-full bg-gold px-8 py-3 font-bold text-nile shadow-lg">Browse Tours</Link>
+          <a href="https://wa.me/201060576267" target="_blank" rel="noopener noreferrer" className="rounded-full border border-white/40 bg-white/15 px-8 py-3 font-bold text-sand backdrop-blur-md">Chat on WhatsApp</a>
+        </div>
+      </div>
     </section>
   );
 }
