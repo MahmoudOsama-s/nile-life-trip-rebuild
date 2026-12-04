@@ -1,18 +1,21 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import Link from "next/link";
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
+  const pathname = usePathname();
   useEffect(() => {
     function onScroll() { setScrolled(window.scrollY > 40); }
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+  const solid = scrolled || pathname !== "/";
   return (
-    <header className={`fixed inset-x-0 top-0 z-50 text-sand transition-all duration-300 ${scrolled ? "border-b border-white/10 bg-nile/90 shadow-lg backdrop-blur-md" : "bg-transparent"}`}>
+    <header className={`fixed inset-x-0 top-0 z-50 text-sand transition-all duration-300 ${solid ? "border-b border-white/10 bg-nile/90 shadow-lg backdrop-blur-md" : "bg-transparent"}`}>
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-4">
         <Link href="/" className="flex items-center gap-3">
           <span className="flex h-10 w-10 items-center justify-center rounded-full bg-gold text-xl font-bold text-nile">N</span>
