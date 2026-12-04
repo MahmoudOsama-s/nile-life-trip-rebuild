@@ -10,6 +10,9 @@ import AdminReviewsList from "../components/AdminReviewsList";
 import AdminBookingsList from "../components/AdminBookingsList";
 import EditTourForm from "../components/EditTourForm";
 import AdminSlidesManager from "../components/AdminSlidesManager";
+import AddBlogForm from "../components/AddBlogForm";
+import AdminBlogList from "../components/AdminBlogList";
+import type { BlogPost } from "../lib/blog";
 
 type Booking = {
   id: number;
@@ -43,6 +46,7 @@ export default function AdminDashboard() {
   const [bookings, setBookings] = useState<Booking[]>([]);
   const [tours, setTours] = useState<Tour[]>([]);
   const [reviews, setReviews] = useState<Review[]>([]);
+  const [posts, setPosts] = useState<BlogPost[]>([]);
   const [loading, setLoading] = useState(true);
   const router = useRouter();
   const [editingTour, setEditingTour] = useState<Tour | null>(null);
@@ -64,6 +68,13 @@ async function loadReviews() {
     .select("*")
     .order("created_at", { ascending: false });
   if (data) setReviews(data);
+}
+async function loadPosts() {
+  const { data } = await supabase
+    .from("blog_posts")
+    .select("*")
+    .order("created_at", { ascending: false });
+  setPosts(data ?? []);
 }
 
 async function approveReview(id: number) {
@@ -92,6 +103,7 @@ async function deleteReview(id: number) {
       setBookings(bookingsData ?? []);
       await loadTours();
       await loadReviews();
+      await loadPosts();
       setLoading(false);
     }
 
@@ -142,6 +154,8 @@ async function deleteReview(id: number) {
           onCancel={() => setEditingTour(null)}
         />
       )}
+      <AddBlogForm onAdded={loadPosts} />
+      <AdminBlogList posts={posts} onChanged={loadPosts} />
       <AdminBookingsList bookings={bookings} />
       <AdminReviewsList
         reviews={reviews}
