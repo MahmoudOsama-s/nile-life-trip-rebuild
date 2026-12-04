@@ -1,0 +1,56 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+
+type Slide = {
+  id: number;
+  title: string | null;
+  subtitle: string | null;
+  image: string | null;
+};
+
+const FALLBACK_SLIDES: Slide[] = [
+  { id: 1, title: "See Egypt in One Perfect Day", subtitle: "Private day tours and Nile dinner cruises, with a local guide and WhatsApp confirmation.", image: "https://quhnwjgexfurajpagyzx.supabase.co/storage/v1/object/public/tour-images/1796328571248-3d3c6fcfb0356a36_1786469547.webp" },
+  { id: 2, title: "Giza Pyramids Day Tour", subtitle: "Pyramids, Sphinx and the Valley Temple with a local guide.", image: "https://quhnwjgexfurajpagyzx.supabase.co/storage/v1/object/public/tour-images/1796328571248-3d3c6fcfb0356a36_1786469547.webp" },
+  { id: 3, title: "Nile Dinner Cruise", subtitle: "Dinner and a show on the Nile at night.", image: "https://quhnwjgexfurajpagyzx.supabase.co/storage/v1/object/public/tour-images/1796413329034-gettyimages-157316325-612x612.jpg" },
+  { id: 4, title: "Alexandria Day Tour", subtitle: "Qaitbay Citadel and the Corniche by the sea.", image: "https://quhnwjgexfurajpagyzx.supabase.co/storage/v1/object/public/tour-images/1796413152860-gettyimages-458681095-612x612.jpg" },
+];
+
+export default function HeroSlider({ slides }: { slides: Slide[] }) {
+  const items = slides.length > 0 ? slides : FALLBACK_SLIDES;
+  const [index, setIndex] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => setIndex((i) => (i + 1) % items.length), 6000);
+    return () => clearInterval(timer);
+  }, [items.length]);
+
+  const slide = items[index];
+
+  return (
+    <section className="relative h-[560px] overflow-hidden">
+      {slide.image && (
+        <Image key={slide.id} src={slide.image} alt={slide.title ?? "Nile Life Trip"} fill priority className="object-cover" />
+      )}
+      <div className="absolute inset-0 bg-gradient-to-r from-nile/90 via-nile/60 to-nile/20" />
+      <div className="relative mx-auto flex h-full max-w-5xl flex-col justify-center px-6 text-sand">
+        <p className="mb-3 inline-block w-fit rounded-full border border-white/30 bg-white/10 px-4 py-1 text-sm backdrop-blur-md">Day tours in Cairo, Giza and Alexandria</p>
+        <h1 className="text-4xl font-bold md:text-6xl">{slide.title}</h1>
+        <p className="mt-4 max-w-xl text-lg">{slide.subtitle}</p>
+        <div className="mt-8 flex flex-wrap gap-4">
+          <Link href="/tours" className="rounded-full bg-gold px-6 py-3 font-bold text-nile">Browse Tours</Link>
+          <span className="rounded-full border border-white/30 bg-white/10 px-6 py-3 backdrop-blur-md">★ 5 — Loved by our guests</span>
+        </div>
+      </div>
+      <div className="absolute bottom-6 left-1/2 flex -translate-x-1/2 gap-2">
+        {items.map((s, i) => (
+          <button key={s.id} onClick={() => setIndex(i)} aria-label={`Slide ${i + 1}`} className={`h-2.5 rounded-full transition-all ${i === index ? "w-8 bg-gold" : "w-2.5 bg-white/50"}`} />
+        ))}
+      </div>
+      <button onClick={() => setIndex((index - 1 + items.length) % items.length)} aria-label="Previous slide" className="absolute left-4 top-1/2 -translate-y-1/2 rounded-full border border-white/30 bg-white/10 px-4 py-2 text-sand backdrop-blur-md">‹</button>
+      <button onClick={() => setIndex((index + 1) % items.length)} aria-label="Next slide" className="absolute right-4 top-1/2 -translate-y-1/2 rounded-full border border-white/30 bg-white/10 px-4 py-2 text-sand backdrop-blur-md">›</button>
+    </section>
+  );
+}
