@@ -18,7 +18,8 @@ const [rating, setRating] = useState("");
   const [description, setDescription] = useState("");
   const [included, setIncluded] = useState("");
   const [excluded, setExcluded] = useState("");
-  const [imageFile, setImageFile] = useState<File | null>(null);
+  const [galleryUrls, setGalleryUrls] = useState("");
+  const [imageFiles, setImageFiles] = useState<FileList | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [errorMsg, setErrorMsg] = useState("");
 
@@ -26,25 +27,17 @@ const [rating, setRating] = useState("");
     e.preventDefault();
     setErrorMsg("");
 
-    let imageUrl: string | null = null;
-
-    if (imageFile) {
-      const fileName = `${Date.now()}-${imageFile.name}`;
-      const { data: uploadData, error: uploadError } = await supabase.storage
-        .from("tour-images")
-        .upload(fileName, imageFile);
-
-      if (uploadError) {
-        setErrorMsg("Could not upload the image. Please try again.");
-        return;
+    const gallery: string[] = toList(galleryUrls);
+    if (imageFiles) {
+      for (const file of Array.from(imageFiles)) {
+        const fileName = `${Date.now()}-${file.name}`;
+        const { data: uploadData, error: uploadError } = await supabase.storage.from("tour-images").upload(fileName, file);
+        if (uploadError) { setErrorMsg("Could not upload the image. Please try again."); return; }
+        const { data: urlData } = supabase.storage.from("tour-images").getPublicUrl(uploadData.path);
+        gallery.push(urlData.publicUrl);
       }
-
-      const { data: urlData } = supabase.storage
-        .from("tour-images")
-        .getPublicUrl(uploadData.path);
-
-      imageUrl = urlData.publicUrl;
     }
+    const imageUrl = gallery[0] ?? null;
 
     const { error } = await supabase.from("tours").insert({
       slug: slug,
@@ -57,6 +50,7 @@ const [rating, setRating] = useState("");
       description: description,
       included: toList(included),
       excluded: toList(excluded),
+      images: gallery,
       image: imageUrl,
     });
 
@@ -65,28 +59,14 @@ const [rating, setRating] = useState("");
       return;
     }
 
-    setSlug("");
-    setTitle("");
-    setCity("");
-    setPrice("");
-    setOldPrice("");
-    setRating("");
-    setDuration("");
-    setDescription("");
-    setIncluded("");
-    setExcluded("");
-    setImageFile(null);
+    setSlug(""); setTitle(""); setCity(""); setPrice(""); setOldPrice(""); setRating(""); setDuration(""); setDescription(""); setIncluded(""); setExcluded(""); setGalleryUrls(""); setImageFiles(null);
     if (fileInputRef.current) fileInputRef.current.value = "";
     onAdded();
   }
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      className="space-y-4 rounded-2xl bg-white p-4 shadow"
-    >
+    <form onSubmit={handleSubmit} className="space-y-4 rounded-2xl bg-white p-4 shadow">
       <h2 className="text-xl font-bold text-nile">Add a tour</h2>
-
       <input type="text" placeholder="Slug, e.g. luxor-day-tour" required value={slug} onChange={(e) => setSlug(e.target.value)} className="w-full rounded border p-2 text-gray-900" />
       <input type="text" placeholder="Title" required value={title} onChange={(e) => setTitle(e.target.value)} className="w-full rounded border p-2 text-gray-900" />
       <input type="text" placeholder="City" required value={city} onChange={(e) => setCity(e.target.value)} className="w-full rounded border p-2 text-gray-900" />
@@ -99,10 +79,10 @@ const [rating, setRating] = useState("");
       <textarea placeholder={"Local guide\nPrivate transport\nEntrance tickets"} rows={3} value={included} onChange={(e) => setIncluded(e.target.value)} className="w-full rounded border p-2 text-gray-900" />
       <label className="block text-sm font-bold text-nile">Excluded — one item per line</label>
       <textarea placeholder={"Personal expenses\nTips"} rows={2} value={excluded} onChange={(e) => setExcluded(e.target.value)} className="w-full rounded border p-2 text-gray-900" />
-      <input type="file" accept="image/*" ref={fileInputRef} onChange={(e) => setImageFile(e.target.files?.[0] ?? null)} className="w-full rounded border p-2 text-gray-900" />
-
+      <label className="block text-sm font-bold text-nile">Gallery — upload more than one photo, or paste image URLs (one per line). The first photo is the main card photo.</label>
+      <input type="file" accept="image/*" multiple ref={fileInputRef} onChange={(e) => setImageFiles(e.target.files)} className="w-full rounded border p-2 text-gray-900" />
+      <textarea placeholder="https://...\nhttps://..." rows={2} value={galleryUrls} onChange={(e) => setGalleryUrls(e.target.value)} className="w-full rounded border p-2 text-gray-900" />
       {errorMsg && <p className="text-red-600">{errorMsg}</p>}
-
       <button type="submit" className="w-full rounded-full bg-nile px-6 py-3 font-bold text-sand">Add tour</button>
     </form>
   );
