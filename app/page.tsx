@@ -17,16 +17,18 @@ export default async function Home() {
     .order("id");
 
   return (
-    <main className="space-y-16 bg-sand p-6 md:p-10">
+    <main className="bg-sand">
       <Hero />
-      <ChooseYourDay />
-      {tours && <PopularTours tours={tours} />}
-      {tours && <Gallery tours={tours} />}
-      <WhyUs />
-      <BookingSteps />
-      <Reviews />
-      <Faq />
-      <FinalCta />
-  </main>
+      <div className="space-y-16 p-6 md:p-10">
+        <ChooseYourDay />
+        {tours && <PopularTours tours={tours} />}
+        {tours && <Gallery tours={tours} />}
+        <WhyUs />
+        <BookingSteps />
+        <Reviews />
+        <Faq />
+        <FinalCta />
+      </div>
+    </main>
   );
 }
