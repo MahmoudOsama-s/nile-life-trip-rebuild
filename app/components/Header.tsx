@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
@@ -16,12 +17,10 @@ export default function Header() {
   const solid = scrolled || pathname !== "/";
   return (
     <header className={`fixed inset-x-0 top-0 z-50 text-sand transition-all duration-300 ${solid ? "border-b border-white/10 bg-nile/90 shadow-lg backdrop-blur-md" : "bg-transparent"}`}>
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-4">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-3">
         <Link href="/" className="flex items-center gap-3">
-          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-gold text-xl font-bold text-nile">N</span>
-          <span className="leading-tight">
-            <span className="block text-lg font-bold">Nile Life Trip</span>
-            <span className="block text-xs text-sand/70">See Egypt in One Perfect Day</span>
+          <span className="rounded-xl bg-sand/95 px-3 py-1 shadow-lg backdrop-blur-md">
+            <Image src="/logo.svg" alt="Nile Life Trip" width={160} height={40} className="h-10 w-auto" priority />
           </span>
         </Link>
         <nav className="flex items-center gap-1 md:gap-2">
