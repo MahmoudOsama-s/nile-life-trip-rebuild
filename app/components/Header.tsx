@@ -25,6 +25,7 @@ export default function Header() {
           <Link href="/" className="rounded-full px-3 py-2 hover:bg-white/10 hover:text-gold">Home</Link>
           <Link href="/tours" className="rounded-full px-3 py-2 hover:bg-white/10 hover:text-gold">Tours</Link>
           <Link href="/cruises" className="rounded-full px-3 py-2 hover:bg-white/10 hover:text-gold">Cruises</Link>
+          <Link href="/blog" className="rounded-full px-3 py-2 hover:bg-white/10 hover:text-gold">Blog</Link>
           <Link href="/contact" className="rounded-full px-3 py-2 hover:bg-white/10 hover:text-gold">Contact</Link>
           <Link href="/about" className="rounded-full px-3 py-2 hover:bg-white/10 hover:text-gold">About</Link>
         </nav>
