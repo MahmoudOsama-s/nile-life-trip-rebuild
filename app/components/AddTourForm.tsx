@@ -1,0 +1,172 @@
+"use client";
+
+import { useRef, useState } from "react";
+import { supabase } from "../lib/supabase";
+
+export default function AddTourForm({ onAdded }: { onAdded: () => void }) {
+  const [slug, setSlug] = useState("");
+  const [title, setTitle] = useState("");
+  const [city, setCity] = useState("");
+ const [price, setPrice] = useState("");
+ const [oldPrice, setOldPrice] = useState("");
+const [rating, setRating] = useState("");
+  const [duration, setDuration] = useState("");
+  const [description, setDescription] = useState("");
+  const [imageFile, setImageFile] = useState<File | null>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const [errorMsg, setErrorMsg] = useState("");
+
+  async function handleSubmit(e: React.SyntheticEvent) {
+    e.preventDefault();
+    setErrorMsg("");
+
+    let imageUrl: string | null = null;
+
+    if (imageFile) {
+      const fileName = `${Date.now()}-${imageFile.name}`;
+      const { data: uploadData, error: uploadError } = await supabase.storage
+        .from("tour-images")
+        .upload(fileName, imageFile);
+
+      if (uploadError) {
+        setErrorMsg("Could not upload the image. Please try again.");
+        return;
+      }
+
+      const { data: urlData } = supabase.storage
+        .from("tour-images")
+        .getPublicUrl(uploadData.path);
+
+      imageUrl = urlData.publicUrl;
+    }
+
+    const { error } = await supabase.from("tours").insert({
+      slug: slug,
+      title: title,
+      city: city,
+      price: Number(price),
+      old_price: oldPrice ? Number(oldPrice) : null,
+      rating: rating ? Number(rating) : null,
+      duration: duration,
+      description: description,
+      image: imageUrl,
+    });
+
+    if (error) {
+      setErrorMsg("Could not add the tour. Please try again.");
+      return;
+    }
+
+    setSlug("");
+    setTitle("");
+    setCity("");
+    setPrice("");
+    setOldPrice("");
+    setRating("");
+    setDuration("");
+    setDescription("");
+    setImageFile(null);
+    onAdded();
+  }
+
+  return (
+    <form
+      onSubmit={handleSubmit}
+      className="space-y-4 rounded-2xl bg-white p-4 shadow"
+    >
+      <h2 className="text-xl font-bold text-gray-900">Add a tour</h2>
+
+      <input
+        type="text"
+        placeholder="Slug, e.g. luxor-day-tour"
+        required
+        value={slug}
+        onChange={(e) => setSlug(e.target.value)}
+        className="w-full rounded border p-2 text-gray-900"
+      />
+
+      <input
+        type="text"
+        placeholder="Title"
+        required
+        value={title}
+        onChange={(e) => setTitle(e.target.value)}
+        className="w-full rounded border p-2 text-gray-900"
+      />
+
+      <input
+        type="text"
+        placeholder="City"
+        required
+        value={city}
+        onChange={(e) => setCity(e.target.value)}
+        className="w-full rounded border p-2 text-gray-900"
+      />
+
+      <input
+        type="number"
+        placeholder="Price"
+        required
+        min={0}
+        value={price}
+        onChange={(e) => setPrice(e.target.value)}
+        className="w-full rounded border p-2 text-gray-900"
+      />
+
+      <input
+  type="number"
+  placeholder="Old price (optional)"
+  min={0}
+  value={oldPrice}
+  onChange={(e) => setOldPrice(e.target.value)}
+  className="w-full rounded border p-2 text-gray-900"
+/>
+
+<input
+  type="number"
+  placeholder="Rating, e.g. 4.8 (optional)"
+  min={0}
+  max={5}
+  step={0.1}
+  value={rating}
+  onChange={(e) => setRating(e.target.value)}
+  className="w-full rounded border p-2 text-gray-900"
+/>
+
+      <input
+        type="text"
+        placeholder="Duration, e.g. 8 hours"
+        required
+        value={duration}
+        onChange={(e) => setDuration(e.target.value)}
+        className="w-full rounded border p-2 text-gray-900"
+      />
+
+      <input
+        type="text"
+        placeholder="Description"
+        required
+        value={description}
+        onChange={(e) => setDescription(e.target.value)}
+        className="w-full rounded border p-2 text-gray-900"
+      />
+
+      <input
+        type="file"
+        accept="image/*"
+        ref={fileInputRef}
+        onChange={(e) => setImageFile(e.target.files?.[0] ?? null)}
+        className="w-full rounded border p-2 text-gray-900"
+      />
+
+      {errorMsg && <p className="text-red-600">{errorMsg}</p>}
+
+      <button
+        type="submit"
+        className="rounded-full bg-blue-900 px-6 py-2 font-bold text-white"
+      >
+        Add tour
+      </button>
+    </form>
+  );
+}
