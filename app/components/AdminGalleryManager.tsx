@@ -15,6 +15,7 @@ export default function AdminGalleryManager() {
   const [title, setTitle] = useState("");
   const [errorMsg, setErrorMsg] = useState("");
   const [uploading, setUploading] = useState(false);
+  const [visibleCount, setVisibleCount] = useState(12);
   const fileRef = useRef<HTMLInputElement>(null);
 
   async function loadPhotos() {
@@ -70,7 +71,7 @@ export default function AdminGalleryManager() {
         <button type="submit" disabled={uploading} className="rounded-full bg-gold px-6 py-3 font-bold text-nile disabled:opacity-50">{uploading ? "Uploading…" : "Upload photos"}</button>
       </form>
       <div className="grid gap-4 md:grid-cols-3">
-        {photos.map((photo) => (
+        {photos.slice(0, visibleCount).map((photo) => (
           <div key={photo.id} className="overflow-hidden rounded-3xl bg-white shadow">
             <div className="relative h-48"><Image src={photo.image_url} alt={photo.title ?? photo.place ?? "Gallery photo"} fill className="object-cover" /></div>
             <div className="flex items-center justify-between gap-2 p-3">
@@ -81,6 +82,11 @@ export default function AdminGalleryManager() {
         ))}
       </div>
       {photos.length === 0 && <p className="text-gray-600">No gallery photos yet — upload the first ones above.</p>}
+      {photos.length > visibleCount && (
+        <div className="text-center">
+          <button onClick={() => setVisibleCount((c) => c + 12)} className="rounded-full bg-nile px-8 py-3 font-bold text-sand">Show more ({photos.length - visibleCount} left)</button>
+        </div>
+      )}
     </div>
   );
 }
