@@ -5,10 +5,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = "https://nilelifetrip.com";
 
   const { data: tours } = await supabase.from("tours").select("slug");
+  const { data: posts } = await supabase.from("blog_posts").select("slug").eq("published", true);
 
   const tourUrls =
     tours?.map((tour) => ({
       url: `${baseUrl}/tours/${tour.slug}`,
+      lastModified: new Date(),
+    })) ?? [];
+
+  const postUrls =
+    posts?.map((post) => ({
+      url: `${baseUrl}/blog/${post.slug}`,
       lastModified: new Date(),
     })) ?? [];
 
@@ -18,6 +25,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${baseUrl}/cruises`, lastModified: new Date() },
     { url: `${baseUrl}/about`, lastModified: new Date() },
     { url: `${baseUrl}/contact`, lastModified: new Date() },
+    { url: `${baseUrl}/blog`, lastModified: new Date() },
     ...tourUrls,
+    ...postUrls,
   ];
 }
