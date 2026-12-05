@@ -1,7 +1,8 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { supabase } from "../lib/supabase";
+import TourPhotoPicker from "./TourPhotoPicker";
 
 function toList(text: string): string[] {
   return text.split("\n").map((s) => s.trim()).filter(Boolean);
@@ -20,25 +21,14 @@ const [rating, setRating] = useState("");
   const [seoDescription, setSeoDescription] = useState("");
   const [included, setIncluded] = useState("");
   const [excluded, setExcluded] = useState("");
-  const [galleryUrls, setGalleryUrls] = useState("");
-  const [imageFiles, setImageFiles] = useState<FileList | null>(null);
-  const fileInputRef = useRef<HTMLInputElement>(null);
+  const [selectedPhotos, setSelectedPhotos] = useState<string[]>([]);
   const [errorMsg, setErrorMsg] = useState("");
 
   async function handleSubmit(e: React.SyntheticEvent) {
     e.preventDefault();
     setErrorMsg("");
 
-    const gallery: string[] = toList(galleryUrls);
-    if (imageFiles) {
-      for (const file of Array.from(imageFiles)) {
-        const fileName = `${Date.now()}-${file.name}`;
-        const { data: uploadData, error: uploadError } = await supabase.storage.from("tour-images").upload(fileName, file);
-        if (uploadError) { setErrorMsg("Could not upload the image. Please try again."); return; }
-        const { data: urlData } = supabase.storage.from("tour-images").getPublicUrl(uploadData.path);
-        gallery.push(urlData.publicUrl);
-      }
-    }
+    const gallery: string[] = selectedPhotos;
     const imageUrl = gallery[0] ?? null;
 
     const { error } = await supabase.from("tours").insert({
@@ -63,8 +53,7 @@ const [rating, setRating] = useState("");
       return;
     }
 
-    setSlug(""); setTitle(""); setCity(""); setPrice(""); setOldPrice(""); setRating(""); setDuration(""); setDescription(""); setIncluded(""); setExcluded(""); setGalleryUrls(""); setImageFiles(null);
-    if (fileInputRef.current) fileInputRef.current.value = "";
+    setSlug(""); setTitle(""); setCity(""); setPrice(""); setOldPrice(""); setRating(""); setDuration(""); setDescription(""); setIncluded(""); setExcluded(""); setSelectedPhotos([]);
     onAdded();
   }
 
@@ -87,9 +76,8 @@ const [rating, setRating] = useState("");
       <input type="text" placeholder="SEO title (optional)" value={seoTitle} onChange={(e) => setSeoTitle(e.target.value)} className="w-full rounded-2xl border border-nile/20 bg-sand/50 p-3 text-gray-900 focus:border-gold focus:outline-none" />
       <label className="block text-sm font-bold text-nile">SEO — description for Google (optional, 150 characters)</label>
       <textarea placeholder="SEO description (optional)" rows={2} value={seoDescription} onChange={(e) => setSeoDescription(e.target.value)} className="w-full rounded-2xl border border-nile/20 bg-sand/50 p-3 text-gray-900 focus:border-gold focus:outline-none" />
-      <label className="block text-sm font-bold text-nile">Gallery — upload more than one photo, or paste image URLs (one per line). The first photo is the main card photo.</label>
-      <input type="file" accept="image/*" multiple ref={fileInputRef} onChange={(e) => setImageFiles(e.target.files)} className="w-full rounded-2xl border border-nile/20 bg-sand/50 p-3 text-gray-900 focus:border-gold focus:outline-none" />
-      <textarea placeholder="https://...\nhttps://..." rows={2} value={galleryUrls} onChange={(e) => setGalleryUrls(e.target.value)} className="w-full rounded-2xl border border-nile/20 bg-sand/50 p-3 text-gray-900 focus:border-gold focus:outline-none" />
+      <label className="block text-sm font-bold text-nile">Photos — pick from the Gallery (already compressed to WebP). The first photo you pick is the main card photo.</label>
+      <TourPhotoPicker selected={selectedPhotos} onChange={setSelectedPhotos} />
       {errorMsg && <p className="text-red-600">{errorMsg}</p>}
       <button type="submit" className="w-full rounded-full bg-nile px-6 py-3 font-bold text-sand">Add tour</button>
     </form>
