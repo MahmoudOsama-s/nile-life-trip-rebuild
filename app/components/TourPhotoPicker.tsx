@@ -23,7 +23,7 @@ export default function TourPhotoPicker({ selected, onChange }: { selected: stri
         const index = selected.indexOf(photo.image_url);
         return (
           <button type="button" key={photo.id} onClick={() => toggle(photo.image_url)} className={`relative h-24 overflow-hidden rounded-2xl ${isSelected ? "ring-4 ring-gold" : "opacity-70"}`}>
-            <Image src={photo.image_url} alt={photo.title ?? photo.place ?? "Gallery photo"} fill className="bg-nile object-contain" />
+            <Image src={photo.image_url} alt={photo.title ?? photo.place ?? "Gallery photo"} fill className="object-cover object-center" />
             {isSelected && <span className="absolute left-1 top-1 rounded-full bg-gold px-2 py-0.5 text-xs font-bold text-nile">{index === 0 ? "Main" : index + 1}</span>}
           </button>
         );
