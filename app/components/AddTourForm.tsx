@@ -65,25 +65,26 @@ const [rating, setRating] = useState("");
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4 rounded-2xl bg-white p-4 shadow">
+    <form onSubmit={handleSubmit} className="space-y-4 rounded-3xl border border-white/40 bg-white/80 p-6 shadow-lg backdrop-blur-md">
       <h2 className="text-xl font-bold text-nile">Add a tour</h2>
-      <input type="text" placeholder="Slug, e.g. luxor-day-tour" required value={slug} onChange={(e) => setSlug(e.target.value)} className="w-full rounded border p-2 text-gray-900" />
-      <input type="text" placeholder="Title" required value={title} onChange={(e) => setTitle(e.target.value)} className="w-full rounded border p-2 text-gray-900" />
-      <input type="text" placeholder="City" required value={city} onChange={(e) => setCity(e.target.value)} className="w-full rounded border p-2 text-gray-900" />
-      <input type="number" placeholder="Price" required min={0} value={price} onChange={(e) => setPrice(e.target.value)} className="w-full rounded border p-2 text-gray-900" />
-      <input type="number" placeholder="Old price (optional)" min={0} value={oldPrice} onChange={(e) => setOldPrice(e.target.value)} className="w-full rounded border p-2 text-gray-900" />
-      <input type="number" placeholder="Rating, e.g. 4.8 (optional)" min={0} max={5} step={0.1} value={rating} onChange={(e) => setRating(e.target.value)} className="w-full rounded border p-2 text-gray-900" />
-      <input type="text" placeholder="Duration, e.g. 8 hours" required value={duration} onChange={(e) => setDuration(e.target.value)} className="w-full rounded border p-2 text-gray-900" />
-      <input type="text" placeholder="Description" required value={description} onChange={(e) => setDescription(e.target.value)} className="w-full rounded border p-2 text-gray-900" />
+      <input type="text" placeholder="Slug, e.g. luxor-day-tour" required value={slug} onChange={(e) => setSlug(e.target.value)} className="w-full rounded-2xl border border-nile/20 bg-sand/50 p-3 text-gray-900 focus:border-gold focus:outline-none" />
+      <input type="text" placeholder="Title" required value={title} onChange={(e) => setTitle(e.target.value)} className="w-full rounded-2xl border border-nile/20 bg-sand/50 p-3 text-gray-900 focus:border-gold focus:outline-none" />
+      <input type="text" placeholder="City" required value={city} onChange={(e) => setCity(e.target.value)} className="w-full rounded-2xl border border-nile/20 bg-sand/50 p-3 text-gray-900 focus:border-gold focus:outline-none" />
+      <input type="number" placeholder="Price" required min={0} value={price} onChange={(e) => setPrice(e.target.value)} className="w-full rounded-2xl border border-nile/20 bg-sand/50 p-3 text-gray-900 focus:border-gold focus:outline-none" />
+      <input type="number" placeholder="Old price (optional)" min={0} value={oldPrice} onChange={(e) => setOldPrice(e.target.value)} className="w-full rounded-2xl border border-nile/20 bg-sand/50 p-3 text-gray-900 focus:border-gold focus:outline-none" />
+      <input type="number" placeholder="Rating, e.g. 4.8 (optional)" min={0} max={5} step={0.1} value={rating} onChange={(e) => setRating(e.target.value)} className="w-full rounded-2xl border border-nile/20 bg-sand/50 p-3 text-gray-900 focus:border-gold focus:outline-none" />
+      <input type="text" placeholder="Duration, e.g. 8 hours" required value={duration} onChange={(e) => setDuration(e.target.value)} className="w-full rounded-2xl border border-nile/20 bg-sand/50 p-3 text-gray-900 focus:border-gold focus:outline-none" />
+      <input type="text" placeholder="Description" required value={description} onChange={(e) => setDescription(e.target.value)} className="w-full rounded-2xl border border-nile/20 bg-sand/50 p-3 text-gray-900 focus:border-gold focus:outline-none" />
       <label className="block text-sm font-bold text-nile">Included — one item per line</label>
-      <textarea placeholder={"Local guide\nPrivate transport\nEntrance tickets"} rows={3} value={included} onChange={(e) => setIncluded(e.target.value)} className="w-full rounded border p-2 text-gray-900" />
+      <textarea placeholder={"Local guide\nPrivate transport\nEntrance tickets"} rows={3} value={included} onChange={(e) => setIncluded(e.target.value)} className="w-full rounded-2xl border border-nile/20 bg-sand/50 p-3 text-gray-900 focus:border-gold focus:outline-none" />
       <label className="block text-sm font-bold text-nile">Excluded — one item per line</label>
-      <textarea placeholder={"Personal expenses\nTips"} rows={2} value={excluded} onChange={(e) => setExcluded(e.target.value)} className="w-full rounded border p-2 text-gray-900" />
+      <textarea placeholder={"Personal expenses\nTips"} rows={2} value={excluded} onChange={(e) => setExcluded(e.target.value)} className="w-full rounded-2xl border border-nile/20 bg-sand/50 p-3 text-gray-900 focus:border-gold focus:outline-none" />
       <label className="block text-sm font-bold text-nile">Gallery — upload more than one photo, or paste image URLs (one per line). The first photo is the main card photo.</label>
-      <input type="file" accept="image/*" multiple ref={fileInputRef} onChange={(e) => setImageFiles(e.target.files)} className="w-full rounded border p-2 text-gray-900" />
-      <textarea placeholder="https://...\nhttps://..." rows={2} value={galleryUrls} onChange={(e) => setGalleryUrls(e.target.value)} className="w-full rounded border p-2 text-gray-900" />
+      <input type="file" accept="image/*" multiple ref={fileInputRef} onChange={(e) => setImageFiles(e.target.files)} className="w-full rounded-2xl border border-nile/20 bg-sand/50 p-3 text-gray-900 focus:border-gold focus:outline-none" />
+      <textarea placeholder="https://...\nhttps://..." rows={2} value={galleryUrls} onChange={(e) => setGalleryUrls(e.target.value)} className="w-full rounded-2xl border border-nile/20 bg-sand/50 p-3 text-gray-900 focus:border-gold focus:outline-none" />
       {errorMsg && <p className="text-red-600">{errorMsg}</p>}
       <button type="submit" className="w-full rounded-full bg-nile px-6 py-3 font-bold text-sand">Add tour</button>
     </form>
   );
 }
+
