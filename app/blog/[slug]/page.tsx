@@ -13,7 +13,16 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const post = await getPostBySlug(slug);
-  return { title: post ? `${post.title} | Nile Life Trip Blog` : "Blog | Nile Life Trip" };
+  if (!post) return { title: "Blog | Nile Life Trip" };
+  return {
+    title: post.seo_title ?? `${post.title} | Nile Life Trip Blog`,
+    description: post.seo_description ?? post.excerpt,
+    openGraph: {
+      title: post.seo_title ?? `${post.title} | Nile Life Trip Blog`,
+      description: post.seo_description ?? post.excerpt,
+      images: post.image ? [{ url: post.image }] : [],
+    },
+  };
 }
 
 export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
