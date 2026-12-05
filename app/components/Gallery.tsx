@@ -56,7 +56,7 @@ export default function Gallery({ photos }: GalleryProps) {
         <div className="grid gap-4 md:grid-cols-3">
           {shown.map((photo, i) => (
             <button key={photo.id} onClick={() => setOpen(i)} className="group relative overflow-hidden rounded-2xl text-left">
-              <Image src={photo.image_url} alt={photo.title ?? photo.place ?? "Gallery photo"} width={800} height={600} className="h-48 w-full object-cover transition duration-500 group-hover:scale-105" />
+              <Image src={photo.image_url} alt={photo.title ?? photo.place ?? "Gallery photo"} width={800} height={600} className="h-48 w-full bg-nile object-contain transition duration-500 group-hover:scale-105" />
               {(photo.title || photo.place) && <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-nile/90 to-transparent px-4 pb-3 pt-8 font-bold text-sand">{photo.title ?? photo.place}</span>}
             </button>
           ))}
@@ -73,7 +73,7 @@ export default function Gallery({ photos }: GalleryProps) {
       {selected && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-nile/90 p-4" onClick={() => setOpen(null)}>
           <div className="relative w-full max-w-3xl">
-            <Image src={selected.image_url} alt={selected.title ?? selected.place ?? "Gallery photo"} width={1200} height={800} className="h-auto w-full rounded-2xl object-cover" />
+            <Image src={selected.image_url} alt={selected.title ?? selected.place ?? "Gallery photo"} width={1200} height={800} className="h-auto max-h-[75vh] w-full rounded-2xl bg-nile object-contain" />
             {(selected.title || selected.place) && <p className="mt-3 text-center text-lg font-bold text-sand">{selected.title ?? selected.place}</p>}
             <button onClick={() => setOpen(null)} aria-label="Close" className="absolute -top-3 -right-3 rounded-full bg-gold px-4 py-2 font-bold text-nile">✕</button>
           </div>
