@@ -154,7 +154,7 @@ async function deleteReview(id: number) {
               <h2 className="text-2xl font-bold text-nile">Tours</h2>
               <button onClick={() => setShowAddTour(!showAddTour)} className="rounded-full bg-gold px-5 py-2 font-bold text-nile">{showAddTour ? "Cancel" : "+ Add Tour"}</button>
             </div>
-            {showAddTour && <AddTourForm onAdded={() => { loadTours(); setShowAddTour(false); }} />
+            {showAddTour && <AddTourForm onAdded={() => { loadTours(); setShowAddTour(false); }} />}
             <AdminToursList tours={tours} onDelete={deleteTour} onEdit={setEditingTour} />
             {editingTour && (
               <EditTourForm tour={editingTour} onSaved={() => { setEditingTour(null); loadTours(); }} onCancel={() => setEditingTour(null)} />
@@ -180,4 +180,5 @@ async function deleteReview(id: number) {
     </div>
   );
 }
+
 
