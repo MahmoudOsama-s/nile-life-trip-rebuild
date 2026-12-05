@@ -16,6 +16,8 @@ export default function AddTourForm({ onAdded }: { onAdded: () => void }) {
 const [rating, setRating] = useState("");
   const [duration, setDuration] = useState("");
   const [description, setDescription] = useState("");
+  const [seoTitle, setSeoTitle] = useState("");
+  const [seoDescription, setSeoDescription] = useState("");
   const [included, setIncluded] = useState("");
   const [excluded, setExcluded] = useState("");
   const [galleryUrls, setGalleryUrls] = useState("");
@@ -48,6 +50,8 @@ const [rating, setRating] = useState("");
       rating: rating ? Number(rating) : null,
       duration: duration,
       description: description,
+      seo_title: seoTitle || null,
+      seo_description: seoDescription || null,
       included: toList(included),
       excluded: toList(excluded),
       images: gallery,
@@ -79,6 +83,10 @@ const [rating, setRating] = useState("");
       <textarea placeholder={"Local guide\nPrivate transport\nEntrance tickets"} rows={3} value={included} onChange={(e) => setIncluded(e.target.value)} className="w-full rounded-2xl border border-nile/20 bg-sand/50 p-3 text-gray-900 focus:border-gold focus:outline-none" />
       <label className="block text-sm font-bold text-nile">Excluded — one item per line</label>
       <textarea placeholder={"Personal expenses\nTips"} rows={2} value={excluded} onChange={(e) => setExcluded(e.target.value)} className="w-full rounded-2xl border border-nile/20 bg-sand/50 p-3 text-gray-900 focus:border-gold focus:outline-none" />
+      <label className="block text-sm font-bold text-nile">SEO — title for Google (optional, e.g. Giza Pyramids Day Tour | Nile Life Trip)</label>
+      <input type="text" placeholder="SEO title (optional)" value={seoTitle} onChange={(e) => setSeoTitle(e.target.value)} className="w-full rounded-2xl border border-nile/20 bg-sand/50 p-3 text-gray-900 focus:border-gold focus:outline-none" />
+      <label className="block text-sm font-bold text-nile">SEO — description for Google (optional, 150 characters)</label>
+      <textarea placeholder="SEO description (optional)" rows={2} value={seoDescription} onChange={(e) => setSeoDescription(e.target.value)} className="w-full rounded-2xl border border-nile/20 bg-sand/50 p-3 text-gray-900 focus:border-gold focus:outline-none" />
       <label className="block text-sm font-bold text-nile">Gallery — upload more than one photo, or paste image URLs (one per line). The first photo is the main card photo.</label>
       <input type="file" accept="image/*" multiple ref={fileInputRef} onChange={(e) => setImageFiles(e.target.files)} className="w-full rounded-2xl border border-nile/20 bg-sand/50 p-3 text-gray-900 focus:border-gold focus:outline-none" />
       <textarea placeholder="https://...\nhttps://..." rows={2} value={galleryUrls} onChange={(e) => setGalleryUrls(e.target.value)} className="w-full rounded-2xl border border-nile/20 bg-sand/50 p-3 text-gray-900 focus:border-gold focus:outline-none" />
