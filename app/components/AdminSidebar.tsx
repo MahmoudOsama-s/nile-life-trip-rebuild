@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 
-export type AdminSection = "overview" | "tours" | "bookings" | "reviews" | "blog" | "hero-slides";
+export type AdminSection = "overview" | "tours" | "bookings" | "reviews" | "blog" | "hero-slides" | "gallery";
 
 const LINKS: { id: AdminSection; label: string }[] = [
   { id: "overview", label: "Overview" },
@@ -12,6 +12,7 @@ const LINKS: { id: AdminSection; label: string }[] = [
   { id: "reviews", label: "Reviews" },
   { id: "blog", label: "Blog" },
   { id: "hero-slides", label: "Hero Slides" },
+  { id: "gallery", label: "Gallery" },
 ];
 
 export default function AdminSidebar({ active, onSelect, onSignOut }: { active: AdminSection; onSelect: (section: AdminSection) => void; onSignOut: () => void }) {
