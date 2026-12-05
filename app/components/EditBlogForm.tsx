@@ -12,11 +12,13 @@ export default function EditBlogForm({ post, onSaved, onCancel }: { post: BlogPo
   const [readTime, setReadTime] = useState(post.read_time);
   const [tourSlug, setTourSlug] = useState(post.tour_slug ?? "");
   const [image, setImage] = useState(post.image);
+  const [seoTitle, setSeoTitle] = useState((post as any).seo_title ?? "");
+  const [seoDescription, setSeoDescription] = useState((post as any).seo_description ?? "");
   const [message, setMessage] = useState("");
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    const { error } = await supabase.from("blog_posts").update({ title, category, excerpt, content, read_time: readTime, tour_slug: tourSlug || null, image }).eq("id", post.id);
+    const { error } = await supabase.from("blog_posts").update({ title, category, excerpt, content, read_time: readTime, tour_slug: tourSlug || null, image, seo_title: seoTitle || null, seo_description: seoDescription || null }).eq("id", post.id);
     if (error) { setMessage(`Failed: ${error.message}`); return; }
     onSaved();
   }
@@ -36,6 +38,8 @@ export default function EditBlogForm({ post, onSaved, onCancel }: { post: BlogPo
       <textarea value={content} onChange={(e) => setContent(e.target.value)} placeholder="Article content" rows={5} className={input} />
       <input value={tourSlug} onChange={(e) => setTourSlug(e.target.value)} placeholder="Related tour slug (optional)" className={input} />
       <input value={image} onChange={(e) => setImage(e.target.value)} placeholder="Image URL" className={input} />
+      <input value={seoTitle} onChange={(e) => setSeoTitle(e.target.value)} placeholder="SEO title for Google (optional)" className={input} />
+      <textarea value={seoDescription} onChange={(e) => setSeoDescription(e.target.value)} placeholder="SEO description for Google (optional)" rows={2} className={input} />
       <div className="flex flex-wrap gap-2">
         <button type="submit" className="rounded-full bg-gold px-6 py-3 font-bold text-nile">Save changes</button>
         <button type="button" onClick={onCancel} className="rounded-full bg-gray-200 px-6 py-3 font-bold text-gray-900">Cancel</button>
