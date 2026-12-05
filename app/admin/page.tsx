@@ -9,6 +9,7 @@ import AdminReviewsList from "../components/AdminReviewsList";
 import AdminBookingsList from "../components/AdminBookingsList";
 import EditTourForm from "../components/EditTourForm";
 import AdminSlidesManager from "../components/AdminSlidesManager";
+import AdminGalleryManager from "../components/AdminGalleryManager";
 import AddBlogForm from "../components/AddBlogForm";
 import AdminBlogList from "../components/AdminBlogList";
 import EditBlogForm from "../components/EditBlogForm";
@@ -51,6 +52,7 @@ const SECTION_TITLES: Record<AdminSection, string> = {
   reviews: "Reviews",
   blog: "Blog",
   "hero-slides": "Hero Slides",
+  gallery: "Gallery",
 };
 
 export default function AdminDashboard() {
@@ -148,6 +150,7 @@ async function deleteReview(id: number) {
         </div>
         {section === "overview" && <AdminOverview tours={tours} bookings={bookings} reviews={reviews} />}
         {section === "hero-slides" && <AdminSlidesManager />}
+        {section === "gallery" && <AdminGalleryManager />}
         {section === "tours" && (
           <section className="space-y-6">
             <div className="flex flex-wrap items-center justify-between gap-3">
