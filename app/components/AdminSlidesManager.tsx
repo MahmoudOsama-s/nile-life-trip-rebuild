@@ -2,14 +2,17 @@
 
 import { useEffect, useState } from "react";
 import { supabase } from "../lib/supabase";
+import Image from "next/image";
 
 type Slide = { id: number; title: string | null; subtitle: string | null; image: string | null; sort_order: number; active: boolean };
 
 export default function AdminSlidesManager() {
   const [slides, setSlides] = useState<Slide[]>([]);
+  const [showForm, setShowForm] = useState(false);
   const [title, setTitle] = useState("");
   const [subtitle, setSubtitle] = useState("");
   const [image, setImage] = useState("");
+  const [editing, setEditing] = useState<Slide | null>(null);
 
   async function load() {
     const { data } = await supabase.from("hero_slides").select("*").order("sort_order");
@@ -21,13 +24,20 @@ export default function AdminSlidesManager() {
     e.preventDefault();
     const { error } = await supabase.from("hero_slides").insert({ title, subtitle, image, sort_order: slides.length, active: true });
     if (error) { alert(error.message); return; }
-    setTitle(""); setSubtitle(""); setImage(""); load();
+    setTitle(""); setSubtitle(""); setImage(""); setShowForm(false); load();
+  }
+  async function saveEdit(e: React.FormEvent) {
+    e.preventDefault();
+    if (!editing) return;
+    await supabase.from("hero_slides").update({ title: editing.title, subtitle: editing.subtitle, image: editing.image }).eq("id", editing.id);
+    setEditing(null); load();
   }
   async function toggleSlide(slide: Slide) {
     await supabase.from("hero_slides").update({ active: !slide.active }).eq("id", slide.id);
     load();
   }
   async function deleteSlide(id: number) {
+    if (!confirm("Delete this slide?")) return;
     await supabase.from("hero_slides").delete().eq("id", id);
     load();
   }
@@ -42,24 +52,48 @@ export default function AdminSlidesManager() {
 
   return (
     <section className="space-y-4 rounded-3xl border border-white/40 bg-white/70 p-6 shadow-lg backdrop-blur-md">
-      <h2 className="text-xl font-bold text-nile">Hero Slides</h2>
-      <form onSubmit={addSlide} className="flex flex-wrap gap-2">
-        <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Title" required className="rounded-full border px-4 py-2" />
-        <input value={subtitle} onChange={(e) => setSubtitle(e.target.value)} placeholder="Subtitle" className="rounded-full border px-4 py-2" />
-        <input value={image} onChange={(e) => setImage(e.target.value)} placeholder="Image e.g. /giza-pyramids.jpg" required className="rounded-full border px-4 py-2" />
-        <button className="rounded-full bg-nile px-4 py-2 font-bold text-sand">Add Slide</button>
-      </form>
-      <ul className="space-y-2">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 className="text-xl font-bold text-nile">Hero Slides ({slides.length})</h2>
+        <button onClick={() => setShowForm(!showForm)} className="rounded-full bg-gold px-5 py-2 font-bold text-nile">{showForm ? "Cancel" : "+ Add Slide"}</button>
+      </div>
+      {showForm && (
+        <form onSubmit={addSlide} className="space-y-3 rounded-2xl bg-white p-4 shadow">
+          <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Title" required className="w-full rounded-2xl border border-nile/20 bg-sand/50 p-3 focus:border-gold focus:outline-none" />
+          <input value={subtitle} onChange={(e) => setSubtitle(e.target.value)} placeholder="Subtitle" className="w-full rounded-2xl border border-nile/20 bg-sand/50 p-3 focus:border-gold focus:outline-none" />
+          <input value={image} onChange={(e) => setImage(e.target.value)} placeholder="Image e.g. /giza-pyramids.jpg" required className="w-full rounded-2xl border border-nile/20 bg-sand/50 p-3 focus:border-gold focus:outline-none" />
+          <button className="w-full rounded-full bg-nile px-4 py-3 font-bold text-sand">Add Slide</button>
+        </form>
+      )}
+      {editing && (
+        <form onSubmit={saveEdit} className="space-y-3 rounded-2xl bg-white p-4 shadow">
+          <h3 className="font-bold text-nile">Edit slide</h3>
+          <input value={editing.title ?? ""} onChange={(e) => setEditing({ ...editing, title: e.target.value })} placeholder="Title" required className="w-full rounded-2xl border border-nile/20 bg-sand/50 p-3 focus:border-gold focus:outline-none" />
+          <input value={editing.subtitle ?? ""} onChange={(e) => setEditing({ ...editing, subtitle: e.target.value })} placeholder="Subtitle" className="w-full rounded-2xl border border-nile/20 bg-sand/50 p-3 focus:border-gold focus:outline-none" />
+          <input value={editing.image ?? ""} onChange={(e) => setEditing({ ...editing, image: e.target.value })} placeholder="Image" required className="w-full rounded-2xl border border-nile/20 bg-sand/50 p-3 focus:border-gold focus:outline-none" />
+          <div className="flex flex-wrap gap-2">
+            <button className="rounded-full bg-gold px-5 py-2 font-bold text-nile">Save changes</button>
+            <button type="button" onClick={() => setEditing(null)} className="rounded-full bg-gray-200 px-5 py-2 font-bold text-gray-900">Cancel</button>
+          </div>
+        </form>
+      )}
+      <ul className="space-y-3">
         {slides.map((s) => (
-          <li key={s.id} className="flex flex-wrap items-center gap-2 rounded-2xl bg-sand p-3">
-            <span className="font-bold text-nile">{s.title}</span>
-            <span className="text-gray-600">{s.image}</span>
-            <button onClick={() => move(s.id, -1)} className="font-bold text-nile">↑</button>
-            <button onClick={() => move(s.id, 1)} className="font-bold text-nile">↓</button>
-            <button onClick={() => toggleSlide(s)} className="rounded-full bg-gold px-3 py-1 font-bold text-nile">{s.active ? "Hide" : "Show"}</button>
-            <button onClick={() => deleteSlide(s.id)} className="rounded-full bg-red-600 px-3 py-1 font-bold text-white">Delete</button>
+          <li key={s.id} className="flex flex-wrap items-center gap-3 rounded-2xl bg-sand p-3">
+            {s.image && <Image src={s.image} alt={s.title ?? "Slide"} width={120} height={70} className="h-14 w-24 rounded-xl object-cover" />}
+            <div className="min-w-0 flex-1">
+              <p className="font-bold text-nile">{s.title}</p>
+              <p className="truncate text-sm text-gray-600">{s.subtitle ?? ""} • {s.image}</p>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <button onClick={() => move(s.id, -1)} className="rounded-full bg-white px-3 py-1 font-bold text-nile shadow">↑</button>
+              <button onClick={() => move(s.id, 1)} className="rounded-full bg-white px-3 py-1 font-bold text-nile shadow">↓</button>
+              <button onClick={() => setEditing(s)} className="rounded-full bg-gold px-3 py-1 font-bold text-nile">Edit</button>
+              <button onClick={() => toggleSlide(s)} className="rounded-full bg-nile px-3 py-1 font-bold text-sand">{s.active ? "Hide" : "Show"}</button>
+              <button onClick={() => deleteSlide(s.id)} className="rounded-full bg-red-600 px-3 py-1 font-bold text-white">Delete</button>
+            </div>
           </li>
         ))}
+        {slides.length === 0 && <p className="text-gray-600">No slides yet — add your first slide.</p>}
       </ul>
     </section>
   );
