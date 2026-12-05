@@ -1,0 +1,86 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
+import { supabase } from "../lib/supabase";
+import { compressImage } from "../lib/compressImage";
+
+type GalleryPhoto = { id: number; image_url: string; title: string | null; place: string | null };
+
+const PLACES = ["Giza", "Cairo", "Alexandria", "Nile Cruise"];
+
+export default function AdminGalleryManager() {
+  const [photos, setPhotos] = useState<GalleryPhoto[]>([]);
+  const [place, setPlace] = useState("Giza");
+  const [title, setTitle] = useState("");
+  const [errorMsg, setErrorMsg] = useState("");
+  const [uploading, setUploading] = useState(false);
+  const fileRef = useRef<HTMLInputElement>(null);
+
+  async function loadPhotos() {
+    const { data } = await supabase.from("gallery_photos").select("*").order("created_at", { ascending: false });
+    setPhotos(data ?? []);
+  }
+  useEffect(() => { loadPhotos(); }, []);
+
+  async function handleUpload(e: React.SyntheticEvent) {
+    e.preventDefault();
+    const files = fileRef.current?.files;
+    if (!files || files.length === 0) { setErrorMsg("Choose at least one photo."); return; }
+    setErrorMsg("");
+    setUploading(true);
+    for (const file of Array.from(files)) {
+      // Compress to WebP (max 1200px) before upload, so no heavy photo reaches the site.
+      const webp = await compressImage(file, 1200, 0.8);
+      const fileName = `${Date.now()}-${webp.name}`;
+      const { error: upErr } = await supabase.storage.from("gallery-images").upload(fileName, webp);
+      if (upErr) { setErrorMsg(`Could not upload ${file.name}: ${upErr.message}`); setUploading(false); return; }
+      const { data } = supabase.storage.from("gallery-images").getPublicUrl(fileName);
+      const { error: dbErr } = await supabase.from("gallery_photos").insert({ image_url: data.publicUrl, title: title || null, place });
+      if (dbErr) { setErrorMsg(`Could not save ${file.name}: ${dbErr.message}`); setUploading(false); return; }
+    }
+    setTitle("");
+    if (fileRef.current) fileRef.current.value = "";
+    setUploading(false);
+    loadPhotos();
+  }
+
+  async function handleDelete(photo: GalleryPhoto) {
+    if (!confirm(`Delete this photo from the gallery?`)) return;
+    const { error } = await supabase.from("gallery_photos").delete().eq("id", photo.id);
+    if (error) { setErrorMsg(`Could not delete: ${error.message}`); return; }
+    const fileName = photo.image_url.split("/gallery-images/")[1];
+    if (fileName) await supabase.storage.from("gallery-images").remove([decodeURIComponent(fileName)]);
+    loadPhotos();
+  }
+
+  return (
+    <div className="space-y-6">
+      <form onSubmit={handleUpload} className="space-y-3 rounded-3xl border border-white/40 bg-white/80 p-6 shadow-lg backdrop-blur-md">
+        <h3 className="text-xl font-bold text-nile">Add photos to the Gallery</h3>
+        <p className="text-sm text-gray-600">Every photo is compressed and converted to WebP (max 1200px) before upload, so the site stays fast.</p>
+        <div className="flex flex-wrap gap-3">
+          <select value={place} onChange={(e) => setPlace(e.target.value)} className="rounded-2xl border border-nile/20 bg-sand/50 p-3 font-bold text-nile focus:border-gold focus:outline-none">
+            {PLACES.map((p) => <option key={p} value={p}>{p}</option>)}
+          </select>
+          <input type="text" placeholder="Caption (optional)" value={title} onChange={(e) => setTitle(e.target.value)} className="flex-1 rounded-2xl border border-nile/20 bg-sand/50 p-3 focus:border-gold focus:outline-none" />
+        </div>
+        <input ref={fileRef} type="file" accept="image/*" multiple className="w-full rounded-2xl border border-nile/20 bg-sand/50 p-3" />
+        {errorMsg && <p className="font-bold text-red-600">{errorMsg}</p>}
+        <button type="submit" disabled={uploading} className="rounded-full bg-gold px-6 py-3 font-bold text-nile disabled:opacity-50">{uploading ? "Uploading…" : "Upload photos"}</button>
+      </form>
+      <div className="grid gap-4 md:grid-cols-3">
+        {photos.map((photo) => (
+          <div key={photo.id} className="overflow-hidden rounded-3xl bg-white shadow">
+            <div className="relative h-48"><Image src={photo.image_url} alt={photo.title ?? photo.place ?? "Gallery photo"} fill className="object-cover" /></div>
+            <div className="flex items-center justify-between gap-2 p-3">
+              <p className="truncate text-sm font-bold text-nile">{photo.title ?? photo.place ?? "Photo"}</p>
+              <button onClick={() => handleDelete(photo)} className="shrink-0 rounded-full bg-red-600 px-3 py-1 text-sm font-bold text-white">Delete</button>
+            </div>
+          </div>
+        ))}
+      </div>
+      {photos.length === 0 && <p className="text-gray-600">No gallery photos yet — upload the first ones above.</p>}
+    </div>
+  );
+}
