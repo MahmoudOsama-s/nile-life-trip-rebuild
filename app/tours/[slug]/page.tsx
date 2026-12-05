@@ -34,11 +34,6 @@ export async function generateMetadata({
     },
   };
 }
-export async function generateStaticParams() {
-  const { data: tours } = await supabase.from("tours").select("slug");
-  return (tours ?? []).map((tour) => ({ slug: tour.slug }));
-}
-
 export default async function TourDetails({
   params,
 }: {
