@@ -5,7 +5,7 @@ import Image from "next/image";
 import { supabase } from "../lib/supabase";
 import { compressImage } from "../lib/compressImage";
 
-type GalleryPhoto = { id: number; image_url: string; title: string | null; place: string | null };
+type GalleryPhoto = { id: number; image_url: string; title: string | null; place: string | null; sort_order: number | null };
 
 const PLACES = ["Giza", "Cairo", "Alexandria", "Nile Cruise"];
 
@@ -19,7 +19,7 @@ export default function AdminGalleryManager() {
   const fileRef = useRef<HTMLInputElement>(null);
 
   async function loadPhotos() {
-    const { data } = await supabase.from("gallery_photos").select("*").order("created_at", { ascending: false });
+    const { data } = await supabase.from("gallery_photos").select("*").order("sort_order", { ascending: true });
     setPhotos(data ?? []);
   }
   useEffect(() => { loadPhotos(); }, []);
@@ -37,12 +37,23 @@ export default function AdminGalleryManager() {
       const { error: upErr } = await supabase.storage.from("gallery-images").upload(fileName, webp);
       if (upErr) { setErrorMsg(`Could not upload ${file.name}: ${upErr.message}`); setUploading(false); return; }
       const { data } = supabase.storage.from("gallery-images").getPublicUrl(fileName);
-      const { error: dbErr } = await supabase.from("gallery_photos").insert({ image_url: data.publicUrl, title: title || null, place });
+      // New photos go to the beginning: sort_order lower than the current first photo.
+      const minOrder = photos.length ? Math.min(...photos.map((p) => p.sort_order ?? 0)) : 0;
+      const { error: dbErr } = await supabase.from("gallery_photos").insert({ image_url: data.publicUrl, title: title || null, place, sort_order: minOrder - 1 });
       if (dbErr) { setErrorMsg(`Could not save ${file.name}: ${dbErr.message}`); setUploading(false); return; }
     }
     setTitle("");
     if (fileRef.current) fileRef.current.value = "";
     setUploading(false);
+    loadPhotos();
+  }
+
+  async function movePhoto(photo: GalleryPhoto, direction: -1 | 1) {
+    const index = photos.findIndex((p) => p.id === photo.id);
+    const other = photos[index + direction];
+    if (!other) return;
+    await supabase.from("gallery_photos").update({ sort_order: other.sort_order ?? 0 }).eq("id", photo.id);
+    await supabase.from("gallery_photos").update({ sort_order: photo.sort_order ?? 0 }).eq("id", other.id);
     loadPhotos();
   }
 
@@ -76,7 +87,11 @@ export default function AdminGalleryManager() {
             <div className="relative h-48"><Image src={photo.image_url} alt={photo.title ?? photo.place ?? "Gallery photo"} fill className="object-cover" /></div>
             <div className="flex items-center justify-between gap-2 p-3">
               <p className="truncate text-sm font-bold text-nile">{photo.title ?? photo.place ?? "Photo"}</p>
-              <button onClick={() => handleDelete(photo)} className="shrink-0 rounded-full bg-red-600 px-3 py-1 text-sm font-bold text-white">Delete</button>
+              <div className="flex shrink-0 gap-1">
+                <button onClick={() => movePhoto(photo, -1)} title="Move up" className="rounded-full bg-nile px-2 py-1 text-sm font-bold text-sand">↑</button>
+                <button onClick={() => movePhoto(photo, 1)} title="Move down" className="rounded-full bg-nile px-2 py-1 text-sm font-bold text-sand">↓</button>
+                <button onClick={() => handleDelete(photo)} className="rounded-full bg-red-600 px-3 py-1 text-sm font-bold text-white">Delete</button>
+              </div>
             </div>
           </div>
         ))}
