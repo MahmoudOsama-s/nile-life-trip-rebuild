@@ -49,19 +49,19 @@ export default function AddBlogForm({ onAdded }: { onAdded: () => void }) {
   return (
     <form onSubmit={handleSubmit} className="space-y-3 rounded-3xl bg-white/80 p-6 shadow-lg backdrop-blur-md">
       <h3 className="text-xl font-bold text-nile">Add Article</h3>
-      <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Title" required className="w-full rounded-xl border border-nile/20 p-3" />
-      <input value={slug} onChange={(e) => setSlug(e.target.value)} placeholder="Slug (optional, auto from title)" className="w-full rounded-xl border border-nile/20 p-3" />
+      <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Title" required className="w-full rounded-2xl border border-nile/20 bg-sand/50 p-3 focus:border-gold focus:outline-none" />
+      <input value={slug} onChange={(e) => setSlug(e.target.value)} placeholder="Slug (optional, auto from title)" className="w-full rounded-2xl border border-nile/20 bg-sand/50 p-3 focus:border-gold focus:outline-none" />
       <div className="grid grid-cols-2 gap-3">
-        <select value={category} onChange={(e) => setCategory(e.target.value)} className="rounded-xl border border-nile/20 p-3">
+        <select value={category} onChange={(e) => setCategory(e.target.value)} className="rounded-2xl border border-nile/20 bg-sand/50 p-3 focus:border-gold focus:outline-none">
           <option>Giza</option><option>Cairo</option><option>Alexandria</option><option>Nile Cruise</option><option>Tips</option><option>Food</option>
         </select>
-        <input value={readTime} onChange={(e) => setReadTime(e.target.value)} placeholder="Read time, e.g. 5 min read" className="rounded-xl border border-nile/20 p-3" />
+        <input value={readTime} onChange={(e) => setReadTime(e.target.value)} placeholder="Read time, e.g. 5 min read" className="rounded-2xl border border-nile/20 bg-sand/50 p-3 focus:border-gold focus:outline-none" />
       </div>
-      <textarea value={excerpt} onChange={(e) => setExcerpt(e.target.value)} placeholder="Short excerpt" rows={2} required className="w-full rounded-xl border border-nile/20 p-3" />
-      <textarea value={content} onChange={(e) => setContent(e.target.value)} placeholder="Article content (full text)" rows={5} className="w-full rounded-xl border border-nile/20 p-3" />
-      <input value={tourSlug} onChange={(e) => setTourSlug(e.target.value)} placeholder="Related tour slug (optional, e.g. giza-day)" className="w-full rounded-xl border border-nile/20 p-3" />
-      <input value={imageUrl} onChange={(e) => setImageUrl(e.target.value)} placeholder="Image URL (optional, or upload below)" className="w-full rounded-xl border border-nile/20 p-3" />
-      <input type="file" accept="image/*" ref={fileInputRef} className="w-full rounded-xl border border-nile/20 p-3" />
+      <textarea value={excerpt} onChange={(e) => setExcerpt(e.target.value)} placeholder="Short excerpt" rows={2} required className="w-full rounded-2xl border border-nile/20 bg-sand/50 p-3 focus:border-gold focus:outline-none" />
+      <textarea value={content} onChange={(e) => setContent(e.target.value)} placeholder="Article content (full text)" rows={5} className="w-full rounded-2xl border border-nile/20 bg-sand/50 p-3 focus:border-gold focus:outline-none" />
+      <input value={tourSlug} onChange={(e) => setTourSlug(e.target.value)} placeholder="Related tour slug (optional, e.g. giza-day)" className="w-full rounded-2xl border border-nile/20 bg-sand/50 p-3 focus:border-gold focus:outline-none" />
+      <input value={imageUrl} onChange={(e) => setImageUrl(e.target.value)} placeholder="Image URL (optional, or upload below)" className="w-full rounded-2xl border border-nile/20 bg-sand/50 p-3 focus:border-gold focus:outline-none" />
+      <input type="file" accept="image/*" ref={fileInputRef} className="w-full rounded-2xl border border-nile/20 bg-sand/50 p-3 focus:border-gold focus:outline-none" />
       <label className="flex items-center gap-2 font-bold text-nile">
         <input type="checkbox" checked={published} onChange={(e) => setPublished(e.target.checked)} /> Published
       </label>
@@ -70,3 +70,4 @@ export default function AddBlogForm({ onAdded }: { onAdded: () => void }) {
     </form>
   );
 }
+
