@@ -12,8 +12,8 @@ export default function EditBlogForm({ post, onSaved, onCancel }: { post: BlogPo
   const [readTime, setReadTime] = useState(post.read_time);
   const [tourSlug, setTourSlug] = useState(post.tour_slug ?? "");
   const [image, setImage] = useState(post.image);
-  const [seoTitle, setSeoTitle] = useState((post as any).seo_title ?? "");
-  const [seoDescription, setSeoDescription] = useState((post as any).seo_description ?? "");
+  const [seoTitle, setSeoTitle] = useState<string>(post.seo_title ?? "");
+  const [seoDescription, setSeoDescription] = useState<string>(post.seo_description ?? "");
   const [message, setMessage] = useState("");
 
   async function handleSubmit(e: React.FormEvent) {
@@ -35,9 +35,9 @@ export default function EditBlogForm({ post, onSaved, onCancel }: { post: BlogPo
         <input value={readTime} onChange={(e) => setReadTime(e.target.value)} placeholder="Read time" className={input} />
       </div>
       <textarea value={excerpt} onChange={(e) => setExcerpt(e.target.value)} placeholder="Short excerpt" rows={2} required className={input} />
-      <textarea value={content} onChange={(e) => setContent(e.target.value)} placeholder="Article content" rows={5} className={input} />
+      <textarea value={content ?? ""} onChange={(e) => setContent(e.target.value)} placeholder="Article content" rows={5} className={input} />
       <input value={tourSlug} onChange={(e) => setTourSlug(e.target.value)} placeholder="Related tour slug (optional)" className={input} />
-      <input value={image} onChange={(e) => setImage(e.target.value)} placeholder="Image URL" className={input} />
+      <input value={image ?? ""} onChange={(e) => setImage(e.target.value)} placeholder="Image URL" className={input} />
       <input value={seoTitle} onChange={(e) => setSeoTitle(e.target.value)} placeholder="SEO title for Google (optional)" className={input} />
       <textarea value={seoDescription} onChange={(e) => setSeoDescription(e.target.value)} placeholder="SEO description for Google (optional)" rows={2} className={input} />
       <div className="flex flex-wrap gap-2">
