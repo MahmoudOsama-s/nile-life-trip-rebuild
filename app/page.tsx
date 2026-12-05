@@ -18,6 +18,10 @@ export default async function Home() {
     .from("tours")
     .select("*")
     .order("id");
+  const { data: galleryPhotos } = await supabase
+    .from("gallery_photos")
+    .select("*")
+    .order("created_at", { ascending: false });
 
   return (
     <main className="bg-sand">
@@ -25,7 +29,7 @@ export default async function Home() {
       <div className="space-y-16 p-6 md:p-10">
         <ChooseYourDay />
         {tours && <PopularTours tours={tours} />}
-        {tours && <Gallery tours={tours} />}
+        <Gallery photos={galleryPhotos ?? []} />
         <WhyUs />
         <BookingSteps />
         <Reviews />
