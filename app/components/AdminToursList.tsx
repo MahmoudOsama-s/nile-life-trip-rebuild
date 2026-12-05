@@ -26,23 +26,25 @@ export default function AdminToursList({
       {tours.map((tour) => (
         <div
           key={tour.id}
-          className="flex items-center justify-between rounded-2xl bg-white p-4 shadow"
+          className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-white p-4 shadow"
         >
-          <p>
+          <p className="font-bold text-nile">
             {tour.title} — {tour.city} — ${tour.price}
           </p>
-          <button
-            onClick={() => onEdit(tour)}
-            className="mr-2 rounded-full bg-gold px-4 py-1 font-bold text-nile"
-          >
-            Edit
-          </button>
-          <button
-            onClick={() => onDelete(tour.id)}
-            className="rounded-full bg-red-600 px-4 py-1 font-bold text-white"
-          >
-            Delete
-          </button>
+          <div className="flex gap-2">
+            <button
+              onClick={() => onEdit(tour)}
+              className="rounded-full bg-gold px-4 py-1 font-bold text-nile"
+            >
+              Edit
+            </button>
+            <button
+              onClick={() => onDelete(tour.id)}
+              className="rounded-full bg-red-600 px-4 py-1 font-bold text-white"
+            >
+              Delete
+            </button>
+          </div>
         </div>
       ))}
     </div>
