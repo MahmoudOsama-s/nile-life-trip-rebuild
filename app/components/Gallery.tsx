@@ -56,7 +56,7 @@ export default function Gallery({ photos }: GalleryProps) {
         <div className="grid gap-4 md:grid-cols-3">
           {shown.map((photo, i) => (
             <button key={photo.id} onClick={() => setOpen(i)} className="group relative overflow-hidden rounded-2xl text-left">
-              <Image src={photo.image_url} alt={photo.title ?? photo.place ?? "Gallery photo"} width={800} height={600} className="h-48 w-full bg-nile object-contain transition duration-500 group-hover:scale-105" />
+              <Image src={photo.image_url} alt={photo.title ?? photo.place ?? "Gallery photo"} width={800} height={600} className="aspect-[4/3] w-full object-cover object-center transition duration-500 group-hover:scale-105" />
               {(photo.title || photo.place) && <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-nile/90 to-transparent px-4 pb-3 pt-8 font-bold text-sand">{photo.title ?? photo.place}</span>}
             </button>
           ))}
