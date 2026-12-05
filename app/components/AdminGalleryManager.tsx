@@ -48,13 +48,23 @@ export default function AdminGalleryManager() {
     loadPhotos();
   }
 
-  async function movePhoto(photo: GalleryPhoto, direction: -1 | 1) {
-    const index = photos.findIndex((p) => p.id === photo.id);
-    const other = photos[index + direction];
-    if (!other) return;
-    await supabase.from("gallery_photos").update({ sort_order: other.sort_order ?? 0 }).eq("id", photo.id);
-    await supabase.from("gallery_photos").update({ sort_order: photo.sort_order ?? 0 }).eq("id", other.id);
-    loadPhotos();
+  const [dragId, setDragId] = useState<number | null>(null);
+  const [overId, setOverId] = useState<number | null>(null);
+
+  async function handleDrop(target: GalleryPhoto) {
+    if (dragId === null || dragId === target.id) return;
+    const from = photos.findIndex((p) => p.id === dragId);
+    const to = photos.findIndex((p) => p.id === target.id);
+    const next = [...photos];
+    const [moved] = next.splice(from, 1);
+    next.splice(to, 0, moved);
+    setPhotos(next);
+    setDragId(null);
+    setOverId(null);
+    // Save the new order: 0, 1, 2, ... in the dragged order.
+    for (let i = 0; i < next.length; i++) {
+      await supabase.from("gallery_photos").update({ sort_order: i }).eq("id", next[i].id);
+    }
   }
 
   async function handleDelete(photo: GalleryPhoto) {
@@ -70,6 +80,7 @@ export default function AdminGalleryManager() {
     <div className="space-y-6">
       <form onSubmit={handleUpload} className="space-y-3 rounded-3xl border border-white/40 bg-white/80 p-6 shadow-lg backdrop-blur-md">
         <h3 className="text-xl font-bold text-nile">Add photos to the Gallery</h3>
+        <p className="text-sm font-bold text-nile/70">Drag photos with your mouse to reorder them — the order here is the order on the home page.</p>
         <p className="text-sm text-gray-600">Every photo is compressed and converted to WebP (max 1200px) before upload, so the site stays fast.</p>
         <div className="flex flex-wrap gap-3">
           <select value={place} onChange={(e) => setPlace(e.target.value)} className="rounded-2xl border border-nile/20 bg-sand/50 p-3 font-bold text-nile focus:border-gold focus:outline-none">
@@ -83,15 +94,11 @@ export default function AdminGalleryManager() {
       </form>
       <div className="grid gap-4 md:grid-cols-3">
         {photos.slice(0, visibleCount).map((photo) => (
-          <div key={photo.id} className="overflow-hidden rounded-3xl bg-white shadow">
+          <div key={photo.id} draggable onDragStart={() => setDragId(photo.id)} onDragEnd={() => { setDragId(null); setOverId(null); }} onDragOver={(e) => { e.preventDefault(); setOverId(photo.id); }} onDrop={() => handleDrop(photo)} className={`cursor-grab overflow-hidden rounded-3xl bg-white shadow active:cursor-grabbing ${overId === photo.id ? "ring-4 ring-gold" : ""} ${dragId === photo.id ? "opacity-50" : ""}`}>
             <div className="relative aspect-[4/3]"><Image src={photo.image_url} alt={photo.title ?? photo.place ?? "Gallery photo"} fill className="object-cover object-center" /></div>
             <div className="flex items-center justify-between gap-2 p-3">
               <p className="truncate text-sm font-bold text-nile">{photo.title ?? photo.place ?? "Photo"}</p>
-              <div className="flex shrink-0 gap-1">
-                <button onClick={() => movePhoto(photo, -1)} title="Move up" className="rounded-full bg-nile px-2 py-1 text-sm font-bold text-sand">↑</button>
-                <button onClick={() => movePhoto(photo, 1)} title="Move down" className="rounded-full bg-nile px-2 py-1 text-sm font-bold text-sand">↓</button>
-                <button onClick={() => handleDelete(photo)} className="rounded-full bg-red-600 px-3 py-1 text-sm font-bold text-white">Delete</button>
-              </div>
+              <button onClick={() => handleDelete(photo)} className="shrink-0 rounded-full bg-red-600 px-3 py-1 text-sm font-bold text-white">Delete</button>
             </div>
           </div>
         ))}
