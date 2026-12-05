@@ -12,6 +12,8 @@ export type BlogPost = {
   read_time: string;
   tour_slug: string | null;
   published: boolean;
+  seo_title: string | null;
+  seo_description: string | null;
 };
 
 export async function getPublishedPosts(): Promise<BlogPost[]> {
