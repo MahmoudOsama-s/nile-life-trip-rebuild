@@ -45,8 +45,8 @@ const [description, setDescription] = useState(tour.description ?? "");
     tour.rating ? String(tour.rating) : ""
   );
   const [included, setIncluded] = useState((tour.included ?? []).join("\n"));
-  const [seoTitle, setSeoTitle] = useState((tour as any).seo_title ?? "");
-  const [seoDescription, setSeoDescription] = useState((tour as any).seo_description ?? "");
+  const [seoTitle, setSeoTitle] = useState<string>((tour as any).seo_title ?? "");
+  const [seoDescription, setSeoDescription] = useState<string>((tour as any).seo_description ?? "");
   const [excluded, setExcluded] = useState((tour.excluded ?? []).join("\n"));
   const [selectedPhotos, setSelectedPhotos] = useState<string[]>(tour.images ?? (tour.image ? [tour.image] : []));
 
