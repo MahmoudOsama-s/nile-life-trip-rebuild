@@ -44,6 +44,8 @@ const [description, setDescription] = useState(tour.description ?? "");
     tour.rating ? String(tour.rating) : ""
   );
   const [included, setIncluded] = useState((tour.included ?? []).join("\n"));
+  const [seoTitle, setSeoTitle] = useState((tour as any).seo_title ?? "");
+  const [seoDescription, setSeoDescription] = useState((tour as any).seo_description ?? "");
   const [excluded, setExcluded] = useState((tour.excluded ?? []).join("\n"));
   const [galleryUrls, setGalleryUrls] = useState((tour.images ?? []).join("\n"));
   const [imageFiles, setImageFiles] = useState<FileList | null>(null);
@@ -75,6 +77,8 @@ const [description, setDescription] = useState(tour.description ?? "");
         old_price: oldPrice ? Number(oldPrice) : null,
         rating: rating ? Number(rating) : null,
         included: toList(included),
+        seo_title: seoTitle || null,
+        seo_description: seoDescription || null,
         excluded: toList(excluded),
         images: gallery,
         image: imageUrl,
@@ -98,6 +102,10 @@ const [description, setDescription] = useState(tour.description ?? "");
       <textarea rows={3} value={included} onChange={(e) => setIncluded(e.target.value)} className="w-full rounded border p-2 text-gray-900" />
       <label className="block text-sm font-bold text-nile">Excluded — one item per line</label>
       <textarea rows={2} value={excluded} onChange={(e) => setExcluded(e.target.value)} className="w-full rounded border p-2 text-gray-900" />
+      <label className="block text-sm font-bold text-nile">SEO — title for Google (optional)</label>
+      <input type="text" placeholder="SEO title (optional)" value={seoTitle} onChange={(e) => setSeoTitle(e.target.value)} className="w-full rounded border p-2 text-gray-900" />
+      <label className="block text-sm font-bold text-nile">SEO — description for Google (optional)</label>
+      <textarea placeholder="SEO description (optional)" rows={2} value={seoDescription} onChange={(e) => setSeoDescription(e.target.value)} className="w-full rounded border p-2 text-gray-900" />
       <label className="block text-sm font-bold text-nile">Gallery — upload more photos, or paste image URLs (one per line)</label>
       <input type="file" accept="image/*" multiple onChange={(e) => setImageFiles(e.target.files)} className="w-full rounded border p-2 text-gray-900" />
       <textarea placeholder="https://...\nhttps://..." rows={3} value={galleryUrls} onChange={(e) => setGalleryUrls(e.target.value)} className="w-full rounded border p-2 text-gray-900" />
