@@ -11,6 +11,7 @@ import EditTourForm from "../components/EditTourForm";
 import AdminSlidesManager from "../components/AdminSlidesManager";
 import AddBlogForm from "../components/AddBlogForm";
 import AdminBlogList from "../components/AdminBlogList";
+import EditBlogForm from "../components/EditBlogForm";
 import AdminSidebar, { type AdminSection } from "../components/AdminSidebar";
 import AdminOverview from "../components/AdminOverview";
 import type { BlogPost } from "../lib/blog";
@@ -61,6 +62,9 @@ export default function AdminDashboard() {
   const [section, setSection] = useState<AdminSection>("overview");
   const router = useRouter();
   const [editingTour, setEditingTour] = useState<Tour | null>(null);
+  const [editingPost, setEditingPost] = useState<BlogPost | null>(null);
+  const [showAddTour, setShowAddTour] = useState(false);
+  const [showAddBlog, setShowAddBlog] = useState(false);
 
 async function handleSignOut() {
   await supabase.auth.signOut();
@@ -146,7 +150,11 @@ async function deleteReview(id: number) {
         {section === "hero-slides" && <AdminSlidesManager />}
         {section === "tours" && (
           <section className="space-y-6">
-            <AddTourForm onAdded={loadTours} />
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <h2 className="text-2xl font-bold text-nile">Tours</h2>
+              <button onClick={() => setShowAddTour(!showAddTour)} className="rounded-full bg-gold px-5 py-2 font-bold text-nile">{showAddTour ? "Cancel" : "+ Add Tour"}</button>
+            </div>
+            {showAddTour && <AddTourForm onAdded={() => { loadTours(); setShowAddTour(false); }} />
             <AdminToursList tours={tours} onDelete={deleteTour} onEdit={setEditingTour} />
             {editingTour && (
               <EditTourForm tour={editingTour} onSaved={() => { setEditingTour(null); loadTours(); }} onCancel={() => setEditingTour(null)} />
@@ -155,8 +163,15 @@ async function deleteReview(id: number) {
         )}
         {section === "blog" && (
           <section className="space-y-6">
-            <AddBlogForm onAdded={loadPosts} />
-            <AdminBlogList posts={posts} onChanged={loadPosts} />
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <h2 className="text-2xl font-bold text-nile">Blog</h2>
+              <button onClick={() => setShowAddBlog(!showAddBlog)} className="rounded-full bg-gold px-5 py-2 font-bold text-nile">{showAddBlog ? "Cancel" : "+ Add Article"}</button>
+            </div>
+            {showAddBlog && <AddBlogForm onAdded={() => { loadPosts(); setShowAddBlog(false); }} />}
+            {editingPost && (
+              <EditBlogForm post={editingPost} onSaved={() => { setEditingPost(null); loadPosts(); }} onCancel={() => setEditingPost(null)} />
+            )}
+            <AdminBlogList posts={posts} onChanged={loadPosts} onEdit={setEditingPost} />
           </section>
         )}
         {section === "bookings" && <AdminBookingsList bookings={bookings} />}
@@ -165,3 +180,4 @@ async function deleteReview(id: number) {
     </div>
   );
 }
+
