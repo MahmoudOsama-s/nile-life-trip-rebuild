@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { supabase } from "../lib/supabase";
+import { compressImage } from "../lib/compressImage";
 
 export default function ReviewForm({
   tourSlug,
@@ -13,6 +14,7 @@ export default function ReviewForm({
   const [name, setName] = useState("");
   const [rating, setRating] = useState(5);
   const [comment, setComment] = useState("");
+  const [photoFile, setPhotoFile] = useState<File | null>(null);
   const [sent, setSent] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
 
@@ -33,16 +35,32 @@ export default function ReviewForm({
       return;
     }
 
+    let avatarUrl: string | null = null;
+    if (photoFile) {
+      const compressed = await compressImage(photoFile, 256, 0.8);
+      const fileName = `${Date.now()}-${compressed.name}`;
+      const { error: uploadError } = await supabase.storage
+        .from("review-avatars")
+        .upload(fileName, compressed);
+      if (uploadError) {
+        setErrorMsg(`Could not upload your photo: ${uploadError.message}`);
+        return;
+      }
+      const { data } = supabase.storage.from("review-avatars").getPublicUrl(fileName);
+      avatarUrl = data.publicUrl;
+    }
+
     const { error } = await supabase.from("reviews").insert({
       tour_slug: tourSlug,
       tour_title: tourTitle,
       name: name,
       rating: rating,
       comment: comment,
+      avatar_url: avatarUrl,
     });
 
     if (error) {
-      setErrorMsg("Could not send your review. Please try again.");
+      setErrorMsg(`Could not send your review: ${error.message}`);
       return;
     }
 
@@ -62,7 +80,7 @@ export default function ReviewForm({
       onSubmit={handleSubmit}
       className="space-y-4 rounded-2xl bg-white p-4 shadow"
     >
-      <h2 className="text-xl font-bold text-gray-900">Leave a review</h2>
+      <h2 className="text-xl font-bold text-nile">Leave a review</h2>
       <input
         type="text"
         placeholder="Your name, as in your booking"
@@ -87,10 +105,17 @@ export default function ReviewForm({
         onChange={(e) => setComment(e.target.value)}
         className="w-full rounded border p-2 text-gray-900"
       />
+      <label className="block text-sm font-bold text-nile">Your photo (optional) — it will be compressed to WebP before upload</label>
+      <input
+        type="file"
+        accept="image/*"
+        onChange={(e) => setPhotoFile(e.target.files?.[0] ?? null)}
+        className="w-full rounded border p-2 text-gray-900"
+      />
       {errorMsg && <p className="text-red-600">{errorMsg}</p>}
       <button
         type="submit"
-        className="rounded-full bg-nile px-6 py-2 font-bold text-sand"
+        className="w-full rounded-full bg-nile px-6 py-3 font-bold text-sand"
       >
         Send review
       </button>
