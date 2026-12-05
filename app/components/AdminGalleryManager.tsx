@@ -84,7 +84,7 @@ export default function AdminGalleryManager() {
       <div className="grid gap-4 md:grid-cols-3">
         {photos.slice(0, visibleCount).map((photo) => (
           <div key={photo.id} className="overflow-hidden rounded-3xl bg-white shadow">
-            <div className="relative h-48"><Image src={photo.image_url} alt={photo.title ?? photo.place ?? "Gallery photo"} fill className="object-cover" /></div>
+            <div className="relative h-48 bg-nile"><Image src={photo.image_url} alt={photo.title ?? photo.place ?? "Gallery photo"} fill className="object-contain" /></div>
             <div className="flex items-center justify-between gap-2 p-3">
               <p className="truncate text-sm font-bold text-nile">{photo.title ?? photo.place ?? "Photo"}</p>
               <div className="flex shrink-0 gap-1">
