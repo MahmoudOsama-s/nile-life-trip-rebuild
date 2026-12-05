@@ -1,14 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
 import { supabase } from "../../lib/supabase";
 import { getPostBySlug, type BlogPost } from "../../lib/blog";
 export const instant = false;
-
-export async function generateStaticParams() {
-  const { data } = await supabase.from("blog_posts").select("slug").eq("published", true);
-  return (data ?? []).map((p) => ({ slug: p.slug }));
-}
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -26,6 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 
 export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
+  await connection();
   const { slug } = await params;
   const post: BlogPost | null = await getPostBySlug(slug);
   if (!post) return notFound();
