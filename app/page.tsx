@@ -21,7 +21,7 @@ export default async function Home() {
   const { data: galleryPhotos } = await supabase
     .from("gallery_photos")
     .select("*")
-    .order("created_at", { ascending: false });
+    .order("sort_order", { ascending: true });
 
   return (
     <main className="bg-sand">
