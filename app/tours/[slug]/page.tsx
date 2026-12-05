@@ -25,8 +25,13 @@ export async function generateMetadata({
   }
 
   return {
-    title: `${tour.title} | Nile Life Trip`,
-    description: tour.description,
+    title: tour.seo_title ?? `${tour.title} | Nile Life Trip`,
+    description: tour.seo_description ?? tour.description,
+    openGraph: {
+      title: tour.seo_title ?? `${tour.title} | Nile Life Trip`,
+      description: tour.seo_description ?? tour.description,
+      images: tour.image ? [{ url: tour.image }] : [],
+    },
   };
 }
 export async function generateStaticParams() {
