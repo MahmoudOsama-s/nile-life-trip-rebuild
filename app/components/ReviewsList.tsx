@@ -1,8 +1,11 @@
+import Image from "next/image";
+
 type Review = {
   id: number;
   name: string;
   rating: number;
   comment: string;
+  avatar_url?: string | null;
 };
 
 export default function ReviewsList({
@@ -19,9 +22,18 @@ export default function ReviewsList({
             key={review.id}
             className="rounded-2xl bg-white p-4 shadow"
           >
-            <p className="font-bold text-gold">★ {review.rating}</p>
-            <p className="text-gray-600">{review.comment}</p>
-            <p className="font-bold text-nile">— {review.name}</p>
+            <div className="flex items-center gap-3">
+              {review.avatar_url ? (
+                <Image src={review.avatar_url} alt={review.name} width={48} height={48} className="h-12 w-12 rounded-full object-cover" />
+              ) : (
+                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-gold text-xl font-bold text-nile">{review.name.charAt(0)}</span>
+              )}
+              <div>
+                <p className="font-bold text-nile">{review.name}</p>
+                <p className="font-bold text-gold">★ {review.rating}</p>
+              </div>
+            </div>
+            <p className="mt-3 text-gray-600">{review.comment}</p>
           </article>
         ))
       ) : (
