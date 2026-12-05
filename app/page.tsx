@@ -12,6 +12,7 @@ import AboutSection from "./components/AboutSection";
 import ContactSection from "./components/ContactSection";
 import BlogSection from "./components/BlogSection";
 export const instant = false;
+export const revalidate = 0;
 
 export default async function Home() {
   const { data: tours, error } = await supabase
