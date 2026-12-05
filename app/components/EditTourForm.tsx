@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { supabase } from "../lib/supabase";
+import TourPhotoPicker from "./TourPhotoPicker";
 
 type Tour = {
   id: number;
@@ -47,24 +48,13 @@ const [description, setDescription] = useState(tour.description ?? "");
   const [seoTitle, setSeoTitle] = useState((tour as any).seo_title ?? "");
   const [seoDescription, setSeoDescription] = useState((tour as any).seo_description ?? "");
   const [excluded, setExcluded] = useState((tour.excluded ?? []).join("\n"));
-  const [galleryUrls, setGalleryUrls] = useState((tour.images ?? []).join("\n"));
-  const [imageFiles, setImageFiles] = useState<FileList | null>(null);
+  const [selectedPhotos, setSelectedPhotos] = useState<string[]>(tour.images ?? (tour.image ? [tour.image] : []));
 
   async function handleSubmit(e: React.SyntheticEvent) {
     e.preventDefault();
 
-    let imageUrl = tour.image;
-    const gallery: string[] = toList(galleryUrls);
-
-    if (imageFiles) {
-      for (const file of Array.from(imageFiles)) {
-        const fileName = `${Date.now()}-${file.name}`;
-        await supabase.storage.from("tour-images").upload(fileName, file);
-        const { data } = supabase.storage.from("tour-images").getPublicUrl(fileName);
-        gallery.push(data.publicUrl);
-        if (!imageUrl) imageUrl = data.publicUrl;
-      }
-    }
+    const gallery: string[] = selectedPhotos;
+    const imageUrl = gallery[0] ?? tour.image;
 
     await supabase
       .from("tours")
@@ -106,9 +96,8 @@ const [description, setDescription] = useState(tour.description ?? "");
       <input type="text" placeholder="SEO title (optional)" value={seoTitle} onChange={(e) => setSeoTitle(e.target.value)} className="w-full rounded border p-2 text-gray-900" />
       <label className="block text-sm font-bold text-nile">SEO — description for Google (optional)</label>
       <textarea placeholder="SEO description (optional)" rows={2} value={seoDescription} onChange={(e) => setSeoDescription(e.target.value)} className="w-full rounded border p-2 text-gray-900" />
-      <label className="block text-sm font-bold text-nile">Gallery — upload more photos, or paste image URLs (one per line)</label>
-      <input type="file" accept="image/*" multiple onChange={(e) => setImageFiles(e.target.files)} className="w-full rounded border p-2 text-gray-900" />
-      <textarea placeholder="https://...\nhttps://..." rows={3} value={galleryUrls} onChange={(e) => setGalleryUrls(e.target.value)} className="w-full rounded border p-2 text-gray-900" />
+      <label className="block text-sm font-bold text-nile">Photos — pick from the Gallery (already compressed to WebP). The first photo you pick is the main card photo.</label>
+      <TourPhotoPicker selected={selectedPhotos} onChange={setSelectedPhotos} />
       <button type="submit" className="mr-2 rounded-full bg-gold px-6 py-2 font-bold text-nile">Save changes</button>
       <button type="button" onClick={onCancel} className="rounded-full bg-gray-200 px-6 py-2 font-bold text-gray-900">Cancel</button>
     </form>
