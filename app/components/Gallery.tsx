@@ -15,11 +15,14 @@ const PLACES = [
 export default function Gallery({ photos }: GalleryProps) {
   const [place, setPlace] = useState<string | null>(null);
   const [open, setOpen] = useState<number | null>(null);
+  const [visibleCount, setVisibleCount] = useState(9);
   const gridRef = useRef<HTMLDivElement>(null);
-  const shown = place ? photos.filter((p) => p.place === place) : photos;
+  const filtered = place ? photos.filter((p) => p.place === place) : photos;
+  const shown = filtered.slice(0, visibleCount);
   const selected = open !== null ? shown[open] : null;
   function pick(p: string) {
     setPlace(p);
+    setVisibleCount(9);
     setTimeout(() => gridRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
   }
   return (
@@ -48,7 +51,7 @@ export default function Gallery({ photos }: GalleryProps) {
       <div ref={gridRef} className="scroll-mt-28 space-y-4">
         <div className="flex items-center justify-between">
           <h3 className="text-xl font-bold text-nile">{place ? `${place} photos` : "All photos"}</h3>
-          {place && <button onClick={() => setPlace(null)} className="rounded-full border border-nile/20 bg-white/70 px-4 py-2 font-bold text-nile backdrop-blur-md">← Back to all places</button>}
+          {place && <button onClick={() => { setPlace(null); setVisibleCount(9); }} className="rounded-full border border-nile/20 bg-white/70 px-4 py-2 font-bold text-nile backdrop-blur-md">← Back to all places</button>}
         </div>
         <div className="grid gap-4 md:grid-cols-3">
           {shown.map((photo, i) => (
@@ -59,6 +62,13 @@ export default function Gallery({ photos }: GalleryProps) {
           ))}
         </div>
         {shown.length === 0 && <p className="text-gray-600">No photos for this place yet.</p>}
+        {filtered.length > visibleCount && (
+          <div className="pt-2 text-center">
+            <button onClick={() => setVisibleCount((c) => c + 9)} className="rounded-full bg-nile px-8 py-3 font-bold text-sand">
+              Show more photos ({filtered.length - visibleCount} left)
+            </button>
+          </div>
+        )}
       </div>
       {selected && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-nile/90 p-4" onClick={() => setOpen(null)}>
