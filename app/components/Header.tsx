@@ -25,6 +25,7 @@ export default function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
   useEffect(() => { setOpen(false); }, [pathname]);
+  if (pathname?.startsWith("/admin")) return null;
   const solid = scrolled || pathname !== "/" || open;
   return (
     <header className={`fixed inset-x-0 top-0 z-50 text-sand transition-all duration-300 ${solid ? "border-b border-white/10 bg-nile/95 shadow-lg backdrop-blur-md" : "bg-transparent"}`}>
