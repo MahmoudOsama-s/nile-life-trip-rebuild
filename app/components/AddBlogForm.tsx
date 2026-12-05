@@ -13,6 +13,8 @@ export default function AddBlogForm({ onAdded }: { onAdded: () => void }) {
   const [tourSlug, setTourSlug] = useState("");
   const [imageUrl, setImageUrl] = useState("");
   const [published, setPublished] = useState(true);
+  const [seoTitle, setSeoTitle] = useState("");
+  const [seoDescription, setSeoDescription] = useState("");
   const [message, setMessage] = useState("");
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -38,6 +40,8 @@ export default function AddBlogForm({ onAdded }: { onAdded: () => void }) {
       read_time: readTime,
       tour_slug: tourSlug || null,
       published,
+      seo_title: seoTitle || null,
+      seo_description: seoDescription || null,
     });
     if (error) { setMessage(`Failed: ${error.message}`); return; }
     setMessage("Article added!");
@@ -62,6 +66,8 @@ export default function AddBlogForm({ onAdded }: { onAdded: () => void }) {
       <input value={tourSlug} onChange={(e) => setTourSlug(e.target.value)} placeholder="Related tour slug (optional, e.g. giza-day)" className="w-full rounded-2xl border border-nile/20 bg-sand/50 p-3 focus:border-gold focus:outline-none" />
       <input value={imageUrl} onChange={(e) => setImageUrl(e.target.value)} placeholder="Image URL (optional, or upload below)" className="w-full rounded-2xl border border-nile/20 bg-sand/50 p-3 focus:border-gold focus:outline-none" />
       <input type="file" accept="image/*" ref={fileInputRef} className="w-full rounded-2xl border border-nile/20 bg-sand/50 p-3 focus:border-gold focus:outline-none" />
+      <input value={seoTitle} onChange={(e) => setSeoTitle(e.target.value)} placeholder="SEO title for Google (optional)" className="w-full rounded-2xl border border-nile/20 bg-sand/50 p-3 focus:border-gold focus:outline-none" />
+      <textarea value={seoDescription} onChange={(e) => setSeoDescription(e.target.value)} placeholder="SEO description for Google (optional, 150 characters)" rows={2} className="w-full rounded-2xl border border-nile/20 bg-sand/50 p-3 focus:border-gold focus:outline-none" />
       <label className="flex items-center gap-2 font-bold text-nile">
         <input type="checkbox" checked={published} onChange={(e) => setPublished(e.target.checked)} /> Published
       </label>
