@@ -141,9 +141,9 @@ async function deleteReview(id: number) {
   }
 
   return (
-    <div className="flex min-h-screen bg-sand">
+    <div className="flex min-h-screen overflow-x-clip bg-sand">
       <div className="hidden md:block"><AdminSidebar active={section} onSelect={setSection} onSignOut={handleSignOut} /></div>
-      <main className="flex-1 space-y-10 p-6 md:p-10">
+      <main className="min-w-0 flex-1 space-y-10 p-6 md:p-10">
         <div className="flex items-center justify-between">
           <h1 className="text-3xl font-bold text-nile">{SECTION_TITLES[section]}</h1>
           <button onClick={handleSignOut} className="rounded-full bg-nile px-4 py-2 font-bold text-sand md:hidden">Sign out</button>
