@@ -26,7 +26,7 @@ export default function PopularTours({ tours }: PopularToursProps) {
           <h2 className="text-3xl font-bold text-sand">Our guests love these days</h2>
           <p className="mx-auto mt-2 max-w-xl text-sand/85">Private day tours and Nile cruises, with a local guide and WhatsApp confirmation.</p>
         </div>
-        <div className="grid items-stretch gap-6 md:grid-cols-3">
+        <div className="grid items-stretch gap-6 lg:grid-cols-3">
           {tours.slice(0, 3).map((tour) => (
             <TourCard
               key={tour.id}
