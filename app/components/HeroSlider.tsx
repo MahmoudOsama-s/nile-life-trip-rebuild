@@ -35,13 +35,19 @@ export default function HeroSlider({ slides }: { slides: Slide[] }) {
         <Image key={slide.id} src={slide.image} alt={slide.title ?? "Nile Life Trip"} fill priority className="object-cover" />
       )}
       <div className="absolute inset-0 bg-gradient-to-r from-nile/90 via-nile/60 to-nile/20" />
-      <div className="relative mx-auto flex h-full max-w-[1440px] flex-col items-start justify-center px-6 pt-16 text-left text-sand md:px-10">
+      <div className="relative mx-auto flex h-full max-w-[1440px] flex-col items-start justify-center px-4 pt-16 text-left text-sand lg:px-8">
         <p className="mb-3 inline-block w-fit rounded-full border border-white/30 bg-white/10 px-4 py-1 text-sm backdrop-blur-md">Cairo • Giza • Alexandria • Nile Cruises</p>
         <h1 className="max-w-3xl text-4xl font-bold md:text-6xl">{slide.title}</h1>
         <p className="mt-4 max-w-xl text-lg">{slide.subtitle}</p>
         <div className="mt-8 flex flex-wrap gap-4">
           <Link href="/tours" className="rounded-full bg-gold px-6 py-3 font-bold text-nile">Browse Tours</Link>
-          <span className="rounded-full border border-white/30 bg-white/10 px-6 py-3 backdrop-blur-md">★ 5 — Loved by our guests</span>
+          <span className="rounded-full border border-white/30 bg-white/10 px-6 py-3 backdrop-blur-md">★ 5.0 — Loved by our guests</span>
+        </div>
+        <div className="mt-10 flex flex-wrap gap-3">
+          <span className="rounded-2xl border border-white/30 bg-white/10 px-5 py-3 backdrop-blur-md"><strong className="block text-xl text-gold">★ 5.0</strong><span className="text-sm text-sand/85">Guest rating</span></span>
+          <span className="rounded-2xl border border-white/30 bg-white/10 px-5 py-3 backdrop-blur-md"><strong className="block text-xl text-gold">13</strong><span className="text-sm text-sand/85">Day tours & cruises</span></span>
+          <span className="rounded-2xl border border-white/30 bg-white/10 px-5 py-3 backdrop-blur-md"><strong className="block text-xl text-gold">200+</strong><span className="text-sm text-sand/85">Happy guests</span></span>
+          <span className="rounded-2xl border border-white/30 bg-white/10 px-5 py-3 backdrop-blur-md"><strong className="block text-xl text-gold">5</strong><span className="text-sm text-sand/85">Guide languages</span></span>
         </div>
       </div>
       <div className="absolute bottom-6 left-1/2 flex -translate-x-1/2 gap-2">
