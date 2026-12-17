@@ -20,7 +20,7 @@ export default async function Reviews() {
   }
 
   return (
-    <section className="space-y-6 rounded-3xl bg-nile p-8 text-sand md:p-12">
+    <section className="space-y-6 rounded-3xl bg-nile p-6 text-sand md:p-8">
       <div className="text-center">
         <p className="font-bold tracking-widest text-gold">WHAT OUR GUESTS SAY</p>
         <h2 className="text-3xl font-bold">Loved by our guests</h2>
