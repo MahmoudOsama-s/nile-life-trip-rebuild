@@ -9,6 +9,7 @@ import SearchOverlay from "./SearchOverlay";
 const LINKS = [
   { href: "/", label: "Home" },
   { href: "/tours", label: "Tours" },
+  { href: "/gallery", label: "Gallery" },
   { href: "/blog", label: "Blog" },
   { href: "/contact", label: "Contact" },
   { href: "/about", label: "About" },
