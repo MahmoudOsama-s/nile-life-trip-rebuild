@@ -1,52 +1,61 @@
 import Image from "next/image";
 import Link from "next/link";
 
-const VALUES = [
-  { icon: "🧭", title: "Local guides", text: "Guides who were born here and know every story behind every stone." },
-  { icon: "🤝", title: "Honest prices", text: "Clear prices, a deposit only, and no hidden fees on the day." },
-  { icon: "💬", title: "WhatsApp care", text: "We stay with you on WhatsApp from the first message to the last stop." },
-  { icon: "❤️", title: "Small groups", text: "Private days, not crowded buses — your day, your pace." },
+const STEPS = [
+  { title: "Message us on WhatsApp", text: "Tell us your date, group size and the day you dream of. We reply every day, 9:00 AM – 10:00 PM Cairo time." },
+  { title: "Agree everything upfront", text: "Clear price, private guide and hotel pickup in Cairo or Giza. You pay a deposit only to confirm, and the rest on the day." },
+  { title: "Your guide meets you", text: "A local guide who was born here meets you at your hotel — no crowded buses, no rushing, your day at your pace." },
+  { title: "Live the perfect day", text: "Pyramids, Old Cairo, Alexandria or a dinner cruise on the Nile, with WhatsApp support from the first message to the last stop." },
 ];
-const STATS = [
-  { n: "3", label: "Cities — Cairo, Giza, Alexandria" },
-  { n: "1", label: "Perfect day, your way" },
-  { n: "★ 5", label: "Loved by our guests" },
+
+const PHOTOS = [
+  { src: "/giza-pyramids.jpg", label: "Giza" },
+  { src: "/alexandria-harbour.jpg", label: "Alexandria" },
+  { src: "/nile-cruise-sunset.webp", label: "The Nile" },
+  { src: "/giza-pyramids.jpg", label: "Cairo days" },
 ];
 
 export default function About() {
   return (
-    <main className="bg-sand pt-24">
-      <section className="mx-auto grid max-w-6xl gap-8 p-6 md:grid-cols-2 md:p-10">
-        <div className="space-y-4">
+    <main className="bg-sand">
+      <section className="grid pt-16 md:grid-cols-2">
+        <div className="flex flex-col justify-center space-y-4 bg-nile p-8 text-sand md:p-14">
           <p className="font-bold tracking-widest text-gold">ABOUT NILE LIFE TRIP</p>
-          <h1 className="text-4xl font-bold text-nile">We help you see Egypt in one perfect day</h1>
-          <p className="text-lg leading-relaxed text-gray-700">Nile Life Trip started with a simple idea: one day in Egypt should feel like a story, not a checklist. We take you to the Pyramids of Giza, the streets of Old Cairo, the sea of Alexandria, and a dinner cruise on the Nile — with a local guide who loves this country as much as you will.</p>
-          <p className="text-lg leading-relaxed text-gray-700">No crowded buses, no rushing. You book on WhatsApp, we confirm every detail, you pay a deposit only, and the rest on the day.</p>
-          <div className="flex flex-wrap gap-4">
+          <h1 className="text-4xl font-bold leading-tight md:text-5xl">Egypt, the way locals live it</h1>
+          <p className="text-lg leading-relaxed text-sand/90">Nile Life Trip started with a simple idea: one day in Egypt should feel like a story, not a checklist. We take you to the Pyramids of Giza, the streets of Old Cairo, the sea of Alexandria, and a dinner cruise on the Nile — with a local guide who loves this country as much as you will.</p>
+          <div className="flex flex-wrap gap-4 pt-2">
             <Link href="/tours" className="rounded-full bg-gold px-6 py-3 font-bold text-nile">Browse Tours</Link>
-            <Link href="/contact" className="rounded-full border border-nile/20 bg-white/70 px-6 py-3 font-bold text-nile backdrop-blur-md">Contact Us</Link>
+            <Link href="/contact" className="rounded-full border border-white/40 bg-white/15 px-6 py-3 font-bold text-sand backdrop-blur-md">Contact Us</Link>
           </div>
         </div>
-        <div className="relative h-96 overflow-hidden rounded-3xl shadow-lg">
+        <div className="relative min-h-[320px] md:min-h-[520px]">
           <Image src="/giza-pyramids.jpg" alt="Giza Pyramids" fill className="object-cover" />
-          <div className="absolute bottom-4 left-4 rounded-2xl border border-white/30 bg-white/15 px-5 py-3 font-bold text-sand backdrop-blur-md">See Egypt in One Perfect Day</div>
+          <div className="absolute bottom-4 left-4 rounded-2xl border border-white/30 bg-nile/70 px-5 py-3 font-bold text-sand backdrop-blur-md">See Egypt in One Perfect Day</div>
         </div>
       </section>
-      <section className="mx-auto max-w-6xl p-6 md:p-10">
-        <div className="grid gap-4 rounded-3xl bg-nile p-8 text-center text-sand md:grid-cols-3">
-          {STATS.map((s) => (
-            <div key={s.label}><p className="text-4xl font-bold text-gold">{s.n}</p><p className="mt-2 text-sand/85">{s.label}</p></div>
+
+      <section className="mx-auto max-w-4xl space-y-8 p-6 md:p-10">
+        <div className="text-center">
+          <p className="font-bold tracking-widest text-gold">HOW IT WORKS</p>
+          <h2 className="mt-2 text-3xl font-bold text-nile">Your day, in four steps</h2>
+        </div>
+        <ol className="relative space-y-6 border-l-2 border-dashed border-gold/60 pl-8">
+          {STEPS.map((s, i) => (
+            <li key={s.title} className="relative rounded-3xl border border-white/40 bg-white/70 p-6 shadow-lg backdrop-blur-md">
+              <span className="absolute -left-[52px] top-6 flex h-10 w-10 items-center justify-center rounded-full bg-gold text-lg font-bold text-nile shadow">{i + 1}</span>
+              <h3 className="text-xl font-bold text-nile">{s.title}</h3>
+              <p className="mt-1 text-gray-600">{s.text}</p>
+            </li>
           ))}
-        </div>
+        </ol>
       </section>
-      <section className="mx-auto max-w-6xl space-y-6 p-6 md:p-10">
-        <h2 className="text-center text-3xl font-bold text-nile">What we believe</h2>
-        <div className="grid gap-4 md:grid-cols-4">
-          {VALUES.map((v) => (
-            <div key={v.title} className="rounded-3xl border border-white/40 bg-white/70 p-6 shadow-lg backdrop-blur-md transition hover:-translate-y-1">
-              <p className="text-4xl">{v.icon}</p>
-              <h3 className="mt-3 text-xl font-bold text-nile">{v.title}</h3>
-              <p className="mt-2 text-gray-600">{v.text}</p>
+
+      <section className="mx-auto max-w-6xl p-6 pb-12 md:p-10 md:pb-16">
+        <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+          {PHOTOS.map((p) => (
+            <div key={p.label} className="relative h-44 overflow-hidden rounded-3xl shadow-lg">
+              <Image src={p.src} alt={p.label} fill className="object-cover" />
+              <span className="absolute bottom-3 left-3 rounded-full bg-nile/80 px-3 py-1 text-xs font-bold text-sand backdrop-blur-md">{p.label}</span>
             </div>
           ))}
         </div>
