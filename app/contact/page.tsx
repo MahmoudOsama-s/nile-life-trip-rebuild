@@ -3,11 +3,11 @@ import Link from "next/link";
 
 export default function ContactPage() {
   return (
-    <main className="bg-sand pt-24">
+    <main className="bg-sand">
       <section className="relative overflow-hidden">
         <Image src="/nile-cruise-sunset.webp" alt="Nile sunset" fill className="object-cover" />
         <div className="absolute inset-0 bg-nile/75" />
-        <div className="relative mx-auto max-w-6xl p-10 text-center text-sand md:p-16">
+        <div className="relative mx-auto max-w-6xl p-10 pt-32 text-center text-sand md:p-16 md:pt-36">
           <p className="font-bold tracking-widest text-gold">CONTACT US</p>
           <h1 className="text-4xl font-bold">Let&apos;s plan your perfect day</h1>
           <p className="mx-auto mt-3 max-w-xl text-sand/90">Have a question about a tour or a cruise? Message us on WhatsApp and we reply to confirm your day, step by step.</p>
