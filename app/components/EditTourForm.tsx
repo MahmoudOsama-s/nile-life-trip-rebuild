@@ -1,5 +1,6 @@
 "use client";
 
+import RichTextEditor from "./RichTextEditor";
 import { useState } from "react";
 import { supabase } from "../lib/supabase";
 import TourPhotoPicker from "./TourPhotoPicker";
@@ -85,7 +86,7 @@ const [description, setDescription] = useState(tour.description ?? "");
       <input type="text" required value={city} onChange={(e) => setCity(e.target.value)} className="w-full rounded border p-2 text-gray-900" />
       <input type="number" required value={price} onChange={(e) => setPrice(e.target.value)} className="w-full rounded border p-2 text-gray-900" />
       <input type="text" required value={duration} onChange={(e) => setDuration(e.target.value)} className="w-full rounded border p-2 text-gray-900" />
-      <textarea required value={description} onChange={(e) => setDescription(e.target.value)} className="w-full rounded border p-2 text-gray-900" />
+      <RichTextEditor value={description} onChange={setDescription} />
       <input type="number" placeholder="Old price (optional)" value={oldPrice} onChange={(e) => setOldPrice(e.target.value)} className="w-full rounded border p-2 text-gray-900" />
       <input type="number" min={1} max={5} placeholder="Rating (optional)" value={rating} onChange={(e) => setRating(e.target.value)} className="w-full rounded border p-2 text-gray-900" />
       <label className="block text-sm font-bold text-nile">Included — one item per line</label>
