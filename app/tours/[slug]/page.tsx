@@ -103,7 +103,7 @@ export default async function TourDetails({
             {tour.old_price && <span className="text-lg font-normal text-gray-400 line-through">${tour.old_price}</span>}
           </p>
           <p className="text-gray-600">{tour.city} • {tour.duration}h • ★ {tour.rating ?? "—"}</p>
-          <a href={`https://wa.me/201060576267?text=${encodeURIComponent(`Hello Nile Life Trip, I want to book: ${tour.title} - $${tour.price}`)}`} target="_blank" rel="noopener noreferrer" className="block rounded-full bg-gold px-6 py-3 text-center font-bold text-nile">WhatsApp to Book</a>
+          <a href={`https://wa.me/201226036805?text=${encodeURIComponent(`Hello Nile Life Trip, I want to book: ${tour.title} - $${tour.price}`)}`} target="_blank" rel="noopener noreferrer" className="block rounded-full bg-gold px-6 py-3 text-center font-bold text-nile">WhatsApp to Book</a>
           <p className="text-center text-sm text-gray-600">🌍 Guide available in English, Spanish, French, Russian & Turkish</p>
           <BookingForm title={tour.title} />
         </aside>
