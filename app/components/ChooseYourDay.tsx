@@ -19,7 +19,7 @@ export default function ChooseYourDay() {
       <div className="grid gap-4 md:grid-cols-4">
         {DAYS.map((day) => (
           <Link key={day.title} href={day.href} className="group relative h-72 overflow-hidden rounded-3xl shadow-lg">
-            <Image src={day.image} alt={day.title} fill className="object-cover transition duration-500 group-hover:scale-110" />
+            <Image src={day.image} alt={day.title} fill className="object-cover transition duration-500 group-hover:scale-110"  sizes="(max-width: 768px) 100vw, 50vw" />
             <div className="absolute inset-0 bg-gradient-to-t from-nile/90 via-nile/30 to-transparent" />
             <div className="absolute inset-x-0 bottom-0 p-5">
               <h3 className="text-xl font-bold text-sand">{day.title}</h3>
