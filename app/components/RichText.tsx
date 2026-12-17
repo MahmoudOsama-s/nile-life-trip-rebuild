@@ -3,7 +3,8 @@ import Link from "next/link";
 // Renders simple markdown: **bold**, *italic*, [text](url), line breaks, "- " bullets
 export default function RichText({ text, className = "" }: { text: string | null; className?: string }) {
   if (!text) return null;
-  const lines = text.split("\n");
+  const cleaned = text.replace(/([^*\n])\s*-\s+(?=[A-Z])/g, "$1\n- ").replace(/\*\*\s*-\s+/g, "**\n- ");
+  const lines = cleaned.split("\n");
   return (
     <div className={className}>
       {lines.map((line, i) => {
@@ -18,7 +19,7 @@ export default function RichText({ text, className = "" }: { text: string | null
           return <span key={j}>{part}</span>;
         });
         if (!content.trim()) return <div key={i} className="h-3" />;
-        return bullet ? <p key={i} className="ml-5 list-item">• {rendered}</p> : <p key={i}>{rendered}</p>;
+        return bullet ? <p key={i} className="ml-1 flex gap-2"><span className="font-bold text-gold">•</span><span>{rendered}</span></p> : <p key={i} className="mb-2">{rendered}</p>;
       })}
     </div>
   );
