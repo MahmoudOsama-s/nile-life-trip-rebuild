@@ -1,5 +1,35 @@
 import Link from "next/link";
 
+const PLACE_LINKS: [RegExp, string][] = [
+  [/\b(Giza Pyramids|Pyramids of Giza|Great Pyramids|Pyramids)\b/, "/blog/ultimate-guide-to-visiting-the-pyramids-of-giza-tips-amp-highlights"],
+  [/\b(Saqqara)\b/, "/blog/discover-saqqara-home-of-the-step-pyramid-of-djoser-amp-ancient-tombs"],
+  [/\b(Memphis)\b/, "/blog/exploring-memphis-egypt-the-ancient-capital-amp-colossus-of-ramesses-ii"],
+  [/\b(Dahshur)\b/, "/blog/dahshur-pyramids-guide-the-bent-pyramid-and-red-pyramid-experience"],
+  [/\b(Grand Egyptian Museum|GEM)\b/, "/blog/grand-egyptian-museum-gem-visitor-guide-to-cairo-39-s-modern-landmark"],
+  [/\b(National Museum of Egyptian Civilization|NMEC)\b/, "/blog/national-museum-of-egyptian-civilization-nmec-royal-mummies-guide"],
+  [/\b(Khan el-Khalili)\b/, "/blog/khan-el-khalili-bazaar-shopping-coffeehouses-amp-islamic-cairo-guide"],
+  [/\b(Coptic Cairo|Old Cairo)\b/, "/blog/coptic-cairo-amp-old-egypt-complete-guide-to-the-religious-complex"],
+  [/\b(Nile Dinner Cruise|dinner cruise)\b/i, "/blog/nile-river-dinner-cruise-in-cairo-dining-shows-booking-guide"],
+  [/\b(Cairo Tower)\b/, "/blog/cairo-tower-borg-el-qahira-panoramic-views-amp-dining-in-zamalek"],
+  [/\b(Egyptian Museum)\b/, "/blog/egyptian-museum-in-tahrir-square-ancient-masterpieces-guide"],
+  [/\b(Mohamed Ali Mosque|Alabaster Mosque)\b/, "/blog/mohamed-ali-mosque-the-alabaster-gem-of-cairo-citadel"],
+  [/\b(Citadel of Saladin|Saladin Citadel|Citadel)\b/, "/blog/citadel-of-saladin-cairo-citadel-complete-visiting-guide"],
+  [/\b(Qaitbay Citadel|Qaitbay)\b/, "/blog/citadel-of-qaitbay-alexandria-fortress-guide-visiting-tips"],
+  [/\b(Bibliotheca Alexandrina|Alexandria Library)\b/, "/blog/bibliotheca-alexandrina-modern-library-cultural-center-guide"],
+  [/\b(Montaza Palace|Montaza)\b/, "/blog/montaza-palace-and-gardens-alexandria-39-s-royal-seaside-retreat"],
+  [/\b(Kom el Shoqafa|Catacombs)\b/, "/blog/catacombs-of-kom-el-shoqafa-underground-roman-wonder-in-alexandria"],
+  [/\b(Pompey.s Pillar)\b/, "/blog/pompey-s-pillar-alexandria-ancient-roman-monolith-serapeum-ruins"],
+  [/\b(Wekalet El Ghouri|Tanoura)\b/, "/blog/spinning-through-time-the-wekalet-el-ghouri-tanoura-show"],
+];
+function autoLink(text: string, keyBase: string) {
+  for (const [re, href] of PLACE_LINKS) {
+    const m = text.match(re);
+    if (m && m.index !== undefined) {
+      return [<span key={keyBase+"a"}>{text.slice(0, m.index)}</span>, <Link key={keyBase+"b"} href={href} className="font-bold text-gold underline">{m[0]}</Link>, <span key={keyBase+"c"}>{text.slice(m.index + m[0].length)}</span>];
+    }
+  }
+  return text;
+}
 // Renders simple markdown: **bold**, *italic*, [text](url), line breaks, "- " bullets
 export default function RichText({ text, className = "" }: { text: string | null; className?: string }) {
   if (!text) return null;
@@ -13,11 +43,11 @@ export default function RichText({ text, className = "" }: { text: string | null
         const content = bullet ? trimmed.replace(/^[-•]\s*/, "") : line;
         const parts = content.split(/(\*\*[^*]+\*\*|\*[^*]+\*|\[[^\]]+\]\([^)]+\))/g).filter(Boolean);
         const rendered = parts.map((part, j) => {
-          if (part.startsWith("**")) return <strong key={j} className="font-bold text-nile">{part.slice(2, -2)}</strong>;
+          if (part.startsWith("**")) return <strong key={j} className="font-bold text-nile">{autoLink(part.slice(2, -2), `${i}-${j}`)}</strong>;
           if (part.startsWith("*")) return <em key={j}>{part.slice(1, -1)}</em>;
           const m = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
           if (m) return m[2].startsWith("/") ? <Link key={j} href={m[2]} className="font-bold text-gold underline">{m[1]}</Link> : <a key={j} href={m[2]} target="_blank" rel="noopener noreferrer" className="font-bold text-gold underline">{m[1]}</a>;
-          return <span key={j}>{part}</span>;
+          return <span key={j}>{autoLink(part, `${i}-${j}`)}</span>;
         });
         if (!content.trim()) return <div key={i} className="h-3" />;
         return bullet ? <p key={i} className="ml-1 flex gap-2"><span className="font-bold text-gold">•</span><span>{rendered}</span></p> : <p key={i} className="mb-2">{rendered}</p>;
