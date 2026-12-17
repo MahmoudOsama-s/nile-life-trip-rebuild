@@ -20,20 +20,21 @@ const STATUS_LABEL: Record<string, string> = {
 export default function MyBookingPage() {
   const [code, setCode] = useState("");
   const [phone, setPhone] = useState("");
-  const [booking, setBooking] = useState<Booking | null>(null);
+  const [bookings, setBookings] = useState<Booking[]>([]);
   const [errorMsg, setErrorMsg] = useState("");
   const [loading, setLoading] = useState(false);
 
   async function handleSubmit(e: React.SyntheticEvent) {
-    e.preventDefault(); setErrorMsg(""); setBooking(null); setLoading(true);
-    const { data, error } = await supabase.rpc("get_booking", { p_code: code.trim().toUpperCase(), p_phone: phone.trim() });
-    const row = Array.isArray(data) ? data[0] : data;
+    e.preventDefault(); setErrorMsg(""); setBookings([]); setLoading(true);
+    if (!code.trim() && !phone.trim()) { setLoading(false); setErrorMsg("Enter your booking code or your WhatsApp number — one of them is enough."); return; }
+    const { data, error } = await supabase.rpc("get_bookings", { p_code: code.trim().toUpperCase(), p_phone: phone.trim() });
+    const rows = (Array.isArray(data) ? data : []) as Booking[];
     setLoading(false);
-    if (error || !row) { setErrorMsg("We could not find a booking with this code and phone number. Check them and try again, or message us on WhatsApp."); return; }
-    setBooking(row as Booking);
+    if (error || rows.length === 0) { setErrorMsg("We could not find a booking with this code or phone number. Check it and try again, or message us on WhatsApp."); return; }
+    setBookings(rows);
   }
 
-  const remaining = booking?.total_price != null ? booking.total_price - (booking.deposit_paid ?? 0) : null;
+  
 
   return (
     <main className="bg-sand">
@@ -42,21 +43,22 @@ export default function MyBookingPage() {
         <div className="relative mx-auto max-w-3xl p-10 pt-32 text-center text-sand md:pt-36">
           <p className="font-bold tracking-widest text-gold">MY BOOKING</p>
           <h1 className="mt-2 text-4xl font-bold md:text-5xl">Your trip, step by step</h1>
-          <p className="mx-auto mt-3 max-w-xl text-sand/90">Enter your booking code and WhatsApp number to see your trip details, deposit and what is left to pay.</p>
+          <p className="mx-auto mt-3 max-w-xl text-sand/90">Enter your booking code OR your WhatsApp number — one of them is enough — to see your trip details, deposit and what is left to pay.</p>
         </div>
       </section>
       <div className="mx-auto max-w-3xl space-y-6 p-6 md:p-10">
         <form onSubmit={handleSubmit} className="space-y-4 rounded-3xl border border-white/40 bg-white/70 p-6 shadow-lg backdrop-blur-md">
           <label className="block text-sm font-bold text-nile">Booking code</label>
-          <input required value={code} onChange={(e) => setCode(e.target.value)} placeholder="NLT-123456" className="w-full rounded-2xl border border-nile/20 bg-sand/50 p-3 uppercase text-nile focus:border-gold focus:outline-none" />
+          <input value={code} onChange={(e) => setCode(e.target.value)} placeholder="NLT-123456" className="w-full rounded-2xl border border-nile/20 bg-sand/50 p-3 uppercase text-nile focus:border-gold focus:outline-none" />
+          <p className="text-center font-bold text-gold">— OR —</p>
           <label className="block text-sm font-bold text-nile">WhatsApp number</label>
-          <input required value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+20 1xx xxx xxxx" className="w-full rounded-2xl border border-nile/20 bg-sand/50 p-3 text-nile focus:border-gold focus:outline-none" />
+          <input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+20 1xx xxx xxxx" className="w-full rounded-2xl border border-nile/20 bg-sand/50 p-3 text-nile focus:border-gold focus:outline-none" />
           {errorMsg && <p className="font-bold text-red-700">{errorMsg}</p>}
           <button disabled={loading} className="w-full rounded-full bg-nile px-6 py-3 font-bold text-sand disabled:opacity-60">{loading ? "Searching…" : "Show my booking"}</button>
         </form>
 
-        {booking && (
-          <div className="space-y-4 rounded-3xl border border-white/40 bg-white/80 p-6 shadow-xl backdrop-blur-md">
+        {bookings.map((booking) => { const remaining = booking.total_price != null ? booking.total_price - (booking.deposit_paid ?? 0) : null; return (
+          <div key={booking.booking_code ?? booking.tour_title + booking.booking_date} className="space-y-4 rounded-3xl border border-white/40 bg-white/80 p-6 shadow-xl backdrop-blur-md">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h2 className="text-2xl font-bold text-nile">{booking.tour_title}</h2>
               <span className="rounded-full bg-gold px-4 py-1 font-bold text-nile">{STATUS_LABEL[booking.status ?? "pending"] ?? booking.status}</span>
@@ -73,7 +75,7 @@ export default function MyBookingPage() {
             {booking.status === "car_on_way" && <p className="rounded-2xl bg-gold/25 p-4 font-bold text-nile">🚗 Your car has left and is coming to meet you. Please be ready at your hotel pickup point.</p>}
             <a href="https://wa.me/201060576267" target="_blank" rel="noopener noreferrer" className="inline-block rounded-full bg-gold px-6 py-3 font-bold text-nile">Chat on WhatsApp</a>
           </div>
-        )}
+        ); })}
       </div>
     </main>
   );
