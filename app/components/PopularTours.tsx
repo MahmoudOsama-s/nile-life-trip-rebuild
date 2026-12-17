@@ -18,7 +18,7 @@ type PopularToursProps = {
 export default function PopularTours({ tours }: PopularToursProps) {
   return (
     <section className="relative overflow-hidden rounded-3xl">
-      <Image src="/giza-pyramids.jpg" alt="Giza Pyramids" fill className="object-cover" />
+      <Image src="https://quhnwjgexfurajpagyzx.supabase.co/storage/v1/object/public/gallery-images/1785794765_IMG_5380.webp" alt="Giza Pyramids" fill className="object-cover" />
       <div className="absolute inset-0 bg-nile/70" />
       <div className="relative space-y-6 p-8 md:p-12">
         <div className="text-center">
