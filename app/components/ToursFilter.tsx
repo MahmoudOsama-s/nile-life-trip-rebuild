@@ -22,6 +22,7 @@ const CITIES = [
   { name: "Cairo", image: "/nile-cruise-sunset.webp", text: "Old Cairo & Citadel" },
   { name: "Alexandria", image: "/alexandria-harbour.jpg", text: "Sea & history" },
   { name: "Nile Cruise", image: "/nile-cruise-sunset.webp", text: "Dinner on the Nile" },
+  { name: "Fayoum", image: "/giza-pyramids.jpg", text: "Waterfalls & nature" },
 ];
 
 function matchesCity(t: Tour, city: string) {
