@@ -39,7 +39,7 @@ export default function AdminBookingsList({ bookings }: { bookings: Booking[] })
           <div key={b.id} className="space-y-3 rounded-3xl border border-white/40 bg-white/80 p-5 shadow-lg backdrop-blur-md">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="text-lg font-bold text-nile">{b.tour_title}</p>
-              {b.booking_code && <span className="rounded-full bg-gold px-3 py-1 text-sm font-bold text-nile">🎫 {b.booking_code}</span>}
+              <span className="rounded-full bg-gold px-3 py-1 text-sm font-bold text-nile">🎫 {b.booking_code ?? "No code yet"}</span>
             </div>
             <p className="text-gray-600">{b.name} — {b.booking_date} — {b.guests} guests{b.phone ? ` — ${b.phone}` : ""}{remaining != null ? ` — left to pay $${remaining}` : ""}</p>
             <div className="flex flex-wrap items-end gap-3">
@@ -54,6 +54,10 @@ export default function AdminBookingsList({ bookings }: { bookings: Booking[] })
               <label className="text-sm font-bold text-nile">Deposit $
                 <input type="number" defaultValue={b.deposit_paid ?? ""} onBlur={(e) => update(b.id, { deposit_paid: e.target.value ? Number(e.target.value) : null })} className="mt-1 block w-28 rounded-2xl border border-nile/20 bg-sand/50 p-2" />
               </label>
+              <label className="text-sm font-bold text-nile">WhatsApp number
+                <input type="tel" defaultValue={b.phone ?? ""} placeholder="+20 1xx xxx xxxx" onBlur={(e) => update(b.id, { phone: e.target.value || null })} className="mt-1 block w-44 rounded-2xl border border-nile/20 bg-sand/50 p-2" />
+              </label>
+              {!b.booking_code && <button onClick={() => update(b.id, { booking_code: "NLT-" + Math.floor(100000 + Math.random() * 900000) })} className="rounded-full bg-nile px-5 py-2 font-bold text-sand">Generate code</button>}
               {b.phone && <a href={`https://wa.me/${b.phone.replace(/[^0-9]/g, "")}?text=${waText}`} target="_blank" rel="noopener noreferrer" className="rounded-full bg-gold px-5 py-2 font-bold text-nile">💬 Notify on WhatsApp</a>}
             </div>
           </div>
