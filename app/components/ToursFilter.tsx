@@ -97,15 +97,15 @@ export default function ToursFilter({ tours, initialTab = "All" }: { tours: Tour
         <div className="space-y-4">
           <p className="font-bold text-nile">Showing {shown.length} of {tours.length} tours{city !== "All" ? ` in ${city}` : ""}</p>
           {shown.map((tour) => (
-            <article key={tour.id} className="grid overflow-hidden rounded-3xl border border-white/40 bg-white/70 shadow-lg backdrop-blur-md transition hover:-translate-y-1 md:grid-cols-[300px_1fr]">
+            <article key={tour.id} className="grid min-w-0 overflow-hidden rounded-3xl border border-white/40 bg-white/70 shadow-lg backdrop-blur-md transition hover:-translate-y-1 md:grid-cols-[300px_1fr]">
               <div className="relative h-52 md:h-full md:min-h-[220px]">
                 {tour.image && <Image src={tour.image} alt={tour.title} fill className="object-cover" />}
                 {tour.rating !== null && tour.rating >= 4 && <span className="absolute right-3 top-3 whitespace-nowrap rounded-full bg-gold px-3 py-1 text-xs font-bold text-nile">★ {tour.rating} • Top rated</span>}
               </div>
-              <div className="space-y-2 p-5">
+              <div className="min-w-0 space-y-2 p-5">
                 <p className="text-xs font-bold tracking-widest text-gold">{tour.city.toUpperCase()}</p>
                 <h2 className="text-2xl font-bold text-nile">{tour.title}</h2>
-                {tour.description && <p className="line-clamp-2 text-gray-600">{tour.description}</p>}
+                {tour.description && <p className="line-clamp-2 break-words text-gray-600 [overflow-wrap:anywhere]">{tour.description}</p>}
                 <p className="text-sm text-gray-600">⏱ {tour.duration}h • Private guide • Hotel pickup</p>
                 <div className="flex flex-wrap items-center gap-3 pt-1">
                   <p className="text-xl font-bold text-nile">From ${tour.price} <span className="text-sm font-semibold text-gray-600">/ person</span>{tour.old_price && <span className="ml-2 text-base font-semibold text-red-700 line-through">${tour.old_price}</span>}</p>
