@@ -5,7 +5,7 @@ const DAYS = [
   { title: "Giza Day", text: "Pyramids, Sphinx and the Valley Temple", image: "/giza-pyramids.jpg", href: "/tours" },
   { title: "Cairo Day", text: "Old Cairo, the Citadel and Khan El-Khalili", image: "/giza-pyramids.jpg", href: "/tours" },
   { title: "Alexandria Day", text: "Qaitbay Citadel and the Corniche by the sea", image: "/alexandria-harbour.jpg", href: "/tours" },
-  { title: "Nile Cruise", text: "Dinner and a show on the Nile at night", image: "/nile-cruise-sunset.webp", href: "/cruises" },
+  { title: "Nile Cruise", text: "Dinner and a show on the Nile at night", image: "/nile-cruise-sunset.webp", href: "/tours?filter=Nile%20Cruise" },
 ];
 
 export default function ChooseYourDay() {
