@@ -38,7 +38,7 @@ export default function Gallery({ photos }: GalleryProps) {
           const tileImage = photos.find((photo) => photo.place === p.name)?.image_url ?? p.image;
           return (
             <button key={p.name} onClick={() => pick(p.name)} className={`group relative h-40 overflow-hidden rounded-3xl text-left shadow-lg ${place === p.name ? "ring-4 ring-gold" : ""}`}>
-              <Image src={tileImage} alt={p.name} fill className="object-cover transition duration-500 group-hover:scale-110" />
+              <Image src={tileImage} alt={p.name} fill className="object-cover transition duration-500 group-hover:scale-110"  sizes="(max-width: 768px) 100vw, 50vw" />
               <div className="absolute inset-0 bg-gradient-to-t from-nile/90 via-nile/30 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-5">
                 <h3 className="text-xl font-bold text-sand">{p.name}</h3>
