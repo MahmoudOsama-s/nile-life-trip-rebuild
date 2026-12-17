@@ -1,7 +1,7 @@
 import Image from "next/image";
 
 const ITEMS = [
-  { icon: "🧭", title: "Local guide", text: "You explore Egypt with a local guide who knows every story." },
+  { icon: "🧭", title: "Local guide, your language", text: "Explore with a local guide in English, Spanish, French, Russian or Turkish." },
   { icon: "💬", title: "WhatsApp confirmation", text: "We confirm your booking on WhatsApp, step by step." },
   { icon: "💰", title: "Pay a deposit only", text: "You pay part of the amount as a deposit, and the rest on the day." },
 ];
