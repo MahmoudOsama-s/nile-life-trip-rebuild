@@ -42,7 +42,7 @@ export default function Gallery({ photos }: GalleryProps) {
               <div className="absolute inset-0 bg-gradient-to-t from-nile/90 via-nile/30 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-5">
                 <h3 className="text-xl font-bold text-sand">{p.name}</h3>
-                <p className="text-sm text-sand/90">{`${count} photo${count === 1 ? "" : "s"}`}</p>
+                <p className="text-sm text-sand/90">{count === 0 ? "Photos coming soon" : `${count} photo${count === 1 ? "" : "s"}`}</p>
               </div>
             </button>
           );
