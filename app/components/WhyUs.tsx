@@ -11,7 +11,7 @@ export default function WhyUs() {
     <section className="relative overflow-hidden rounded-3xl">
       <Image src="/nile-cruise-sunset.webp" alt="Nile sunset" fill className="object-cover" />
       <div className="absolute inset-0 bg-nile/80" />
-      <div className="relative space-y-6 p-8 md:p-12">
+      <div className="relative space-y-6 p-6 md:p-8">
         <div className="text-center">
           <p className="font-bold tracking-widest text-gold">WHY NILE LIFE TRIP?</p>
           <h2 className="text-3xl font-bold text-sand">Travel with people who love Egypt</h2>
