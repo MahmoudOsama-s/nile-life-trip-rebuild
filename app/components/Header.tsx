@@ -49,7 +49,7 @@ export default function Header() {
         <Link href="/" className="flex items-center">
           <Image src="/logo-light.svg" alt="Nile Life Trip" width={180} height={34} className="h-9 w-auto" priority />
         </Link>
-        <nav className="hidden items-center gap-1 md:flex md:gap-2">
+        <nav className="hidden items-center gap-1 lg:flex lg:gap-2">
           {LINKS.map((link) => {
             const active = link.href === "/" ? pathname === "/" : pathname?.startsWith(link.href);
             return (
@@ -62,17 +62,17 @@ export default function Header() {
         </nav>
         <div className="flex items-center gap-2">
           <button onClick={() => setSearchOpen(true)} aria-label="Search" className="flex h-11 w-11 items-center justify-center rounded-full border border-white/30 bg-nile/60 text-lg backdrop-blur-md hover:text-gold">🔍</button>
-          <Link href="/my-booking" className="hidden rounded-full border border-white/40 bg-white/15 px-4 py-2 font-bold backdrop-blur-md hover:text-gold md:inline-block">🎫 My Booking</Link>
-          <a href="https://wa.me/201226036805" target="_blank" rel="noopener noreferrer" className="hidden rounded-full bg-gold px-4 py-2 font-bold text-nile md:inline-block">WhatsApp</a>
+          <Link href="/my-booking" className="hidden rounded-full border border-white/40 bg-white/15 px-4 py-2 font-bold backdrop-blur-md hover:text-gold lg:inline-block">🎫 My Booking</Link>
+          <a href="https://wa.me/201226036805" target="_blank" rel="noopener noreferrer" className="hidden rounded-full bg-gold px-4 py-2 font-bold text-nile lg:inline-block">WhatsApp</a>
         </div>
-        <button onClick={() => setOpen(!open)} aria-label="Menu" aria-expanded={open} className="flex h-11 w-11 flex-col items-center justify-center gap-1.5 rounded-full border border-white/30 bg-nile/60 backdrop-blur-md md:hidden">
+        <button onClick={() => setOpen(!open)} aria-label="Menu" aria-expanded={open} className="flex h-11 w-11 flex-col items-center justify-center gap-1.5 rounded-full border border-white/30 bg-nile/60 backdrop-blur-md lg:hidden">
           <span className={`h-0.5 w-6 bg-sand transition-all ${open ? "translate-y-2 rotate-45" : ""}`} />
           <span className={`h-0.5 w-6 bg-sand transition-all ${open ? "opacity-0" : ""}`} />
           <span className={`h-0.5 w-6 bg-sand transition-all ${open ? "-translate-y-2 -rotate-45" : ""}`} />
         </button>
       </div>
       {open && (
-        <nav className="border-t border-white/10 bg-nile/95 px-6 py-4 backdrop-blur-md md:hidden">
+        <nav className="border-t border-white/10 bg-nile/95 px-6 py-4 backdrop-blur-md lg:hidden">
           <div className="flex flex-col gap-1">
             {LINKS.map((link) => (
               <Link key={link.href} href={link.href} onClick={() => setOpen(false)} className="rounded-full px-4 py-3 font-bold hover:bg-white/10 hover:text-gold">{link.label}</Link>
