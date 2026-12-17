@@ -1,11 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
+import about from "../../public/about.jpg";
 
 export default function AboutSection() {
   return (
     <section className="grid items-center gap-8 md:grid-cols-2">
       <div className="relative h-96 overflow-hidden rounded-3xl shadow-lg">
-        <Image src="/giza-pyramids.jpg" alt="Giza Pyramids" fill className="object-cover" />
+        <Image src={about} alt="Giza Pyramids" fill className="object-cover" />
         <div className="absolute bottom-4 left-4 rounded-2xl border border-white/30 bg-nile/75 px-5 py-3 font-bold text-sand backdrop-blur-md">See Egypt in One Perfect Day</div>
       </div>
       <div className="space-y-4">
