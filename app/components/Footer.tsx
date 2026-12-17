@@ -17,29 +17,29 @@ export default function Footer() {
           <p className="text-sand/90">See Egypt in One Perfect Day — private day tours in Cairo, Giza and Alexandria, plus Nile dinner cruises.</p>
           <a href="https://wa.me/201060576267" target="_blank" rel="noopener noreferrer" className="inline-block whitespace-nowrap rounded-full bg-gold px-5 py-2 font-bold text-nile">💬 Chat on WhatsApp</a>
           <div className="flex gap-2">
-            <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="flex h-10 w-10 items-center justify-center rounded-full border border-white/40 bg-white/15 font-bold backdrop-blur-md hover:text-gold">f</a>
-            <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="flex h-10 w-10 items-center justify-center rounded-full border border-white/40 bg-white/15 backdrop-blur-md hover:text-gold">📷</a>
-            <a href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer" aria-label="TikTok" className="flex h-10 w-10 items-center justify-center rounded-full border border-white/40 bg-white/15 font-bold backdrop-blur-md hover:text-gold">♪</a>
-            <a href="https://wa.me/201060576267" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className="flex h-10 w-10 items-center justify-center rounded-full border border-white/40 bg-white/15 backdrop-blur-md hover:text-gold">💬</a>
+            <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="flex h-10 w-10 items-center justify-center rounded-full bg-[#1877F2] text-white transition hover:-translate-y-0.5"><svg viewBox="0 0 24 24" className="h-5 w-5 fill-current"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z"/></svg></a>
+            <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-tr from-[#F58529] via-[#DD2A7B] to-[#8134AF] text-white transition hover:-translate-y-0.5"><svg viewBox="0 0 24 24" className="h-5 w-5 fill-none stroke-current" strokeWidth="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" className="fill-current stroke-none"/></svg></a>
+            <a href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer" aria-label="TikTok" className="flex h-10 w-10 items-center justify-center rounded-full bg-black text-white transition hover:-translate-y-0.5"><svg viewBox="0 0 24 24" className="h-5 w-5 fill-current"><path d="M16.6 3c.4 2 1.8 3.6 3.9 3.9v3c-1.5 0-2.9-.5-3.9-1.3v6.6c0 3.4-2.4 5.8-5.7 5.8A5.6 5.6 0 0 1 5.2 15c0-3.2 2.6-5.7 6-5.5v3.1c-1.6-.3-3 .8-3 2.4 0 1.4 1.1 2.5 2.6 2.5 1.6 0 2.7-1.1 2.7-3V3h3.1z"/></svg></a>
+            <a href="https://www.tripadvisor.com" target="_blank" rel="noopener noreferrer" aria-label="Tripadvisor" className="flex h-10 w-10 items-center justify-center rounded-full bg-[#34E0A1] text-black transition hover:-translate-y-0.5"><svg viewBox="0 0 24 24" className="h-6 w-6 fill-none stroke-current" strokeWidth="1.8"><circle cx="7.5" cy="13" r="3.2"/><circle cx="16.5" cy="13" r="3.2"/><circle cx="7.5" cy="13" r="1" className="fill-current stroke-none"/><circle cx="16.5" cy="13" r="1" className="fill-current stroke-none"/><path d="M2.5 9.5C5 7.8 8.4 7 12 7s7 .8 9.5 2.5M10.8 16.5 12 18l1.2-1.5"/></svg></a>
           </div>
         </div>
         <div className="space-y-3 rounded-3xl border border-white/30 bg-white/15 p-6 backdrop-blur-md">
           <h3 className="font-bold text-gold">Explore</h3>
           <ul className="space-y-2 text-sand/90">
-            <li><Link href="/" className="hover:text-gold">🏠 Home</Link></li>
-            <li><Link href="/tours" className="hover:text-gold">🧭 All Tours</Link></li>
-            <li><Link href="/gallery" className="hover:text-gold">📸 Gallery</Link></li>
-            <li><Link href="/blog" className="hover:text-gold">✍️ Blog</Link></li>
-            <li><Link href="/about" className="hover:text-gold">ℹ️ About Us</Link></li>
-            <li><Link href="/contact" className="hover:text-gold">✉️ Contact Us</Link></li>
+            <li><Link href="/" className="hover:text-gold">Home</Link></li>
+            <li><Link href="/tours" className="hover:text-gold">All Tours</Link></li>
+            <li><Link href="/gallery" className="hover:text-gold">Gallery</Link></li>
+            <li><Link href="/blog" className="hover:text-gold">Blog</Link></li>
+            <li><Link href="/about" className="hover:text-gold">About Us</Link></li>
+            <li><Link href="/contact" className="hover:text-gold">Contact Us</Link></li>
           </ul>
         </div>
         <div className="space-y-3 rounded-3xl border border-white/30 bg-white/15 p-6 backdrop-blur-md">
           <h3 className="font-bold text-gold">Popular Tours</h3>
           <ul className="space-y-2 text-sand/90">
-            <li><Link href="/tours/giza-pyramids-saqqara-memphis-full-day-tour" className="hover:text-gold">🔺 Giza, Saqqara & Memphis</Link></li>
-            <li><Link href="/tours/alexandria-full-day-tour-the-pearl-of-the-mediterranean" className="hover:text-gold">🌊 Alexandria Day Tour</Link></li>
-            <li><Link href="/tours/luxury-nile-river-dinner-cruise-in-cairo-with-live-entertainment" className="hover:text-gold">⛵ Nile Dinner Cruise</Link></li>
+            <li><Link href="/tours/giza-pyramids-saqqara-memphis-full-day-tour" className="hover:text-gold">Giza, Saqqara & Memphis</Link></li>
+            <li><Link href="/tours/alexandria-full-day-tour-the-pearl-of-the-mediterranean" className="hover:text-gold">Alexandria Day Tour</Link></li>
+            <li><Link href="/tours/luxury-nile-river-dinner-cruise-in-cairo-with-live-entertainment" className="hover:text-gold">Nile Dinner Cruise</Link></li>
           </ul>
         </div>
         <div className="space-y-3 rounded-3xl border border-white/30 bg-white/15 p-6 backdrop-blur-md">
