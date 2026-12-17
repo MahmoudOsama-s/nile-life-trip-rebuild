@@ -17,8 +17,8 @@ type Tour = {
 
 const TABS = ["All", "Cairo", "Giza", "Alexandria", "Nile Cruise"];
 
-export default function ToursFilter({ tours }: { tours: Tour[] }) {
-  const [tab, setTab] = useState("All");
+export default function ToursFilter({ tours, initialTab = "All" }: { tours: Tour[]; initialTab?: string }) {
+  const [tab, setTab] = useState(TABS.includes(initialTab) ? initialTab : "All");
   const shown = tab === "All" ? tours : tours.filter((t) => tab === "Nile Cruise" ? t.title.toLowerCase().includes("cruise") || t.title.toLowerCase().includes("nile") : t.city.toLowerCase().includes(tab.toLowerCase()));
   return (
     <div className="space-y-4">
