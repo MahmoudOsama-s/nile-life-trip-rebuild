@@ -55,8 +55,8 @@ export default function HeroSlider({ slides }: { slides: Slide[] }) {
           <button key={s.id} onClick={() => setIndex(i)} aria-label={`Slide ${i + 1}`} className={`h-2.5 rounded-full transition-all ${i === index ? "w-8 bg-gold" : "w-2.5 bg-white/50"}`} />
         ))}
       </div>
-      <button onClick={() => setIndex((index - 1 + items.length) % items.length)} aria-label="Previous slide" className="absolute left-4 top-1/2 hidden -translate-y-1/2 rounded-full border border-white/30 bg-nile/60 px-4 py-2 text-sand backdrop-blur-md md:block">‹</button>
-      <button onClick={() => setIndex((index + 1) % items.length)} aria-label="Next slide" className="absolute right-4 top-1/2 hidden -translate-y-1/2 rounded-full border border-white/30 bg-nile/60 px-4 py-2 text-sand backdrop-blur-md md:block">›</button>
+      <button onClick={() => setIndex((index - 1 + items.length) % items.length)} aria-label="Previous slide" className="absolute left-4 top-1/2 hidden -translate-y-1/2 rounded-full border border-white/30 bg-nile/60 px-4 py-2 text-sand backdrop-blur-md lg:block">‹</button>
+      <button onClick={() => setIndex((index + 1) % items.length)} aria-label="Next slide" className="absolute right-4 top-1/2 hidden -translate-y-1/2 rounded-full border border-white/30 bg-nile/60 px-4 py-2 text-sand backdrop-blur-md lg:block">›</button>
     </section>
   );
 }

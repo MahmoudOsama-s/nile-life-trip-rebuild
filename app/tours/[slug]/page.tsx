@@ -57,7 +57,7 @@ export default async function TourDetails({
 
   if (error || !tour) {
     return (
-      <main className="p-6 pt-24">
+      <main className="p-6 pt-32">
         <h1 className="text-2xl font-bold">Tour not found</h1>
         <Link href="/tours" className="font-bold text-nile">← Back to Tours</Link>
       </main>
@@ -69,7 +69,7 @@ export default async function TourDetails({
   const gallery: string[] = (tour.images && tour.images.length > 0 ? tour.images : [tour.image]).filter(Boolean) as string[];
 
   return (
-    <main className="mx-auto max-w-[1440px] space-y-8 bg-sand p-6 pt-24">
+    <main className="mx-auto max-w-[1440px] space-y-8 bg-sand p-6 pt-32">
       <Link href="/tours" className="font-bold text-nile">← Back to Tours</Link>
       <div className="grid gap-8 lg:grid-cols-3">
         <div className="space-y-6 lg:col-span-2">

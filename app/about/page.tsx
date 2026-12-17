@@ -19,7 +19,7 @@ const PHOTOS = [
 export default function About() {
   return (
     <main className="bg-sand">
-      <section className="grid pt-16 md:grid-cols-2">
+      <section className="grid pt-28 md:grid-cols-2">
         <div className="flex flex-col justify-center space-y-4 bg-nile p-8 text-sand md:p-14">
           <p className="font-bold tracking-widest text-gold">ABOUT NILE LIFE TRIP</p>
           <h1 className="text-4xl font-bold leading-tight md:text-5xl">Egypt, the way locals live it</h1>
@@ -30,7 +30,7 @@ export default function About() {
           </div>
         </div>
         <div className="relative min-h-[320px] md:min-h-[520px]">
-          <Image src="/giza-pyramids.jpg" alt="Giza Pyramids" fill className="object-cover" />
+          <Image src="/giza-pyramids.jpg" alt="Giza Pyramids" fill className="object-cover"  sizes="(max-width: 768px) 100vw, 50vw" />
           <div className="absolute bottom-4 left-4 rounded-2xl border border-white/30 bg-nile/70 px-5 py-3 font-bold text-sand backdrop-blur-md">See Egypt in One Perfect Day</div>
         </div>
       </section>
@@ -55,7 +55,7 @@ export default function About() {
         <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
           {PHOTOS.map((p) => (
             <div key={p.label} className="relative h-44 overflow-hidden rounded-3xl shadow-lg">
-              <Image src={p.src} alt={p.label} fill className="object-cover" />
+              <Image src={p.src} alt={p.label} fill className="object-cover"  sizes="(max-width: 768px) 100vw, 50vw" />
               <span className="absolute bottom-3 left-3 rounded-full bg-nile/80 px-3 py-1 text-xs font-bold text-sand backdrop-blur-md">{p.label}</span>
             </div>
           ))}
