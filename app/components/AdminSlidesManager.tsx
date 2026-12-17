@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { supabase } from "../lib/supabase";
 import Image from "next/image";
+import { compressImage } from "../lib/compressImage";
 
 type Slide = { id: number; title: string | null; subtitle: string | null; image: string | null; sort_order: number; active: boolean };
 
@@ -30,6 +31,18 @@ export default function AdminSlidesManager() {
     const { error } = await supabase.from("hero_slides").insert(defaults);
     if (error) { alert(error.message); return; }
     load();
+  }
+  const [uploading, setUploading] = useState(false);
+  async function uploadImage(file: File, apply: (url: string) => void) {
+    setUploading(true);
+    try {
+      const compressed = await compressImage(file, 1600, 0.85);
+      const fileName = `hero-${Date.now()}.webp`;
+      const { error } = await supabase.storage.from("gallery-images").upload(fileName, compressed);
+      if (error) { alert(`Upload failed: ${error.message}`); return; }
+      const { data } = supabase.storage.from("gallery-images").getPublicUrl(fileName);
+      apply(data.publicUrl);
+    } finally { setUploading(false); }
   }
   async function addSlide(e: React.FormEvent) {
     e.preventDefault();
@@ -74,7 +87,12 @@ export default function AdminSlidesManager() {
         <form onSubmit={addSlide} className="space-y-3 rounded-2xl bg-white p-4 shadow">
           <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Title" required className="w-full rounded-2xl border border-nile/20 bg-sand/50 p-3 focus:border-gold focus:outline-none" />
           <input value={subtitle} onChange={(e) => setSubtitle(e.target.value)} placeholder="Subtitle" className="w-full rounded-2xl border border-nile/20 bg-sand/50 p-3 focus:border-gold focus:outline-none" />
-          <input value={image} onChange={(e) => setImage(e.target.value)} placeholder="Image e.g. /giza-pyramids.jpg" required className="w-full rounded-2xl border border-nile/20 bg-sand/50 p-3 focus:border-gold focus:outline-none" />
+          {image && <Image src={image} alt="Slide preview" width={400} height={200} className="h-36 w-full rounded-2xl object-cover" />}
+          <label className="block text-sm font-bold text-nile">Slide photo — upload from your device (auto WebP)
+            <input type="file" accept="image/*" onChange={(e) => { const f = e.target.files?.[0]; if (f) uploadImage(f, setImage); }} className="mt-1 block w-full rounded-2xl border border-nile/20 bg-sand/50 p-3" />
+          </label>
+          <input value={image} onChange={(e) => setImage(e.target.value)} placeholder="…or paste an image link" required className="w-full rounded-2xl border border-nile/20 bg-sand/50 p-3 focus:border-gold focus:outline-none" />
+          {uploading && <p className="font-bold text-nile">Uploading photo…</p>}
           <button className="w-full rounded-full bg-nile px-4 py-3 font-bold text-sand">Add Slide</button>
         </form>
       )}
@@ -83,7 +101,12 @@ export default function AdminSlidesManager() {
           <h3 className="font-bold text-nile">Edit slide</h3>
           <input value={editing.title ?? ""} onChange={(e) => setEditing({ ...editing, title: e.target.value })} placeholder="Title" required className="w-full rounded-2xl border border-nile/20 bg-sand/50 p-3 focus:border-gold focus:outline-none" />
           <input value={editing.subtitle ?? ""} onChange={(e) => setEditing({ ...editing, subtitle: e.target.value })} placeholder="Subtitle" className="w-full rounded-2xl border border-nile/20 bg-sand/50 p-3 focus:border-gold focus:outline-none" />
-          <input value={editing.image ?? ""} onChange={(e) => setEditing({ ...editing, image: e.target.value })} placeholder="Image" required className="w-full rounded-2xl border border-nile/20 bg-sand/50 p-3 focus:border-gold focus:outline-none" />
+          {editing.image && <Image src={editing.image} alt="Slide preview" width={400} height={200} className="h-36 w-full rounded-2xl object-cover" />}
+          <label className="block text-sm font-bold text-nile">Change photo — upload from your device (auto WebP)
+            <input type="file" accept="image/*" onChange={(e) => { const f = e.target.files?.[0]; if (f) uploadImage(f, (url) => setEditing((cur) => cur ? { ...cur, image: url } : cur)); }} className="mt-1 block w-full rounded-2xl border border-nile/20 bg-sand/50 p-3" />
+          </label>
+          <input value={editing.image ?? ""} onChange={(e) => setEditing({ ...editing, image: e.target.value })} placeholder="…or paste an image link" required className="w-full rounded-2xl border border-nile/20 bg-sand/50 p-3 focus:border-gold focus:outline-none" />
+          {uploading && <p className="font-bold text-nile">Uploading photo…</p>}
           <div className="flex flex-wrap gap-2">
             <button className="rounded-full bg-gold px-5 py-2 font-bold text-nile">Save changes</button>
             <button type="button" onClick={() => setEditing(null)} className="rounded-full bg-gray-200 px-5 py-2 font-bold text-gray-900">Cancel</button>
