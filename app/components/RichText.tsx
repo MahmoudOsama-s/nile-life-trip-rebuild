@@ -20,6 +20,14 @@ const PLACE_LINKS: [RegExp, string][] = [
   [/\b(Kom el Shoqafa|Catacombs)\b/, "/blog/catacombs-of-kom-el-shoqafa-underground-roman-wonder-in-alexandria"],
   [/\b(Pompey.s Pillar)\b/, "/blog/pompey-s-pillar-alexandria-ancient-roman-monolith-serapeum-ruins"],
   [/\b(Wekalet El Ghouri|Tanoura)\b/, "/blog/spinning-through-time-the-wekalet-el-ghouri-tanoura-show"],
+  [/\b(Sphinx)\b/, "/blog/sphinx-of-giza-guide"],
+  [/\b(Wadi El Rayan)\b/, "/blog/wadi-el-rayan-waterfalls-fayoum-guide"],
+  [/\b(Tunis Village)\b/, "/blog/tunis-village-fayoum-pottery-guide"],
+  [/\b(Lake Qarun)\b/, "/blog/lake-qarun-fayoum-guide"],
+  [/\b(felucca)\b/i, "/blog/nile-felucca-ride-cairo-guide"],
+  [/\b(El Fishawy)\b/, "/blog/el-fishawy-cafe-khan-el-khalili-guide"],
+  [/\b(Downtown Cairo)\b/, "/blog/downtown-cairo-walking-guide"],
+  [/\b(Step Pyramid)\b/, "/blog/step-pyramid-djoser-saqqara-guide"],
 ];
 function autoLink(text: string, keyBase: string) {
   for (const [re, href] of PLACE_LINKS) {
