@@ -6,7 +6,7 @@ export default function ContactPage() {
   return (
     <main className="bg-sand">
       <section className="relative overflow-hidden">
-        <Image src="/nile-cruise-sunset.webp" alt="Nile sunset" fill className="object-cover" />
+        <Image src="/nile-cruise-sunset.webp" alt="Nile sunset" fill className="object-cover"  sizes="(max-width: 768px) 100vw, 50vw" />
         <div className="absolute inset-0 bg-nile/75" />
         <div className="relative mx-auto max-w-[1440px] p-10 pt-32 text-center text-sand md:p-16 md:pt-36">
           <p className="font-bold tracking-widest text-gold">CONTACT US</p>
@@ -19,8 +19,8 @@ export default function ContactPage() {
           <div className="rounded-3xl border border-white/40 bg-white/70 p-6 shadow-lg backdrop-blur-md">
             <h2 className="text-xl font-bold text-nile">💬 WhatsApp — fastest way</h2>
             <p className="mt-2 text-gray-600">Chat with us, tell us your date and group size, and we confirm your tour.</p>
-            <a href="https://wa.me/201060576267" target="_blank" rel="noopener noreferrer" className="mt-4 inline-block rounded-full bg-gold px-6 py-3 font-bold text-nile">Chat on WhatsApp</a>
-            <p className="mt-2 text-sm text-gray-500">+20 106 057 6267</p>
+            <a href="https://wa.me/201226036805" target="_blank" rel="noopener noreferrer" className="mt-4 inline-block rounded-full bg-gold px-6 py-3 font-bold text-nile">Chat on WhatsApp</a>
+            <p className="mt-2 text-sm text-gray-500">+20 122 603 6805</p>
           </div>
           <div className="rounded-3xl border border-white/40 bg-white/70 p-6 shadow-lg backdrop-blur-md">
             <h2 className="text-xl font-bold text-nile">📍 Where we operate</h2>
@@ -43,7 +43,7 @@ export default function ContactPage() {
             <option>Something else</option>
           </select>
           <textarea placeholder="Your message — date, group size, questions..." rows={4} className="w-full rounded-3xl border px-4 py-3" />
-          <a href="https://wa.me/201060576267?text=Hello%20Nile%20Life%20Trip%2C%20I%20have%20a%20question%20about%20a%20tour." target="_blank" rel="noopener noreferrer" className="block rounded-full bg-nile px-6 py-3 text-center font-bold text-sand">Send via WhatsApp</a>
+          <a href="https://wa.me/201226036805?text=Hello%20Nile%20Life%20Trip%2C%20I%20have%20a%20question%20about%20a%20tour." target="_blank" rel="noopener noreferrer" className="block rounded-full bg-nile px-6 py-3 text-center font-bold text-sand">Send via WhatsApp</a>
           <p className="text-center text-sm text-gray-500">The button opens WhatsApp with your message — no account needed.</p>
         </div>
       </section>
