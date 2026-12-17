@@ -42,6 +42,7 @@ export default function Footer() {
           <ul className="space-y-2 text-sand/90">
             <li>Cairo, Giza &amp; Alexandria</li>
             <li className="whitespace-nowrap">WhatsApp +20 106 057 6267</li>
+            <li><a href="mailto:info@nilelifetrip.com" className="hover:text-gold">info@nilelifetrip.com</a></li>
             <li className="whitespace-nowrap">Daily, 9:00 AM – 10:00 PM</li>
           </ul>
         </div>
