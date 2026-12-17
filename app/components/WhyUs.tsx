@@ -9,7 +9,7 @@ const ITEMS = [
 export default function WhyUs() {
   return (
     <section className="relative overflow-hidden rounded-3xl">
-      <Image src="https://quhnwjgexfurajpagyzx.supabase.co/storage/v1/object/public/gallery-images/1785794554_IMG_7809.webp" alt="Nile sunset" fill className="object-cover" />
+      <Image src="https://quhnwjgexfurajpagyzx.supabase.co/storage/v1/object/public/gallery-images/1785794554_IMG_7809.webp" alt="Nile sunset" fill className="object-cover"  sizes="(max-width: 768px) 100vw, 50vw" />
       <div className="absolute inset-0 bg-nile/80" />
       <div className="relative space-y-6 p-6 md:p-8">
         <div className="text-center">
