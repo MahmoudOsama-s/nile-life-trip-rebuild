@@ -1,4 +1,5 @@
 import { supabase } from "../lib/supabase";
+import Image from "next/image";
 import ToursFilter from "../components/ToursFilter";
 export const instant = false;
 
@@ -19,13 +20,22 @@ export default async function Tours({ searchParams }: { searchParams: Promise<{ 
   }
 
   return (
-    <main className="mx-auto max-w-6xl space-y-8 bg-sand p-6 pt-28 md:p-10 md:pt-32">
-      <p className="font-bold tracking-widest text-gold">OUR TOURS</p>
-      <h1 className="text-4xl font-bold text-nile">Where to today?</h1>
-      <p className="text-gray-600">
-        Day tours in Cairo, Giza and Alexandria, plus Nile cruises.
-      </p>
-      <ToursFilter tours={tours} initialTab={filter ?? "All"} />
+    <main className="bg-sand">
+      <section className="grid pt-16 md:grid-cols-2">
+        <div className="flex flex-col justify-center space-y-4 bg-nile p-8 text-sand md:p-14">
+          <p className="font-bold tracking-widest text-gold">OUR TOURS</p>
+          <h1 className="text-4xl font-bold leading-tight md:text-5xl">Where to today?</h1>
+          <p className="text-lg text-sand/90">Day tours in Cairo, Giza and Alexandria, plus Nile dinner cruises — private guide, hotel pickup, and WhatsApp confirmation.</p>
+          <p className="text-sand/80">Pick a city below, or use the filters to find your perfect day.</p>
+        </div>
+        <div className="relative min-h-[300px] md:min-h-[460px]">
+          <Image src="/nile-cruise-sunset.webp" alt="Nile cruise at sunset" fill className="object-cover" />
+          <div className="absolute bottom-4 left-4 rounded-2xl border border-white/30 bg-nile/70 px-5 py-3 font-bold text-sand backdrop-blur-md">See Egypt in One Perfect Day</div>
+        </div>
+      </section>
+      <div className="mx-auto max-w-6xl p-6 md:p-10">
+        <ToursFilter tours={tours} initialTab={filter ?? "All"} />
+      </div>
     </main>
   );
 }
