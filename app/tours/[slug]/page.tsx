@@ -1,5 +1,6 @@
 import BookingForm from "../../components/BookingForm";
 import { supabase } from "../../lib/supabase";
+import RichText from "../../components/RichText";
 import ReviewForm from "../../components/ReviewForm";
 import ReviewsList from "../../components/ReviewsList";
 import TourGallery from "../../components/TourGallery";
@@ -78,7 +79,7 @@ export default async function TourDetails({
             {tour.rating && <p className="mt-2 font-bold text-gold">★ {tour.rating} — Loved by our guests</p>}
           </div>
           <TourGallery images={gallery} title={tour.title} />
-          <p className="text-lg leading-relaxed text-gray-700">{tour.description}</p>
+          <RichText text={tour.description} className="text-lg leading-relaxed text-gray-700" />
           <div className="grid items-start gap-4 md:grid-cols-2">
             <div className="rounded-3xl border border-white/40 bg-white/70 p-5 shadow-lg backdrop-blur-md">
               <h2 className="text-xl font-bold text-nile">Included ✓</h2>
