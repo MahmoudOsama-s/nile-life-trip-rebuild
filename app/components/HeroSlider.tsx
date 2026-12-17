@@ -32,7 +32,7 @@ export default function HeroSlider({ slides }: { slides: Slide[] }) {
   return (
     <section className="relative h-[100svh] min-h-[560px] overflow-hidden">
       {slide.image && (
-        <Image key={slide.id} src={slide.image} alt={slide.title ?? "Nile Life Trip"} fill priority className="object-cover" />
+        <Image key={slide.id} src={slide.image} alt={slide.title ?? "Nile Life Trip"} fill priority sizes="100vw" className="object-cover" />
       )}
       <div className="absolute inset-0 bg-gradient-to-r from-nile/90 via-nile/60 to-nile/20" />
       <div className="relative mx-auto flex h-full max-w-[1440px] flex-col items-start justify-center px-4 pt-16 text-left text-sand lg:px-8">
