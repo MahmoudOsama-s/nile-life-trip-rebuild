@@ -53,7 +53,7 @@ export default function ToursFilter({ tours, initialTab = "All" }: { tours: Tour
           const active = city === c.name;
           return (
             <button key={c.name} onClick={() => setCity(active ? "All" : c.name)} className={`group relative h-40 overflow-hidden rounded-3xl text-left shadow-lg transition hover:-translate-y-1 ${active ? "ring-4 ring-gold" : ""}`}>
-              <Image src={c.image} alt={c.name} fill className="object-cover transition duration-500 group-hover:scale-110" />
+              <Image src={c.image} alt={c.name} fill className="object-cover transition duration-500 group-hover:scale-110"  sizes="(max-width: 768px) 100vw, 50vw" />
               <span className="absolute inset-0 bg-gradient-to-t from-nile/90 via-nile/25 to-transparent" />
               {active && <span className="absolute right-3 top-3 flex h-7 w-7 items-center justify-center rounded-full bg-gold font-bold text-nile">✓</span>}
               <span className="absolute inset-x-0 bottom-0 p-4 text-sand">
@@ -99,7 +99,7 @@ export default function ToursFilter({ tours, initialTab = "All" }: { tours: Tour
           {shown.map((tour) => (
             <article key={tour.id} className="grid min-w-0 overflow-hidden rounded-3xl border border-white/40 bg-white/70 shadow-lg backdrop-blur-md transition hover:-translate-y-1 md:grid-cols-[300px_1fr]">
               <div className="relative h-52 md:h-full md:min-h-[220px]">
-                {tour.image && <Image src={tour.image} alt={tour.title} fill className="object-cover" />}
+                {tour.image && <Image src={tour.image} alt={tour.title} fill className="object-cover"  sizes="(max-width: 768px) 100vw, 50vw" />}
                 {tour.rating !== null && tour.rating >= 4 && <span className="absolute right-3 top-3 whitespace-nowrap rounded-full bg-gold px-3 py-1 text-xs font-bold text-nile">★ {tour.rating} • Top rated</span>}
               </div>
               <div className="min-w-0 space-y-2 p-5">
