@@ -1,5 +1,6 @@
 "use client";
 
+import RichTextEditor from "./RichTextEditor";
 import { useState } from "react";
 import { supabase } from "../lib/supabase";
 import TourPhotoPicker from "./TourPhotoPicker";
@@ -67,7 +68,7 @@ const [rating, setRating] = useState("");
       <input type="number" placeholder="Old price (optional)" min={0} value={oldPrice} onChange={(e) => setOldPrice(e.target.value)} className="w-full rounded-2xl border border-nile/20 bg-sand/50 p-3 text-gray-900 focus:border-gold focus:outline-none" />
       <input type="number" placeholder="Rating, e.g. 4.8 (optional)" min={0} max={5} step={0.1} value={rating} onChange={(e) => setRating(e.target.value)} className="w-full rounded-2xl border border-nile/20 bg-sand/50 p-3 text-gray-900 focus:border-gold focus:outline-none" />
       <input type="text" placeholder="Duration, e.g. 8 hours" required value={duration} onChange={(e) => setDuration(e.target.value)} className="w-full rounded-2xl border border-nile/20 bg-sand/50 p-3 text-gray-900 focus:border-gold focus:outline-none" />
-      <input type="text" placeholder="Description" required value={description} onChange={(e) => setDescription(e.target.value)} className="w-full rounded-2xl border border-nile/20 bg-sand/50 p-3 text-gray-900 focus:border-gold focus:outline-none" />
+      <RichTextEditor value={description} onChange={setDescription} />
       <label className="block text-sm font-bold text-nile">Included — one item per line</label>
       <textarea placeholder={"Local guide\nPrivate transport\nEntrance tickets"} rows={3} value={included} onChange={(e) => setIncluded(e.target.value)} className="w-full rounded-2xl border border-nile/20 bg-sand/50 p-3 text-gray-900 focus:border-gold focus:outline-none" />
       <label className="block text-sm font-bold text-nile">Excluded — one item per line</label>
