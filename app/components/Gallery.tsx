@@ -15,14 +15,14 @@ const PLACES = [
 export default function Gallery({ photos }: GalleryProps) {
   const [place, setPlace] = useState<string | null>(null);
   const [open, setOpen] = useState<number | null>(null);
-  const [visibleCount, setVisibleCount] = useState(9);
+  const [visibleCount, setVisibleCount] = useState(12);
   const gridRef = useRef<HTMLDivElement>(null);
   const filtered = place ? photos.filter((p) => p.place === place) : photos;
   const shown = filtered.slice(0, visibleCount);
   const selected = open !== null ? shown[open] : null;
   function pick(p: string) {
     setPlace(p);
-    setVisibleCount(9);
+    setVisibleCount(12);
     setTimeout(() => gridRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
   }
   return (
@@ -37,7 +37,7 @@ export default function Gallery({ photos }: GalleryProps) {
           const count = photos.filter((photo) => photo.place === p.name).length;
           const tileImage = photos.find((photo) => photo.place === p.name)?.image_url ?? p.image;
           return (
-            <button key={p.name} onClick={() => pick(p.name)} className={`group relative h-56 overflow-hidden rounded-3xl text-left shadow-lg ${place === p.name ? "ring-4 ring-gold" : ""}`}>
+            <button key={p.name} onClick={() => pick(p.name)} className={`group relative h-40 overflow-hidden rounded-3xl text-left shadow-lg ${place === p.name ? "ring-4 ring-gold" : ""}`}>
               <Image src={tileImage} alt={p.name} fill className="object-cover transition duration-500 group-hover:scale-110" />
               <div className="absolute inset-0 bg-gradient-to-t from-nile/90 via-nile/30 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-5">
@@ -51,9 +51,9 @@ export default function Gallery({ photos }: GalleryProps) {
       <div ref={gridRef} className="scroll-mt-28 space-y-4">
         <div className="flex items-center justify-between">
           <h3 className="text-xl font-bold text-nile">{place ? `${place} photos` : "All photos"}</h3>
-          {place && <button onClick={() => { setPlace(null); setVisibleCount(9); }} className="rounded-full border border-nile/20 bg-white/70 px-4 py-2 font-bold text-nile backdrop-blur-md">← Back to all places</button>}
+          {place && <button onClick={() => { setPlace(null); setVisibleCount(12); }} className="rounded-full border border-nile/20 bg-white/70 px-4 py-2 font-bold text-nile backdrop-blur-md">← Back to all places</button>}
         </div>
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
           {shown.map((photo, i) => (
             <button key={photo.id} onClick={() => setOpen(i)} className="group relative overflow-hidden rounded-2xl text-left">
               <Image src={photo.image_url} alt={photo.title ?? photo.place ?? "Gallery photo"} width={800} height={600} className="aspect-[4/3] w-full object-cover object-center transition duration-500 group-hover:scale-105" />
@@ -64,7 +64,7 @@ export default function Gallery({ photos }: GalleryProps) {
         {shown.length === 0 && <p className="text-gray-600">No photos for this place yet.</p>}
         {filtered.length > visibleCount && (
           <div className="pt-2 text-center">
-            <button onClick={() => setVisibleCount((c) => c + 9)} className="rounded-full bg-nile px-8 py-3 font-bold text-sand">
+            <button onClick={() => setVisibleCount((c) => c + 12)} className="rounded-full bg-nile px-8 py-3 font-bold text-sand">
               Show more photos ({filtered.length - visibleCount} left)
             </button>
           </div>
