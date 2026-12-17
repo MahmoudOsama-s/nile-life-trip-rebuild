@@ -82,15 +82,15 @@ export default async function TourDetails({
           <RichText text={tour.description} className="text-lg leading-relaxed text-gray-700" />
           <div className="grid items-start gap-4 md:grid-cols-2">
             <div className="rounded-3xl border border-white/40 bg-white/70 p-5 shadow-lg backdrop-blur-md">
-              <h2 className="text-xl font-bold text-nile">Included ✓</h2>
+              <h2 className="text-xl font-bold text-nile">Included <span className="text-green-600">✓</span></h2>
               <ul className="mt-3 space-y-2">
-                {included.map((item: string) => <li key={item}>✓ {item}</li>)}
+                {included.map((item: string) => <li key={item} className="flex gap-2"><span className="font-bold text-green-600">✓</span><span>{item}</span></li>)}
               </ul>
             </div>
             <div className="rounded-3xl border border-white/40 bg-white/70 p-5 shadow-lg backdrop-blur-md">
-              <h2 className="text-xl font-bold text-nile">Excluded ✕</h2>
+              <h2 className="text-xl font-bold text-nile">Excluded <span className="text-red-600">✕</span></h2>
               <ul className="mt-3 space-y-2">
-                {excluded.map((item: string) => <li key={item}>✕ {item}</li>)}
+                {excluded.map((item: string) => <li key={item} className="flex gap-2"><span className="font-bold text-red-600">✕</span><span>{item}</span></li>)}
               </ul>
             </div>
           </div>
