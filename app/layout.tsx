@@ -14,8 +14,27 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 export const metadata: Metadata = {
-  title: "Nile Life Trip | See Egypt in One Perfect Day",
-  description: "Day tours in Cairo, Giza and Alexandria, plus Nile dinner cruises.",
+  metadataBase: new URL("https://nilelifetrip.com"),
+  title: {
+    default: "Nile Life Trip | Day Tours, Half-Day Tours & Nile Dinner Cruises",
+    template: "%s | Nile Life Trip",
+  },
+  description: "Private day tours and half-day tours in Cairo, Giza, Alexandria and Fayoum, plus Nile dinner cruises. Local guide, hotel pickup and WhatsApp confirmation.",
+  keywords: ["Egypt day tours", "Cairo day tour", "Giza pyramids tour", "Alexandria day tour", "Fayoum day trip", "Nile dinner cruise", "half day tour Cairo", "private tour Egypt"],
+  openGraph: {
+    type: "website",
+    siteName: "Nile Life Trip",
+    title: "Nile Life Trip | See Egypt in One Perfect Day",
+    description: "Private day tours, half-day tours and Nile dinner cruises in Cairo, Giza, Alexandria and Fayoum.",
+    images: ["/giza-pyramids.jpg"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Nile Life Trip | See Egypt in One Perfect Day",
+    description: "Private day tours, half-day tours and Nile dinner cruises in Egypt.",
+    images: ["/giza-pyramids.jpg"],
+  },
+  robots: { index: true, follow: true },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
