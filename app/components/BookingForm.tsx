@@ -7,6 +7,8 @@ export default function BookingForm({ title }: { title: string }) {
   const [name, setName] = useState("");
   const [date, setDate] = useState("");
   const [guests, setGuests] = useState(1);
+  const [phone, setPhone] = useState("");
+  const [bookingCode, setBookingCode] = useState("");
   const [sent, setSent] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
 
@@ -14,12 +16,17 @@ export default function BookingForm({ title }: { title: string }) {
     e.preventDefault();
     setErrorMsg("");
 
-    const { error } = await supabase.from("bookings").insert({
-      tour_title: title,
-      name: name,
-      booking_date: date,
-      guests: guests,
+    const code = "NLT-" + Math.floor(100000 + Math.random() * 900000);
+    let { error } = await supabase.from("bookings").insert({
+      tour_title: title, name: name, booking_date: date, guests: guests,
+      phone: phone, booking_code: code, status: "pending",
     });
+    if (error) {
+      ({ error } = await supabase.from("bookings").insert({
+        tour_title: title, name: name, booking_date: date, guests: guests,
+      }));
+    }
+    setBookingCode(code);
 
     if (error) {
       setErrorMsg("Could not send your booking. Please try again.");
@@ -33,8 +40,9 @@ export default function BookingForm({ title }: { title: string }) {
     return (
       <p className="font-bold text-nile">
         Thanks {name}! Your booking request for {title} on {date} for{" "}
-        {guests} guests was received. We will contact you on WhatsApp to
-        confirm.
+        {guests} guests was received. Your booking code is{" "}
+        <b>{bookingCode}</b> — keep it to follow your trip on the My Booking
+        page. We will contact you on WhatsApp to confirm.
       </p>
     );
   }
@@ -55,6 +63,9 @@ export default function BookingForm({ title }: { title: string }) {
         onChange={(e) => setName(e.target.value)}
         className="w-full rounded border p-2 text-gray-900"
       />
+
+      <label className="block text-sm font-bold text-nile">WhatsApp number</label>
+      <input type="tel" placeholder="+20 1xx xxx xxxx" required value={phone} onChange={(e) => setPhone(e.target.value)} className="w-full rounded border p-2 text-gray-900" />
 
       <label className="block text-sm font-bold text-nile">Date</label>
       <input
