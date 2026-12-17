@@ -7,7 +7,6 @@ import PopularTours from "./components/PopularTours";
 import WhyUs from "./components/WhyUs";
 import BookingSteps from "./components/BookingSteps";
 import Reviews from "./components/Reviews";
-import FinalCta from "./components/FinalCta";
 import Faq from "./components/Faq";
 import AboutSection from "./components/AboutSection";
 import ContactSection from "./components/ContactSection";
@@ -41,7 +40,7 @@ export default async function Home() {
         <BlogSection />
         <Faq />
         <ContactSection />
-        <FinalCta />
+        
       </div>
     </main>
   );
