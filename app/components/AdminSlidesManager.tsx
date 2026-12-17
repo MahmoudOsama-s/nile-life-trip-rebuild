@@ -20,6 +20,17 @@ export default function AdminSlidesManager() {
   }
   useEffect(() => { load(); }, []);
 
+  async function importDefaults() {
+    const defaults = [
+      { title: "See Egypt in One Perfect Day", subtitle: "Private day tours and Nile dinner cruises, with a local guide and WhatsApp confirmation.", image: "/giza-pyramids.jpg", sort_order: 0, active: true },
+      { title: "Giza Pyramids Day Tour", subtitle: "Pyramids, Sphinx and the Valley Temple with a local guide.", image: "/giza-pyramids.jpg", sort_order: 1, active: true },
+      { title: "Nile Dinner Cruise", subtitle: "Dinner and a show on the Nile at night.", image: "/nile-cruise-sunset.webp", sort_order: 2, active: true },
+      { title: "Alexandria Day Tour", subtitle: "Qaitbay Citadel and the Corniche by the sea.", image: "/alexandria-harbour.jpg", sort_order: 3, active: true },
+    ];
+    const { error } = await supabase.from("hero_slides").insert(defaults);
+    if (error) { alert(error.message); return; }
+    load();
+  }
   async function addSlide(e: React.FormEvent) {
     e.preventDefault();
     const { error } = await supabase.from("hero_slides").insert({ title, subtitle, image, sort_order: slides.length, active: true });
@@ -54,7 +65,10 @@ export default function AdminSlidesManager() {
     <section className="space-y-4 rounded-3xl border border-white/40 bg-white/70 p-6 shadow-lg backdrop-blur-md">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="text-xl font-bold text-nile">Hero Slides ({slides.length})</h2>
-        <button onClick={() => setShowForm(!showForm)} className="rounded-full bg-gold px-5 py-2 font-bold text-nile">{showForm ? "Cancel" : "+ Add Slide"}</button>
+        <div className="flex gap-2">
+          {slides.length === 0 && <button onClick={importDefaults} className="rounded-full bg-nile px-5 py-2 font-bold text-sand">Import the 4 homepage slides</button>}
+          <button onClick={() => setShowForm(!showForm)} className="rounded-full bg-gold px-5 py-2 font-bold text-nile">{showForm ? "Cancel" : "+ Add Slide"}</button>
+        </div>
       </div>
       {showForm && (
         <form onSubmit={addSlide} className="space-y-3 rounded-2xl bg-white p-4 shadow">
