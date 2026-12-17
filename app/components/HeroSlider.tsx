@@ -45,7 +45,7 @@ export default function HeroSlider({ slides }: { slides: Slide[] }) {
         </div>
         <div className="mt-10 flex flex-wrap gap-3">
           <span className="rounded-2xl border border-white/30 bg-white/10 px-5 py-3 backdrop-blur-md"><strong className="block text-xl text-gold">★ 5.0</strong><span className="text-sm text-sand/85">Guest rating</span></span>
-          <span className="rounded-2xl border border-white/30 bg-white/10 px-5 py-3 backdrop-blur-md"><strong className="block text-xl text-gold">13</strong><span className="text-sm text-sand/85">Day tours & cruises</span></span>
+          <span className="rounded-2xl border border-white/30 bg-white/10 px-5 py-3 backdrop-blur-md"><strong className="block text-xl text-gold">16</strong><span className="text-sm text-sand/85">Day tours & cruises</span></span>
           <span className="rounded-2xl border border-white/30 bg-white/10 px-5 py-3 backdrop-blur-md"><strong className="block text-xl text-gold">200+</strong><span className="text-sm text-sand/85">Happy guests</span></span>
           <span className="rounded-2xl border border-white/30 bg-white/10 px-5 py-3 backdrop-blur-md"><strong className="block text-xl text-gold">5</strong><span className="text-sm text-sand/85">Guide languages</span></span>
         </div>
