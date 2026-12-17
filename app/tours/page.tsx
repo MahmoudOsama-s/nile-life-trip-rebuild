@@ -34,7 +34,7 @@ export default async function Tours({ searchParams }: { searchParams: Promise<{ 
           <div className="absolute bottom-4 left-4 rounded-2xl border border-white/30 bg-nile/70 px-5 py-3 font-bold text-sand backdrop-blur-md">See Egypt in One Perfect Day</div>
         </div>
       </section>
-      <div className="mx-auto max-w-6xl p-6 md:p-10">
+      <div className="mx-auto max-w-[1440px] p-6 md:p-10">
         <ToursFilter tours={tours} initialTab={filter ?? "All"} />
       </div>
     </main>
