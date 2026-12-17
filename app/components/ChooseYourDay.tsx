@@ -2,10 +2,10 @@ import Link from "next/link";
 import Image from "next/image";
 
 const DAYS = [
-  { title: "Giza Day", text: "Pyramids, Sphinx and the Valley Temple", image: "/giza-pyramids.jpg", href: "/tours" },
-  { title: "Cairo Day", text: "Old Cairo, the Citadel and Khan El-Khalili", image: "/giza-pyramids.jpg", href: "/tours" },
-  { title: "Alexandria Day", text: "Qaitbay Citadel and the Corniche by the sea", image: "/alexandria-harbour.jpg", href: "/tours" },
-  { title: "Nile Cruise", text: "Dinner and a show on the Nile at night", image: "/nile-cruise-sunset.webp", href: "/tours?filter=Nile%20Cruise" },
+  { title: "Giza Day", text: "Pyramids, Sphinx and the Valley Temple", image: "https://quhnwjgexfurajpagyzx.supabase.co/storage/v1/object/public/gallery-images/1785793671_IMG_5392.webp", href: "/tours" },
+  { title: "Cairo Day", text: "Old Cairo, the Citadel and Khan El-Khalili", image: "https://quhnwjgexfurajpagyzx.supabase.co/storage/v1/object/public/gallery-images/1785794935_IMG_5553.webp", href: "/tours" },
+  { title: "Alexandria Day", text: "Qaitbay Citadel and the Corniche by the sea", image: "https://quhnwjgexfurajpagyzx.supabase.co/storage/v1/object/public/gallery-images/a3c0bceaac7d6802_1786471422.webp", href: "/tours" },
+  { title: "Nile Cruise", text: "Dinner and a show on the Nile at night", image: "https://quhnwjgexfurajpagyzx.supabase.co/storage/v1/object/public/gallery-images/1785794410_IMG_5109.webp", href: "/tours?filter=Nile%20Cruise" },
 ];
 
 export default function ChooseYourDay() {
