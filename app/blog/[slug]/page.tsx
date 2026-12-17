@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { supabase } from "../../lib/supabase";
 import { getPostBySlug, type BlogPost } from "../../lib/blog";
+import RichText from "../../components/RichText";
 export const instant = false;
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
@@ -26,20 +27,21 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   const { slug } = await params;
   const post: BlogPost | null = await getPostBySlug(slug);
   if (!post) return notFound();
+  const { data: related } = await supabase.from("blog_posts").select("slug,title,image,category").neq("slug", slug).limit(4);
   return (
     <main className="bg-sand pt-24">
-      <div className="mx-auto max-w-3xl space-y-6 p-6 md:p-10">
+      <div className="mx-auto grid w-full max-w-[1440px] gap-10 p-6 md:p-10 lg:grid-cols-[1fr_340px]"><article className="min-w-0 space-y-6">
         <Link href="/blog" className="font-bold text-nile">← Back to Blog</Link>
         {post.image && (
           <div className="relative h-96 overflow-hidden rounded-3xl shadow-lg">
-            <Image src={post.image} alt={post.title} fill className="object-cover" />
+            <Image src={post.image} alt={post.title} fill className="object-cover"  sizes="(max-width: 768px) 100vw, 50vw" />
           </div>
         )}
         <span className="inline-block rounded-full bg-gold px-3 py-1 text-xs font-bold text-nile">{post.category}</span>
         <h1 className="text-4xl font-bold text-nile">{post.title}</h1>
         <p className="font-bold text-gray-600">{post.read_time}</p>
         <p className="text-lg leading-relaxed text-gray-700">{post.excerpt}</p>
-        {post.content && <p className="whitespace-pre-line text-lg leading-relaxed text-gray-700">{post.content}</p>}
+        {post.content && <div className="rounded-3xl border border-nile/10 bg-white p-6 shadow-sm md:p-8"><RichText text={post.content} className="text-lg leading-relaxed text-gray-700" /></div>}
         <blockquote className="rounded-2xl border-l-4 border-gold bg-white/70 p-6 text-xl font-bold text-nile">See Egypt in One Perfect Day.</blockquote>
         {post.tour_slug && (
           <div className="rounded-3xl bg-nile p-8 text-center text-sand">
@@ -48,6 +50,27 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             <Link href={`/tours/${post.tour_slug}`} className="mt-4 inline-block rounded-full bg-gold px-8 py-3 font-bold text-nile">Book this tour →</Link>
           </div>
         )}
+        </article>
+        <aside className="space-y-6">
+          <div className="sticky top-32 space-y-6">
+            <div className="rounded-3xl bg-nile p-6 text-sand">
+              <h2 className="text-xl font-bold">See Egypt in One Perfect Day</h2>
+              <p className="mt-2 text-sand/80">Private day tours and Nile dinner cruises with a local guide.</p>
+              <Link href="/tours" className="mt-4 inline-block rounded-full bg-gold px-6 py-3 font-bold text-nile">Browse Tours</Link>
+            </div>
+            <div className="rounded-3xl border border-nile/10 bg-white p-6 shadow-sm">
+              <h2 className="mb-4 font-bold text-nile">More stories</h2>
+              <ul className="space-y-4">
+                {(related ?? []).map((r) => (
+                  <li key={r.slug}><Link href={`/blog/${r.slug}`} className="group flex items-center gap-3">
+                    {r.image && <span className="relative h-14 w-20 shrink-0 overflow-hidden rounded-xl"><Image src={r.image} alt={r.title} fill sizes="80px" className="object-cover" /></span>}
+                    <span className="font-bold text-nile group-hover:text-gold">{r.title}</span>
+                  </Link></li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </aside>
       </div>
     </main>
   );
