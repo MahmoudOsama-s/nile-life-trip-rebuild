@@ -26,7 +26,6 @@ export default function Header() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-  useEffect(() => { setOpen(false); }, [pathname]);
   if (pathname?.startsWith("/admin")) return null;
   const solid = scrolled || pathname !== "/" || open;
   return (
@@ -55,9 +54,9 @@ export default function Header() {
         <nav className="border-t border-white/10 bg-nile/95 px-6 py-4 backdrop-blur-md md:hidden">
           <div className="flex flex-col gap-1">
             {LINKS.map((link) => (
-              <Link key={link.href} href={link.href} className="rounded-full px-4 py-3 font-bold hover:bg-white/10 hover:text-gold">{link.label}</Link>
+              <Link key={link.href} href={link.href} onClick={() => setOpen(false)} className="rounded-full px-4 py-3 font-bold hover:bg-white/10 hover:text-gold">{link.label}</Link>
             ))}
-            <Link href="/my-booking" className="rounded-full px-4 py-3 font-bold hover:bg-white/10 hover:text-gold">🎫 My Booking</Link>
+            <Link href="/my-booking" onClick={() => setOpen(false)} className="rounded-full px-4 py-3 font-bold hover:bg-white/10 hover:text-gold">🎫 My Booking</Link>
             <a href="https://wa.me/201060576267" target="_blank" rel="noopener noreferrer" className="mt-2 rounded-full bg-gold px-4 py-3 text-center font-bold text-nile">WhatsApp</a>
           </div>
         </nav>
