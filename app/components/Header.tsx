@@ -30,6 +30,21 @@ export default function Header() {
   const solid = scrolled || pathname !== "/" || open;
   return (
     <header className={`fixed inset-x-0 top-0 z-50 text-sand transition-all duration-300 ${solid ? "border-b border-white/10 bg-nile/95 shadow-lg backdrop-blur-md" : "bg-transparent"}`}>
+      <div className="hidden border-b border-white/10 bg-nile/95 text-sm md:block">
+        <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between px-4 py-1.5 lg:px-8">
+          <div className="flex items-center gap-5">
+            <a href="https://wa.me/201226036805" target="_blank" rel="noopener noreferrer" className="hover:text-gold">💬 +20 122 603 6805</a>
+            <a href="mailto:info@nilelifetrip.com" className="hover:text-gold">✉️ info@nilelifetrip.com</a>
+            <span className="text-sand/70">⏰ Daily 9:00 AM – 10:00 PM</span>
+          </div>
+          <div className="flex items-center gap-3">
+            <a href="https://www.facebook.com/share/1ETwAt6J82/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="hover:text-gold">Facebook</a>
+            <a href="https://www.instagram.com/nilelifetirp" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="hover:text-gold">Instagram</a>
+            <a href="https://www.tiktok.com/@nilelifetrip" target="_blank" rel="noopener noreferrer" aria-label="TikTok" className="hover:text-gold">TikTok</a>
+            <a href="https://www.tripadvisor.com/Profile/Passport33340859113" target="_blank" rel="noopener noreferrer" aria-label="Tripadvisor" className="hover:text-gold">Tripadvisor</a>
+          </div>
+        </div>
+      </div>
       <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between gap-4 px-4 py-3 lg:px-8">
         <Link href="/" className="flex items-center">
           <Image src="/logo-light.svg" alt="Nile Life Trip" width={180} height={34} className="h-9 w-auto" priority />
