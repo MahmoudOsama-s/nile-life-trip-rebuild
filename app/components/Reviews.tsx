@@ -1,5 +1,6 @@
 import { supabase } from "../lib/supabase";
 import Image from "next/image";
+import Avatar from "./Avatar";
 
 export default async function Reviews() {
   const { data: reviews } = await supabase
@@ -34,11 +35,7 @@ export default async function Reviews() {
             <p className="font-bold text-gold">{"★".repeat(review.rating)}</p>
             <blockquote className="mt-3 line-clamp-5 leading-relaxed">“{review.comment}”</blockquote>
             <figcaption className="mt-4 flex items-center gap-3">
-              {review.avatar_url ? (
-                <Image src={review.avatar_url} alt={review.name} width={40} height={40} className="h-10 w-10 rounded-full object-cover" />
-              ) : (
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-gold font-bold text-nile">{review.name.charAt(0)}</span>
-              )}
+              <Avatar src={review.avatar_url} name={review.name} />
               <span><span className="block font-bold">{review.name}</span><span className="block text-sm text-sand/70">{review.tour_title}</span></span>
             </figcaption>
           </figure>
