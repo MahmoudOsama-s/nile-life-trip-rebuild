@@ -51,7 +51,7 @@ export default function About() {
         </ol>
       </section>
 
-      <section className="mx-auto max-w-6xl p-6 pb-12 md:p-10 md:pb-16">
+      <section className="mx-auto max-w-[1440px] p-6 pb-12 md:p-10 md:pb-16">
         <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
           {PHOTOS.map((p) => (
             <div key={p.label} className="relative h-44 overflow-hidden rounded-3xl shadow-lg">
