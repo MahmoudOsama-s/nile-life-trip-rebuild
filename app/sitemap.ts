@@ -24,6 +24,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${baseUrl}/tours`, lastModified: new Date() },
     { url: `${baseUrl}/about`, lastModified: new Date() },
     { url: `${baseUrl}/contact`, lastModified: new Date() },
+    { url: `${baseUrl}/gallery`, lastModified: new Date() },
     { url: `${baseUrl}/blog`, lastModified: new Date() },
     ...tourUrls,
     ...postUrls,
