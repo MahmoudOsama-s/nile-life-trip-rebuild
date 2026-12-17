@@ -8,8 +8,9 @@ export default function RichText({ text, className = "" }: { text: string | null
   return (
     <div className={className}>
       {lines.map((line, i) => {
-        const bullet = line.trim().startsWith("- ");
-        const content = bullet ? line.trim().slice(2) : line;
+        const trimmed = line.trim();
+        const bullet = trimmed.startsWith("- ") || trimmed.startsWith("•");
+        const content = bullet ? trimmed.replace(/^[-•]\s*/, "") : line;
         const parts = content.split(/(\*\*[^*]+\*\*|\*[^*]+\*|\[[^\]]+\]\([^)]+\))/g).filter(Boolean);
         const rendered = parts.map((part, j) => {
           if (part.startsWith("**")) return <strong key={j} className="font-bold text-nile">{part.slice(2, -2)}</strong>;
