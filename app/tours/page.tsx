@@ -19,8 +19,9 @@ export default async function Tours({ searchParams }: { searchParams: Promise<{ 
   }
 
   return (
-    <main className="p-6 pt-24 space-y-4">
-      <h1 className="text-2xl font-bold">All Tours</h1>
+    <main className="mx-auto max-w-6xl space-y-8 bg-sand p-6 pt-28 md:p-10 md:pt-32">
+      <p className="font-bold tracking-widest text-gold">OUR TOURS</p>
+      <h1 className="text-4xl font-bold text-nile">Where to today?</h1>
       <p className="text-gray-600">
         Day tours in Cairo, Giza and Alexandria, plus Nile cruises.
       </p>
