@@ -20,10 +20,10 @@ export default async function Reviews() {
   }
 
   return (
-    <section className="relative space-y-6 overflow-hidden rounded-3xl p-6 text-sand md:p-8">
+    <section className="relative overflow-hidden rounded-3xl p-6 text-sand md:p-8">
       <Image src="https://quhnwjgexfurajpagyzx.supabase.co/storage/v1/object/public/gallery-images/1785794410_IMG_5109.webp" alt="Nile dinner cruise" fill className="object-cover" />
       <div className="absolute inset-0 bg-nile/85" />
-      <div className="relative text-center">
+      <div className="relative mb-6 text-center">
         <p className="font-bold tracking-widest text-gold">WHAT OUR GUESTS SAY</p>
         <h2 className="text-3xl font-bold">Loved by our guests</h2>
         <p className="mt-2 font-bold text-gold">★ 5.0 — from real booked guests</p>
