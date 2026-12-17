@@ -89,7 +89,7 @@ export default function ToursFilter({ tours, initialTab = "All" }: { tours: Tour
           </div>
           <div>
             <h3 className="font-bold text-nile">Max price: ${maxPrice}</h3>
-            <input type="range" min={30} max={maxAvailable} step={5} value={maxPrice} onChange={(e) => setMaxPrice(Number(e.target.value))} className="mt-2 w-full accent-[#C5922B]" />
+            <input type="range" min={30} max={maxAvailable} step={5} value={maxPrice} onChange={(e) => setMaxPrice(Number(e.target.value))} className="mt-2 w-full accent-[#DDA93F]" />
             <div className="flex justify-between text-xs text-gray-600"><span>$30</span><span>${maxAvailable}</span></div>
           </div>
         </aside>
