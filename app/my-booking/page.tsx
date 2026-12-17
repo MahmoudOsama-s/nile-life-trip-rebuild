@@ -26,11 +26,11 @@ export default function MyBookingPage() {
 
   async function handleSubmit(e: React.SyntheticEvent) {
     e.preventDefault(); setErrorMsg(""); setBooking(null); setLoading(true);
-    const { data, error } = await supabase.from("bookings").select("*")
-      .eq("booking_code", code.trim().toUpperCase()).eq("phone", phone.trim()).maybeSingle();
+    const { data, error } = await supabase.rpc("get_booking", { p_code: code.trim().toUpperCase(), p_phone: phone.trim() });
+    const row = Array.isArray(data) ? data[0] : data;
     setLoading(false);
-    if (error || !data) { setErrorMsg("We could not find a booking with this code and phone number. Check them and try again, or message us on WhatsApp."); return; }
-    setBooking(data as Booking);
+    if (error || !row) { setErrorMsg("We could not find a booking with this code and phone number. Check them and try again, or message us on WhatsApp."); return; }
+    setBooking(row as Booking);
   }
 
   const remaining = booking?.total_price != null ? booking.total_price - (booking.deposit_paid ?? 0) : null;
