@@ -13,6 +13,10 @@ const nextConfig: NextConfig = {
         protocol: "https",
         hostname: "quhnwjgexfurajpagyzx.supabase.co",
       },
+      {
+        protocol: "https",
+        hostname: "nilelifetrip.com",
+      },
     ],
   },
   turbopack: {
