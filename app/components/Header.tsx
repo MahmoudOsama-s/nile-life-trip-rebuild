@@ -35,9 +35,15 @@ export default function Header() {
           <Image src="/logo-light.svg" alt="Nile Life Trip" width={180} height={34} className="h-9 w-auto" priority />
         </Link>
         <nav className="hidden items-center gap-1 md:flex md:gap-2">
-          {LINKS.map((link) => (
-            <Link key={link.href} href={link.href} className="rounded-full px-3 py-2 hover:bg-white/10 hover:text-gold">{link.label}</Link>
-          ))}
+          {LINKS.map((link) => {
+            const active = link.href === "/" ? pathname === "/" : pathname?.startsWith(link.href);
+            return (
+              <Link key={link.href} href={link.href} aria-current={active ? "page" : undefined} className={`relative rounded-full px-3 py-2 transition ${active ? "bg-gold/20 font-bold text-gold" : "hover:bg-white/10 hover:text-gold"}`}>
+                {link.label}
+                {active && <span className="absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-gold" />}
+              </Link>
+            );
+          })}
         </nav>
         <div className="flex items-center gap-2">
           <button onClick={() => setSearchOpen(true)} aria-label="Search" className="flex h-11 w-11 items-center justify-center rounded-full border border-white/30 bg-nile/60 text-lg backdrop-blur-md hover:text-gold">🔍</button>
