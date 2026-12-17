@@ -79,7 +79,7 @@ export default async function TourDetails({
             {tour.rating && <p className="mt-2 font-bold text-gold">★ {tour.rating} — Loved by our guests</p>}
           </div>
           <TourGallery images={gallery} title={tour.title} />
-          <RichText text={tour.description} className="text-lg leading-relaxed text-gray-700" />
+          <div className="rounded-3xl border border-nile/10 bg-white p-6 shadow-sm md:p-8"><p className="mb-3 font-bold tracking-widest text-gold">ABOUT THIS TOUR</p><RichText text={tour.description} className="text-lg leading-relaxed text-gray-700" /></div>
           <div className="grid items-start gap-4 md:grid-cols-2">
             <div className="rounded-3xl border border-white/40 bg-white/70 p-5 shadow-lg backdrop-blur-md">
               <h2 className="text-xl font-bold text-nile">Included <span className="text-green-600">✓</span></h2>
