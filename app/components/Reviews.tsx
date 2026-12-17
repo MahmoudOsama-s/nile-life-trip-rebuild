@@ -7,7 +7,7 @@ export default async function Reviews() {
     .select("*")
     .eq("approved", true)
     .order("created_at", { ascending: false })
-    .limit(3);
+    .limit(6);
 
   if (!reviews || reviews.length === 0) {
     return (
@@ -30,7 +30,7 @@ export default async function Reviews() {
         {reviews.map((review) => (
           <figure key={review.id} className="rounded-3xl border border-white/30 bg-white/10 p-6 shadow-lg backdrop-blur-md transition hover:-translate-y-1">
             <p className="font-bold text-gold">{"★".repeat(review.rating)}</p>
-            <blockquote className="mt-3 text-lg leading-relaxed">“{review.comment}”</blockquote>
+            <blockquote className="mt-3 line-clamp-5 leading-relaxed">“{review.comment}”</blockquote>
             <figcaption className="mt-4 flex items-center gap-3">
               {review.avatar_url ? (
                 <Image src={review.avatar_url} alt={review.name} width={40} height={40} className="h-10 w-10 rounded-full object-cover" />
