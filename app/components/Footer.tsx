@@ -11,7 +11,7 @@ export default function Footer() {
     <footer className="relative overflow-hidden">
       <Image src="/nile-cruise-sunset.webp" alt="Nile sunset" fill className="object-cover"  sizes="(max-width: 768px) 100vw, 50vw" />
       <div className="absolute inset-0 bg-nile/85" />
-      <div className="relative mx-auto grid w-full max-w-[1440px] gap-6 px-4 py-10 lg:px-8 md:grid-cols-[1.2fr_0.9fr_1fr_1.3fr]">
+      <div className="relative mx-auto grid w-full max-w-[1440px] gap-6 px-4 py-10 lg:px-8 sm:grid-cols-2 lg:grid-cols-[1.2fr_0.9fr_1fr_1.3fr]">
         <div className="space-y-4 rounded-3xl border border-white/30 bg-white/15 p-6 backdrop-blur-md">
           <Image src="/logo-light.svg" alt="Nile Life Trip" width={180} height={34} className="h-9 w-auto" />
           <p className="text-sand/90">See Egypt in One Perfect Day — private day tours in Cairo, Giza and Alexandria, plus Nile dinner cruises.</p>
