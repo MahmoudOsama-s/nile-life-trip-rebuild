@@ -20,13 +20,15 @@ export default async function Reviews() {
   }
 
   return (
-    <section className="space-y-6 rounded-3xl bg-nile p-6 text-sand md:p-8">
-      <div className="text-center">
+    <section className="relative space-y-6 overflow-hidden rounded-3xl p-6 text-sand md:p-8">
+      <Image src="https://quhnwjgexfurajpagyzx.supabase.co/storage/v1/object/public/gallery-images/1785794410_IMG_5109.webp" alt="Nile dinner cruise" fill className="object-cover" />
+      <div className="absolute inset-0 bg-nile/85" />
+      <div className="relative text-center">
         <p className="font-bold tracking-widest text-gold">WHAT OUR GUESTS SAY</p>
         <h2 className="text-3xl font-bold">Loved by our guests</h2>
         <p className="mt-2 font-bold text-gold">★ 5.0 — from real booked guests</p>
       </div>
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="relative grid gap-4 md:grid-cols-3">
         {reviews.map((review) => (
           <figure key={review.id} className="rounded-3xl border border-white/30 bg-white/10 p-6 shadow-lg backdrop-blur-md transition hover:-translate-y-1">
             <p className="font-bold text-gold">{"★".repeat(review.rating)}</p>
