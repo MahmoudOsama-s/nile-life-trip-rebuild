@@ -31,7 +31,7 @@ export default async function BlogSection() {
           {small.map((post) => (
             <Link key={post.slug} href={`/blog/${post.slug}`} className="group grid grid-cols-[160px_1fr] gap-4 overflow-hidden rounded-3xl bg-white/80 shadow-lg backdrop-blur-md">
               <div className="relative h-full min-h-[180px] overflow-hidden">
-                {post.image && <Image src={post.image} alt={post.title} fill className="object-cover transition duration-500 group-hover:scale-110" />}
+                {post.image && <Image src={post.image} alt={post.title} fill className="object-cover transition duration-500 group-hover:scale-110"  sizes="(max-width: 768px) 100vw, 50vw" />}
               </div>
               <div className="space-y-2 p-5">
                 <span className="inline-block rounded-full bg-gold px-3 py-1 text-xs font-bold text-nile">{post.category}</span>
