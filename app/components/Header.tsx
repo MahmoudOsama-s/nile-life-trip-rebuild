@@ -8,7 +8,7 @@ import Image from "next/image";
 const LINKS = [
   { href: "/", label: "Home" },
   { href: "/tours", label: "Tours" },
-  { href: "/cruises", label: "Cruises" },
+  { href: "/tours?filter=Nile%20Cruise", label: "Cruises" },
   { href: "/blog", label: "Blog" },
   { href: "/contact", label: "Contact" },
   { href: "/about", label: "About" },
