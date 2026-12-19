@@ -7,6 +7,7 @@ import AddTourForm from "../components/AddTourForm";
 import AdminToursList from "../components/AdminToursList";
 import AdminReviewsList from "../components/AdminReviewsList";
 import AdminBookingsList from "../components/AdminBookingsList";
+import AdminMessagesList from "../components/AdminMessagesList";
 import EditTourForm from "../components/EditTourForm";
 import AdminSlidesManager from "../components/AdminSlidesManager";
 import AdminGalleryManager from "../components/AdminGalleryManager";
@@ -53,6 +54,7 @@ const SECTION_TITLES: Record<AdminSection, string> = {
   blog: "Blog",
   "hero-slides": "Hero Slides",
   gallery: "Gallery",
+  messages: "Messages",
 };
 
 export default function AdminDashboard() {
@@ -178,6 +180,7 @@ async function deleteReview(id: number) {
           </section>
         )}
         {section === "bookings" && <AdminBookingsList bookings={bookings} />}
+        {section === "messages" && <AdminMessagesList />}
         {section === "reviews" && <AdminReviewsList reviews={reviews} onApprove={approveReview} onDelete={deleteReview} />}
       </main>
     </div>

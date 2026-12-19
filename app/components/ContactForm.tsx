@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { supabase } from "../lib/supabase";
 
 export default function ContactForm() {
   const [name, setName] = useState("");
@@ -13,6 +14,7 @@ export default function ContactForm() {
   async function handleSubmit(e: React.SyntheticEvent) {
     e.preventDefault();
     setErrorMsg("");
+    await supabase.from("messages").insert({ name, phone, tour, message });
     const res = await fetch("/api/notify", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
