@@ -33,6 +33,7 @@ export default function BookingForm({ title }: { title: string }) {
       return;
     }
 
+    fetch("/api/notify", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ subject: `New booking: ${title}`, Tour: title, Name: name, WhatsApp: phone, Date: date, Guests: guests, "Booking code": code }) }).catch(() => {});
     setSent(true);
   }
 
