@@ -63,7 +63,6 @@ export default function Header() {
         <div className="flex items-center gap-2">
           <button onClick={() => setSearchOpen(true)} aria-label="Search" className="flex h-11 w-11 items-center justify-center rounded-full border border-white/30 bg-nile/60 text-lg backdrop-blur-md hover:text-gold">🔍</button>
           <Link href="/my-booking" className="hidden rounded-full border border-white/40 bg-white/15 px-4 py-2 font-bold backdrop-blur-md hover:text-gold lg:inline-block">🎫 My Booking</Link>
-          <a href="https://wa.me/201226036805" target="_blank" rel="noopener noreferrer" className="hidden rounded-full bg-gold px-4 py-2 font-bold text-nile lg:inline-block">WhatsApp</a>
         </div>
         <button onClick={() => setOpen(!open)} aria-label="Menu" aria-expanded={open} className="flex h-11 w-11 flex-col items-center justify-center gap-1.5 rounded-full border border-white/30 bg-nile/60 backdrop-blur-md lg:hidden">
           <span className={`h-0.5 w-6 bg-sand transition-all ${open ? "translate-y-2 rotate-45" : ""}`} />

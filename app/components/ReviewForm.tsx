@@ -89,15 +89,19 @@ export default function ReviewForm({
         onChange={(e) => setName(e.target.value)}
         className="w-full rounded border p-2 text-gray-900"
       />
-      <input
-        type="number"
-        min={1}
-        max={5}
-        required
-        value={rating}
-        onChange={(e) => setRating(Number(e.target.value))}
-        className="w-full rounded border p-2 text-gray-900"
-      />
+      <div className="flex items-center gap-1" role="radiogroup" aria-label="Your rating">
+        {[1, 2, 3, 4, 5].map((star) => (
+          <button
+            key={star}
+            type="button"
+            onClick={() => setRating(star)}
+            aria-label={`${star} star${star > 1 ? "s" : ""}`}
+            className={`text-3xl leading-none ${star <= rating ? "text-gold" : "text-gray-300"}`}
+          >
+            ★
+          </button>
+        ))}
+      </div>
       <textarea
         placeholder="How was your day?"
         required
@@ -105,7 +109,7 @@ export default function ReviewForm({
         onChange={(e) => setComment(e.target.value)}
         className="w-full rounded border p-2 text-gray-900"
       />
-      <label className="block text-sm font-bold text-nile">Your photo (optional) — it will be compressed to WebP before upload</label>
+      <label className="block text-sm font-bold text-nile">Your photo (optional)</label>
       <input
         type="file"
         accept="image/*"
