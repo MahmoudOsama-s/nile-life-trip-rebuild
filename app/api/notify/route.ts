@@ -14,7 +14,7 @@ export async function POST(request: Request) {
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
     body: JSON.stringify({
       from: "Nile Life Trip <info@nilelifetrip.com>",
-      to: ["info@nilelifetrip.com"],
+      to: ["info@nilelifetrip.com", "nilelifetrip@gmail.com"],
       subject,
       html: `<h2>${subject}</h2><table style="border-collapse:collapse">${rows}</table>`,
     }),
