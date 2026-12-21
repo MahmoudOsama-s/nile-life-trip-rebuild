@@ -26,6 +26,7 @@ export async function generateMetadata({
   }
 
   return {
+    alternates: { canonical: `/tours/${slug}` },
     title: tour.seo_title ?? `${tour.title} | Nile Life Trip`,
     description: tour.seo_description ?? tour.description,
     openGraph: {

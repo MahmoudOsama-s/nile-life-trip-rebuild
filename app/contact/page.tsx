@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import ContactForm from "../components/ContactForm";
-export const metadata = { title: "Contact Us", description: "Message Nile Life Trip on WhatsApp to plan your private day tour in Cairo, Giza, Alexandria or Fayoum, or your Nile dinner cruise." };
+export const metadata = { alternates: { canonical: "/contact" }, title: "Contact Us", description: "Message Nile Life Trip on WhatsApp to plan your private day tour in Cairo, Giza, Alexandria or Fayoum, or your Nile dinner cruise." };
 
 export default function ContactPage() {
   return (

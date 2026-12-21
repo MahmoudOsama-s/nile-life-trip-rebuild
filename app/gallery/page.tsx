@@ -4,6 +4,7 @@ import Gallery from "../components/Gallery";
 export const instant = false;
 
 export const metadata = {
+  alternates: { canonical: "/gallery" },
   title: "Gallery | Nile Life Trip",
   description: "Photos from our day tours in Giza, Cairo, Alexandria and Nile dinner cruises.",
 };

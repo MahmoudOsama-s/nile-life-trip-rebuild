@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 export const metadata: Metadata = {
-  metadataBase: new URL("https://nilelifetrip.com"),
+  metadataBase: new URL("https://www.nilelifetrip.com"),
   title: {
     default: "Nile Life Trip | Day Tours, Half-Day Tours & Nile Dinner Cruises",
     template: "%s | Nile Life Trip",

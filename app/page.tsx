@@ -13,6 +13,10 @@ import ContactSection from "./components/ContactSection";
 import BlogSection from "./components/BlogSection";
 export const instant = false;
 
+export const metadata = {
+  alternates: { canonical: "/" },
+};
+
 export default async function Home() {
   // Opt out of static caching (Next.js 16.5 Cache Components):
   // the home page must refetch tours and gallery order on every visit.

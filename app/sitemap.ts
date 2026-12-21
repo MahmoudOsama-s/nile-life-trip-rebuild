@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { supabase } from "./lib/supabase";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = "https://nilelifetrip.com";
+  const baseUrl = "https://www.nilelifetrip.com";
 
   const { data: tours } = await supabase.from("tours").select("slug");
   const { data: posts } = await supabase.from("blog_posts").select("slug").eq("published", true);

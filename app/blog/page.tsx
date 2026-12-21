@@ -4,6 +4,7 @@ import BlogExplorer from "../components/BlogExplorer";
 export const instant = false;
 
 export const metadata = {
+  alternates: { canonical: "/blog" },
   title: "Blog | Nile Life Trip",
   description: "Travel stories from Egypt: Giza, Cairo, Alexandria and the Nile.",
 };

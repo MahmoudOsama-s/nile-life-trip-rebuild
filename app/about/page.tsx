@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-export const metadata = { title: "About Us", description: "Nile Life Trip specialises in private day tours, half-day tours and Nile dinner cruises in Cairo, Giza, Alexandria and Fayoum." };
+export const metadata = { alternates: { canonical: "/about" }, title: "About Us", description: "Nile Life Trip specialises in private day tours, half-day tours and Nile dinner cruises in Cairo, Giza, Alexandria and Fayoum." };
 
 const STEPS = [
   { title: "Message us on WhatsApp", text: "Tell us your date, group size and the day you dream of. We reply every day, 9:00 AM – 10:00 PM Cairo time." },

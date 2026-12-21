@@ -1,7 +1,7 @@
 import { supabase } from "../lib/supabase";
 import Image from "next/image";
 import ToursFilter from "../components/ToursFilter";
-export const metadata = { title: "Day Tours, Half-Day Tours & Nile Cruises", description: "Browse private day tours and half-day tours in Cairo, Giza, Alexandria and Fayoum, plus Nile dinner cruises. Hotel pickup and WhatsApp confirmation." };
+export const metadata = { alternates: { canonical: "/tours" }, title: "Day Tours, Half-Day Tours & Nile Cruises", description: "Browse private day tours and half-day tours in Cairo, Giza, Alexandria and Fayoum, plus Nile dinner cruises. Hotel pickup and WhatsApp confirmation." };
 export const instant = false;
 
 export default async function Tours({ searchParams }: { searchParams: Promise<{ filter?: string }> }) {
