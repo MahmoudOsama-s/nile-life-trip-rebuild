@@ -7,7 +7,7 @@ export default function WhatsAppFloat() {
   if (pathname.startsWith("/admin")) return null;
   return (
     <a
-      href="https://wa.me/201226036805"
+      href="https://wa.me/201226036805?text=Hello%20Nile%20Life%20Trip%2C%20I%20found%20you%20on%20your%20website%20(nilelifetrip.com).%20I%20need%20help%20planning%20my%20trip."
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat on WhatsApp"

@@ -111,7 +111,7 @@ export default function ToursFilter({ tours, initialTab = "All" }: { tours: Tour
                 <div className="flex flex-wrap items-center gap-3 pt-1 sm:flex-nowrap">
                   <p className="text-xl font-bold text-nile">From ${tour.price} <span className="text-sm font-semibold text-gray-600">/ person</span>{tour.old_price && <span className="ml-2 text-base font-semibold text-red-700 line-through">${tour.old_price}</span>}</p>
                   <span className="flex-1" />
-                  <a href={`https://wa.me/201226036805?text=${encodeURIComponent(`Hello Nile Life Trip, I want to book: ${tour.title} - $${tour.price}`)}`} target="_blank" rel="noopener noreferrer" className="whitespace-nowrap rounded-full bg-gold px-5 py-2 text-sm font-bold text-nile">WhatsApp</a>
+                  <a href={`https://wa.me/201226036805?text=${encodeURIComponent(`Hello Nile Life Trip, I want to book: ${tour.title} - $${tour.price} (from your website nilelifetrip.com)`)}`} target="_blank" rel="noopener noreferrer" className="whitespace-nowrap rounded-full bg-gold px-5 py-2 text-sm font-bold text-nile">WhatsApp</a>
                   <Link href={`/tours/${tour.slug}`} className="whitespace-nowrap rounded-full bg-nile px-5 py-2 text-sm font-bold text-sand">Details →</Link>
                 </div>
               </div>

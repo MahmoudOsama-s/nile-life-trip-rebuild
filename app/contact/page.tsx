@@ -20,7 +20,7 @@ export default function ContactPage() {
           <div className="rounded-3xl border border-white/40 bg-white/70 p-6 shadow-lg backdrop-blur-md">
             <h2 className="text-xl font-bold text-nile">💬 WhatsApp — fastest way</h2>
             <p className="mt-2 text-gray-600">Chat with us, tell us your date and group size, and we confirm your tour.</p>
-            <a href="https://wa.me/201226036805" target="_blank" rel="noopener noreferrer" className="mt-4 inline-block rounded-full bg-gold px-6 py-3 font-bold text-nile">Chat on WhatsApp</a>
+            <a href="https://wa.me/201226036805?text=Hello%20Nile%20Life%20Trip%2C%20I%20found%20you%20on%20your%20website%20(nilelifetrip.com).%20I%20need%20help%20planning%20my%20trip." target="_blank" rel="noopener noreferrer" className="mt-4 inline-block rounded-full bg-gold px-6 py-3 font-bold text-nile">Chat on WhatsApp</a>
             <p className="mt-2 text-sm text-gray-500">+20 122 603 6805</p>
           </div>
           <div className="rounded-3xl border border-white/40 bg-white/70 p-6 shadow-lg backdrop-blur-md">

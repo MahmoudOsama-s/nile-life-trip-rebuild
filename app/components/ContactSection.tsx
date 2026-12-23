@@ -18,7 +18,7 @@ export default function ContactSection() {
           <span className="rounded-full border border-white/40 bg-white/15 px-4 py-2 font-bold backdrop-blur-md">📍 Cairo, Giza and Alexandria</span>
         </div>
         <div className="flex flex-wrap gap-3">
-          <a href="https://wa.me/201226036805" target="_blank" rel="noopener noreferrer" className="rounded-full bg-gold px-8 py-3 font-bold text-nile shadow-lg">Chat on WhatsApp</a>
+          <a href="https://wa.me/201226036805?text=Hello%20Nile%20Life%20Trip%2C%20I%20found%20you%20on%20your%20website%20(nilelifetrip.com).%20I%20need%20help%20planning%20my%20trip." target="_blank" rel="noopener noreferrer" className="rounded-full bg-gold px-8 py-3 font-bold text-nile shadow-lg">Chat on WhatsApp</a>
           <Link href="/contact" className="rounded-full border border-white/40 bg-white/15 px-8 py-3 font-bold text-sand backdrop-blur-md">Contact Page →</Link>
         </div>
       </div>

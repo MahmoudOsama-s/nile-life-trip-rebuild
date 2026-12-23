@@ -48,7 +48,7 @@ export default function TourCard({
           </p>
           <div className="mt-3 flex gap-2">
             <a
-              href={`https://wa.me/201226036805?text=${encodeURIComponent(`Hello Nile Life Trip, I want to book: ${title} - $${price}`)}`}
+              href={`https://wa.me/201226036805?text=${encodeURIComponent(`Hello Nile Life Trip, I want to book: ${title} - $${price} (from your website nilelifetrip.com)`)}`}
               target="_blank"
               rel="noopener noreferrer"
               className="flex-1 whitespace-nowrap rounded-full bg-gold px-3 py-2 text-center text-sm font-bold text-nile"

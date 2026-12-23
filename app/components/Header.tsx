@@ -33,7 +33,7 @@ export default function Header() {
       <div className="hidden border-b border-white/10 bg-nile/95 text-sm md:block">
         <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between px-4 py-1.5 lg:px-8">
           <div className="flex items-center gap-5">
-            <a href="https://wa.me/201226036805" target="_blank" rel="noopener noreferrer" className="hover:text-gold">💬 +20 122 603 6805</a>
+            <a href="https://wa.me/201226036805?text=Hello%20Nile%20Life%20Trip%2C%20I%20found%20you%20on%20your%20website%20(nilelifetrip.com).%20I%20need%20help%20planning%20my%20trip." target="_blank" rel="noopener noreferrer" className="hover:text-gold">💬 +20 122 603 6805</a>
             <a href="mailto:info@nilelifetrip.com" className="hover:text-gold">✉️ info@nilelifetrip.com</a>
             <span className="text-sand/70">⏰ Daily 9:00 AM – 10:00 PM</span>
           </div>
@@ -77,7 +77,7 @@ export default function Header() {
               <Link key={link.href} href={link.href} onClick={() => setOpen(false)} className="rounded-full px-4 py-3 font-bold hover:bg-white/10 hover:text-gold">{link.label}</Link>
             ))}
             <Link href="/my-booking" onClick={() => setOpen(false)} className="rounded-full px-4 py-3 font-bold hover:bg-white/10 hover:text-gold">🎫 My Booking</Link>
-            <a href="https://wa.me/201226036805" target="_blank" rel="noopener noreferrer" className="mt-2 rounded-full bg-gold px-4 py-3 text-center font-bold text-nile">WhatsApp</a>
+            <a href="https://wa.me/201226036805?text=Hello%20Nile%20Life%20Trip%2C%20I%20found%20you%20on%20your%20website%20(nilelifetrip.com).%20I%20need%20help%20planning%20my%20trip." target="_blank" rel="noopener noreferrer" className="mt-2 rounded-full bg-gold px-4 py-3 text-center font-bold text-nile">WhatsApp</a>
           </div>
         </nav>
       )}

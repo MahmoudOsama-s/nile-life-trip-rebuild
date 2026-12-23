@@ -73,7 +73,7 @@ export default function MyBookingPage() {
               {remaining != null && <p>🧾 Left to pay <b>${remaining}</b></p>}
             </div>
             {booking.status === "car_on_way" && <p className="rounded-2xl bg-gold/25 p-4 font-bold text-nile">🚗 Your car has left and is coming to meet you. Please be ready at your hotel pickup point.</p>}
-            <a href="https://wa.me/201226036805" target="_blank" rel="noopener noreferrer" className="inline-block rounded-full bg-gold px-6 py-3 font-bold text-nile">Chat on WhatsApp</a>
+            <a href="https://wa.me/201226036805?text=Hello%20Nile%20Life%20Trip%2C%20I%20found%20you%20on%20your%20website%20(nilelifetrip.com).%20I%20need%20help%20planning%20my%20trip." target="_blank" rel="noopener noreferrer" className="inline-block rounded-full bg-gold px-6 py-3 font-bold text-nile">Chat on WhatsApp</a>
           </div>
         ); })}
       </div>
