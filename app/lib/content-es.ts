@@ -1,17 +1,19 @@
-// Translated Supabase tour/blog content (Spanish + French), keyed by slug.
+// Translated Supabase tour/blog content (Spanish + French + Russian), keyed by slug.
 // English rows in the database stay the source of truth for structure,
-// prices and images; when locale is "es"/"fr" the text fields below replace
+// prices and images; when locale is "es"/"fr"/"ru" the text fields below replace
 // the English ones, with English fallback for any slug not yet translated.
 import type { Locale } from "./i18n";
 import { toursEs } from "./content-es-tours";
 import { blogsEs } from "./content-es-blogs";
 import { toursFr } from "./content-fr-tours";
 import { blogsFr } from "./content-fr-blogs";
+import { toursRu } from "./content-ru-tours";
+import { blogsRu } from "./content-ru-blogs";
 
-export { toursEs, blogsEs, toursFr, blogsFr };
+export { toursEs, blogsEs, toursFr, blogsFr, toursRu, blogsRu };
 
-const TOURS_BY_LOCALE = { es: toursEs, fr: toursFr } as const;
-const BLOGS_BY_LOCALE = { es: blogsEs, fr: blogsFr } as const;
+const TOURS_BY_LOCALE = { es: toursEs, fr: toursFr, ru: toursRu } as const;
+const BLOGS_BY_LOCALE = { es: blogsEs, fr: blogsFr, ru: blogsRu } as const;
 
 type TourLike = {
   slug: string;

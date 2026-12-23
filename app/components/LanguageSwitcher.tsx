@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   LOCALES,
@@ -13,7 +12,10 @@ import {
 } from "../lib/i18n";
 
 // Globe dropdown in the header. Switching keeps the same page: it only
-// adds/removes the locale prefix on the current path.
+// adds/removes the locale prefix on the current path. Plain <a> full
+// navigation (not next/link) so the new locale always gets a fresh server
+// render — client-side navigation can serve cached RSC/props from the
+// previous locale (Spanish tour content showing on the French page).
 export default function LanguageSwitcher({
   variant = "desktop",
   onNavigate,
@@ -49,7 +51,7 @@ export default function LanguageSwitcher({
         <p className="mb-2 text-sm font-bold text-sand/70">🌐 {t(locale, "nav.language")}</p>
         <div className="flex flex-wrap gap-2">
           {LOCALES.map((code) => (
-            <Link
+            <a
               key={code}
               href={localePath(code, basePath)}
               onClick={onNavigate}
@@ -61,7 +63,7 @@ export default function LanguageSwitcher({
               }`}
             >
               {LOCALE_NAMES[code]}
-            </Link>
+            </a>
           ))}
         </div>
       </div>
@@ -88,7 +90,7 @@ export default function LanguageSwitcher({
           className="absolute right-0 top-full z-50 mt-2 min-w-40 overflow-hidden rounded-2xl border border-white/10 bg-nile/95 shadow-xl backdrop-blur-md"
         >
           {LOCALES.map((code) => (
-            <Link
+            <a
               key={code}
               href={localePath(code, basePath)}
               onClick={() => setOpen(false)}
@@ -100,7 +102,7 @@ export default function LanguageSwitcher({
             >
               {LOCALE_NAMES[code]}
               {code === locale && <span aria-hidden="true">✓</span>}
-            </Link>
+            </a>
           ))}
         </div>
       )}

@@ -11,7 +11,7 @@ export default async function ContactSection() {
       <div className="absolute inset-0 bg-nile/80" />
       <div className="relative space-y-6 p-8 text-sand md:p-12">
         <div className="space-y-4">
-          <p className="font-bold tracking-widest text-gold">{t(locale, "contactSection.eyebrow")}</p>
+          <p className="break-words text-sm font-bold tracking-wide text-gold sm:text-base sm:tracking-widest">{t(locale, "contactSection.eyebrow")}</p>
           <h2 className="text-3xl font-bold">{t(locale, "contactSection.title")}</h2>
           <p className="max-w-xl text-lg text-sand/90">{t(locale, "contactSection.text")}</p>
         </div>

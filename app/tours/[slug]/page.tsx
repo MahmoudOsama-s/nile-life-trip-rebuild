@@ -33,7 +33,7 @@ export async function generateMetadata({
   return {
     alternates: {
       canonical: localePath(locale, `/tours/${slug}`),
-      languages: { en: `/tours/${slug}`, es: `/es/tours/${slug}`, fr: `/fr/tours/${slug}`, "x-default": `/tours/${slug}` },
+      languages: { en: `/tours/${slug}`, es: `/es/tours/${slug}`, fr: `/fr/tours/${slug}`, ru: `/ru/tours/${slug}`, "x-default": `/tours/${slug}` },
     },
     title: localized.seo_title ?? `${localized.title} | Nile Life Trip`,
     description: localized.seo_description ?? localized.description,
@@ -80,28 +80,28 @@ export default async function TourDetails({
   const gallery: string[] = (tour.images && tour.images.length > 0 ? tour.images : [tour.image]).filter(Boolean) as string[];
 
   return (
-    <main className="mx-auto max-w-[1440px] space-y-8 bg-sand p-6 pt-32">
+    <main className="mx-auto max-w-[1440px] space-y-8 bg-sand p-4 pt-32 sm:p-6">
       <Link href={localePath(locale, "/tours")} className="font-bold text-nile">{t(locale, "tour.backToTours")}</Link>
       <div className="grid gap-8 lg:grid-cols-3">
         <div className="space-y-6 lg:col-span-2">
           <div>
             <p className="font-bold text-gold">{placeName(locale, tour.city)} • {tour.duration}h</p>
-            <h1 className="text-3xl font-bold text-nile md:text-4xl">{localized.title}</h1>
+            <h1 className="break-words text-[26px] font-bold leading-tight text-nile sm:text-3xl md:text-4xl">{localized.title}</h1>
             {tour.rating && <p className="mt-2 font-bold text-gold">{t(locale, "tour.lovedByGuests", { rating: tour.rating })}</p>}
           </div>
           <TourGallery images={gallery} title={localized.title} />
-          <div className="rounded-3xl border border-nile/10 bg-white p-6 shadow-sm md:p-8"><p className="mb-3 font-bold tracking-widest text-gold">{t(locale, "tour.aboutThisTour")}</p><RichText text={localized.description} className="text-lg leading-relaxed text-gray-700" /></div>
+          <div className="rounded-3xl border border-nile/10 bg-white p-6 shadow-sm md:p-8"><p className="mb-3 break-words text-sm font-bold tracking-wide text-gold sm:text-base sm:tracking-widest">{t(locale, "tour.aboutThisTour")}</p><RichText text={localized.description} className="text-lg leading-relaxed text-gray-700" /></div>
           <div className="grid items-start gap-4 md:grid-cols-2">
             <div className="rounded-3xl border border-white/40 bg-white/70 p-5 shadow-lg backdrop-blur-md">
               <h2 className="text-xl font-bold text-nile">{t(locale, "tour.included")} <span className="text-green-600">✓</span></h2>
               <ul className="mt-3 space-y-2">
-                {included.map((item: string) => <li key={item} className="flex gap-2"><span className="font-bold text-green-600">✓</span><span>{item}</span></li>)}
+                {included.map((item: string) => <li key={item} className="flex gap-2"><span className="font-bold text-green-600">✓</span><span className="min-w-0 break-words">{item}</span></li>)}
               </ul>
             </div>
             <div className="rounded-3xl border border-white/40 bg-white/70 p-5 shadow-lg backdrop-blur-md">
               <h2 className="text-xl font-bold text-nile">{t(locale, "tour.excluded")} <span className="text-red-600">✕</span></h2>
               <ul className="mt-3 space-y-2">
-                {excluded.map((item: string) => <li key={item} className="flex gap-2"><span className="font-bold text-red-600">✕</span><span>{item}</span></li>)}
+                {excluded.map((item: string) => <li key={item} className="flex gap-2"><span className="font-bold text-red-600">✕</span><span className="min-w-0 break-words">{item}</span></li>)}
               </ul>
             </div>
           </div>

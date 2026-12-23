@@ -31,7 +31,7 @@ export default function Gallery({ photos }: GalleryProps) {
   return (
     <section className="space-y-6">
       <div className="text-center">
-        <p className="font-bold tracking-widest text-gold">{t(locale, "gallery.eyebrow")}</p>
+        <p className="break-words text-sm font-bold tracking-wide text-gold sm:text-base sm:tracking-widest">{t(locale, "gallery.eyebrow")}</p>
         <h2 className="text-3xl font-bold text-nile">{t(locale, "gallery.title")}</h2>
         <p className="mx-auto mt-2 max-w-xl text-gray-600">{t(locale, "gallery.subtitle")}</p>
       </div>

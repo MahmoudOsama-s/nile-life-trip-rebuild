@@ -60,7 +60,7 @@ export default function Header() {
           {LINKS.map((link) => {
             const active = link.href === "/" ? basePath === "/" : basePath.startsWith(link.href);
             return (
-              <Link key={link.href} href={localePath(locale, link.href)} aria-current={active ? "page" : undefined} className={`relative rounded-full px-3 py-2 transition ${active ? "bg-gold/20 font-bold text-gold" : "hover:bg-white/10 hover:text-gold"}`}>
+              <Link key={link.href} href={localePath(locale, link.href)} aria-current={active ? "page" : undefined} className={`relative whitespace-nowrap rounded-full px-2 py-2 transition xl:px-3 ${active ? "bg-gold/20 font-bold text-gold" : "hover:bg-white/10 hover:text-gold"}`}>
                 {t(locale, link.labelKey)}
                 {active && <span className="absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-gold" />}
               </Link>
@@ -69,7 +69,7 @@ export default function Header() {
         </nav>
         <div className="flex items-center gap-2">
           <button onClick={() => setSearchOpen(true)} aria-label={t(locale, "nav.search")} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/30 bg-nile/60 text-base sm:h-11 sm:w-11 sm:text-lg backdrop-blur-md hover:text-gold">🔍</button>
-          <Link href={localePath(locale, "/my-booking")} className="hidden rounded-full border border-white/40 bg-white/15 px-4 py-2 font-bold backdrop-blur-md hover:text-gold lg:inline-block">{t(locale, "nav.myBooking")}</Link>
+          <Link href={localePath(locale, "/my-booking")} className="hidden whitespace-nowrap rounded-full border border-white/40 bg-white/15 px-3 py-2 font-bold backdrop-blur-md hover:text-gold lg:inline-block xl:px-4">{t(locale, "nav.myBooking")}</Link>
           <LanguageSwitcher />
         </div>
         <button onClick={() => setOpen(!open)} aria-label={t(locale, "nav.menu")} aria-expanded={open} className="flex h-10 w-10 shrink-0 flex-col items-center sm:h-11 sm:w-11 justify-center gap-1.5 rounded-full border border-white/30 bg-nile/60 backdrop-blur-md lg:hidden">

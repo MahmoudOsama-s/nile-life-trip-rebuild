@@ -13,7 +13,7 @@ export default async function AboutSection() {
         <div className="absolute bottom-4 left-4 rounded-2xl border border-white/30 bg-nile/75 px-5 py-3 font-bold text-sand backdrop-blur-md">{t(locale, "common.tagline")}</div>
       </div>
       <div className="space-y-4">
-        <p className="font-bold tracking-widest text-gold">{t(locale, "aboutSection.eyebrow")}</p>
+        <p className="break-words text-sm font-bold tracking-wide text-gold sm:text-base sm:tracking-widest">{t(locale, "aboutSection.eyebrow")}</p>
         <h2 className="text-3xl font-bold text-nile">{t(locale, "aboutSection.title")}</h2>
         <p className="text-lg leading-relaxed text-gray-700">{t(locale, "aboutSection.text")}</p>
         <ul className="space-y-2 font-bold text-nile">

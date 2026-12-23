@@ -16,7 +16,7 @@ export default async function WhyUs() {
       <div className="absolute inset-0 bg-nile/80" />
       <div className="relative space-y-6 p-6 md:p-8">
         <div className="text-center">
-          <p className="font-bold tracking-widest text-gold">{t(locale, "why.eyebrow")}</p>
+          <p className="break-words text-sm font-bold tracking-wide text-gold sm:text-base sm:tracking-widest">{t(locale, "why.eyebrow")}</p>
           <h2 className="text-3xl font-bold text-sand">{t(locale, "why.title")}</h2>
         </div>
         <div className="grid gap-4 md:grid-cols-3">

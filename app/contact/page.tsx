@@ -9,7 +9,7 @@ export async function generateMetadata() {
   return {
     alternates: {
       canonical: localePath(locale, "/contact"),
-      languages: { en: "/contact", es: "/es/contact", fr: "/fr/contact", "x-default": "/contact" },
+      languages: { en: "/contact", es: "/es/contact", fr: "/fr/contact", ru: "/ru/contact", "x-default": "/contact" },
     },
     title: t(locale, "meta.contact.title"),
     description: t(locale, "meta.contact.description"),
@@ -25,7 +25,7 @@ export default async function ContactPage() {
         <Image src="/nile-cruise-sunset.webp" alt={t(locale, "footer.nileSunset")} fill className="object-cover"  sizes="(max-width: 768px) 100vw, 50vw" />
         <div className="absolute inset-0 bg-nile/75" />
         <div className="relative mx-auto max-w-[1440px] p-10 pt-32 text-center text-sand md:p-16 md:pt-36">
-          <p className="font-bold tracking-widest text-gold">{t(locale, "contact.eyebrow")}</p>
+          <p className="break-words text-sm font-bold tracking-wide text-gold sm:text-base sm:tracking-widest">{t(locale, "contact.eyebrow")}</p>
           <h1 className="text-4xl font-bold">{t(locale, "contact.title")}</h1>
           <p className="mx-auto mt-3 max-w-xl text-sand/90">{t(locale, "contact.subtitle")}</p>
         </div>

@@ -2,12 +2,12 @@
 //
 // How it works:
 // - English is the default locale and keeps unprefixed URLs (/, /tours, ...).
-// - Every other locale is prefixed (/es, /fr/tours, ...). proxy.ts rewrites
+// - Every other locale is prefixed (/es, /fr/tours, /ru, ...). proxy.ts rewrites
 //   the prefixed URL to the unprefixed route and sets the `x-locale` request
 //   header, so server components read the locale via getLocale()
 //   (app/lib/i18n-server.ts) and client components derive it from the URL
 //   prefix via useLocale() (app/lib/i18n-client.ts).
-// - Adding a language later (ru/tr/de): add the code to LOCALES,
+// - Adding a language later (tr/de): add the code to LOCALES,
 //   LOCALE_NAMES and PREFIXED_LOCALES below, add a dictionary with the same
 //   keys, and add the code to the matcher list in proxy.ts. Nothing else.
 //
@@ -15,18 +15,19 @@
 // English until the content-translation phase. Only static UI strings live
 // in these dictionaries.
 
-export const LOCALES = ["en", "es", "fr"] as const;
+export const LOCALES = ["en", "es", "fr", "ru"] as const;
 export type Locale = (typeof LOCALES)[number];
 
 export const DEFAULT_LOCALE: Locale = "en";
 
 // Locales that appear as a URL prefix. English never does.
-export const PREFIXED_LOCALES: Locale[] = ["es", "fr"];
+export const PREFIXED_LOCALES: Locale[] = ["es", "fr", "ru"];
 
 export const LOCALE_NAMES: Record<Locale, string> = {
   en: "English",
   es: "Español",
   fr: "Français",
+  ru: "Русский",
 };
 
 export function isLocale(value: string | null | undefined): value is Locale {
@@ -61,12 +62,12 @@ export function localePath(locale: Locale, path: string): string {
 // City/place names as shown in UI chrome (filter cards, badges, headings).
 // Unknown names (e.g. from the database) fall back to the original.
 const PLACE_NAMES: Record<string, Partial<Record<Locale, string>>> = {
-  Cairo: { es: "El Cairo", fr: "Le Caire" },
-  Alexandria: { es: "Alejandría", fr: "Alexandrie" },
-  "Nile Cruise": { es: "Crucero por el Nilo", fr: "Croisière sur le Nil" },
-  Giza: { es: "Guiza", fr: "Guizeh" },
-  Fayoum: { es: "Fayún", fr: "Fayoum" },
-  "Dinner Cruise": { es: "Crucero con cena", fr: "Croisière-dîner" },
+  Cairo: { es: "El Cairo", fr: "Le Caire", ru: "Каир" },
+  Alexandria: { es: "Alejandría", fr: "Alexandrie", ru: "Александрия" },
+  "Nile Cruise": { es: "Crucero por el Nilo", fr: "Croisière sur le Nil", ru: "Круиз по Нилу" },
+  Giza: { es: "Guiza", fr: "Guizeh", ru: "Гиза" },
+  Fayoum: { es: "Fayún", fr: "Fayoum", ru: "Файюм" },
+  "Dinner Cruise": { es: "Crucero con cena", fr: "Croisière-dîner", ru: "Ужин-круиз" },
 };
 
 export function placeName(locale: Locale, name: string): string {
@@ -81,7 +82,9 @@ export function whatsappGeneralUrl(locale: Locale): string {
       ? "Hola Nile Life Trip, llegué desde su página web (nilelifetrip.com). Necesito ayuda para planificar mi viaje."
       : locale === "fr"
         ? "Bonjour Nile Life Trip, je vous ai trouvé sur votre site web (nilelifetrip.com). J’ai besoin d’aide pour planifier mon voyage."
-        : "Hello Nile Life Trip, I found you on your website (nilelifetrip.com). I need help planning my trip.";
+        : locale === "ru"
+          ? "Здравствуйте, Nile Life Trip! Я нашёл вас на вашем сайте (nilelifetrip.com). Мне нужна помощь в планировании поездки."
+          : "Hello Nile Life Trip, I found you on your website (nilelifetrip.com). I need help planning my trip.";
   return `https://wa.me/201226036805?text=${encodeURIComponent(text)}`;
 }
 
@@ -91,7 +94,9 @@ export function whatsappTourUrl(locale: Locale, title: string, price: number): s
       ? `Hola Nile Life Trip, quiero reservar: ${title} - $${price} (desde su página web nilelifetrip.com)`
       : locale === "fr"
         ? `Bonjour Nile Life Trip, je souhaite réserver : ${title} - ${price} $ (depuis votre site web nilelifetrip.com)`
-        : `Hello Nile Life Trip, I want to book: ${title} - $${price} (from your website nilelifetrip.com)`;
+        : locale === "ru"
+          ? `Здравствуйте, Nile Life Trip! Хочу забронировать: ${title} - $${price} (с вашего сайта nilelifetrip.com)`
+          : `Hello Nile Life Trip, I want to book: ${title} - $${price} (from your website nilelifetrip.com)`;
   return `https://wa.me/201226036805?text=${encodeURIComponent(text)}`;
 }
 
@@ -484,7 +489,7 @@ const es: Dictionary = {
   "common.details": "Detalles →",
   "common.from": "Desde",
   "common.perPerson": "/ persona",
-  "common.topRated": "Muy bien valorada",
+  "common.topRated": "Muy valorada",
   "common.tagline": "Descubre Egipto en un día perfecto",
   "common.close": "Cerrar",
 
@@ -833,7 +838,7 @@ const fr: Dictionary = {
   "common.details": "Détails →",
   "common.from": "À partir de",
   "common.perPerson": "/ personne",
-  "common.topRated": "Très bien notée",
+  "common.topRated": "Bien notée",
   "common.tagline": "Découvrez l’Égypte en une journée parfaite",
   "common.close": "Fermer",
 
@@ -1144,7 +1149,356 @@ const fr: Dictionary = {
   "common.readTime": "{n} min de lecture",
 };
 
-export const dictionaries: Record<Locale, Dictionary> = { en, es, fr };
+const ru: Dictionary = {
+  // Header / navigation
+  "nav.home": "Главная",
+  "nav.tours": "Экскурсии",
+  "nav.gallery": "Галерея",
+  "nav.blog": "Блог",
+  "nav.contact": "Контакты",
+  "nav.about": "О нас",
+  "nav.myBooking": "🎫 Моё бронирование",
+  "nav.search": "Поиск",
+  "nav.menu": "Меню",
+  "nav.language": "Язык",
+  "header.hours": "⏰ Ежедневно с 9:00 до 22:00",
+
+  // Footer
+  "footer.tagline": "Египет за один идеальный день — частные экскурсии на целый день в Каире, Гизе и Александрии, а также ужин-круизы по Нилу.",
+  "footer.chatWhatsApp": "💬 Написать в WhatsApp",
+  "footer.payment": "💳 Принимаем Visa, Mastercard и наличные по прибытии",
+  "footer.explore": "Навигация",
+  "footer.allTours": "Все экскурсии",
+  "footer.aboutUs": "О нас",
+  "footer.contactUs": "Связаться с нами",
+  "footer.popularTours": "Популярные экскурсии",
+  "footer.popular.giza": "Гиза, Саккара и Мемфис",
+  "footer.popular.alexandria": "Экскурсия в Александрию на день",
+  "footer.popular.cruise": "Ужин-круиз по Нилу",
+  "footer.contact": "Контакты",
+  "footer.location": "📍 Каир, Гиза и Александрия",
+  "footer.hours": "⏰ Ежедневно с 9:00 до 22:00",
+  "footer.rights": "© 2026 Nile Life Trip — Египет за один идеальный день. Все права защищены.",
+  "footer.nileSunset": "Закат на Ниле",
+
+  // Shared
+  "common.browseTours": "Смотреть экскурсии",
+  "common.chatWhatsApp": "Написать в WhatsApp",
+  "common.details": "Подробнее →",
+  "common.from": "от",
+  "common.perPerson": "/ с человека",
+  "common.topRated": "Топ-рейтинг",
+  "common.tagline": "Египет за один идеальный день",
+  "common.close": "Закрыть",
+
+  // Hero
+  "hero.eyebrow": "Каир • Гиза • Александрия • Круизы по Нилу",
+  "hero.lovedByGuests": "★ 5.0 — Наши гости нас любят",
+  "hero.guestRating": "Рейтинг гостей",
+  "hero.dayToursCruises": "Экскурсии и круизы",
+  "hero.happyGuests": "Счастливых гостей",
+  "hero.guideLanguages": "Языков гидов",
+  "hero.slide": "Слайд {n}",
+  "hero.previousSlide": "Предыдущий слайд",
+  "hero.nextSlide": "Следующий слайд",
+  "hero.fallback1.title": "Египет за один идеальный день",
+  "hero.fallback1.subtitle": "Частные экскурсии на целый день и ужин-круизы по Нилу с местным гидом и подтверждением в WhatsApp.",
+  "hero.fallback2.title": "Экскурсия к пирамидам Гизы на день",
+  "hero.fallback2.subtitle": "Пирамиды, Сфинкс и храм в долине с местным гидом.",
+  "hero.fallback3.title": "Ужин-круиз по Нилу",
+  "hero.fallback3.subtitle": "Ужин и шоу на Ниле вечером.",
+  "hero.fallback4.title": "Экскурсия в Александрию на день",
+  "hero.fallback4.subtitle": "Крепость Кайт-Бей и набережная Корниш у моря.",
+
+  // Choose your day
+  "choose.eyebrow": "ВЫБЕРИТЕ СВОЙ ДЕНЬ",
+  "choose.title": "Выберите день, который никогда не забудете",
+  "choose.subtitle": "Четыре способа увидеть Египет за один идеальный день — нажмите на фото и начните своё путешествие.",
+  "choose.explore": "Смотреть →",
+  "choose.giza.title": "День в Гизе",
+  "choose.giza.text": "Пирамиды, Сфинкс и храм в долине",
+  "choose.cairo.title": "День в Каире",
+  "choose.cairo.text": "Старый Каир, Цитадель и Хан эль-Халили",
+  "choose.alexandria.title": "День в Александрии",
+  "choose.alexandria.text": "Крепость Кайт-Бей и набережная Корниш у моря",
+  "choose.cruise.title": "Круиз по Нилу",
+  "choose.cruise.text": "Ужин и шоу на Ниле вечером",
+
+  // Popular tours
+  "popular.eyebrow": "ПОПУЛЯРНЫЕ ЭКСКУРСИИ",
+  "popular.title": "Наши гости любят эти дни",
+  "popular.subtitle": "Частные экскурсии на целый день и круизы по Нилу с местным гидом и подтверждением в WhatsApp.",
+  "popular.imageAlt": "Пирамиды Гизы",
+
+  // Gallery
+  "gallery.eyebrow": "ГАЛЕРЕЯ",
+  "gallery.title": "Египет глазами наших гостей",
+  "gallery.subtitle": "Нажмите на место, чтобы увидеть все его фото.",
+  "gallery.photosComingSoon": "Фото скоро появятся",
+  "gallery.photoCount": "{count} фото",
+  "gallery.photoCountOne": "1 фото",
+  "gallery.allPhotos": "Все фото",
+  "gallery.placePhotos": "Фото: {place}",
+  "gallery.backToAll": "← Назад ко всем местам",
+  "gallery.noPhotos": "Фото этого места пока нет.",
+  "gallery.showMore": "Показать ещё фото (осталось {count})",
+  "gallery.photoAlt": "Фото из галереи",
+
+  // Why us
+  "why.eyebrow": "ПОЧЕМУ NILE LIFE TRIP?",
+  "why.title": "Путешествуйте с людьми, которые любят Египет",
+  "why.guide.title": "Местный гид на вашем языке",
+  "why.guide.text": "Исследуйте Египет с местным гидом на английском, испанском, французском, русском или турецком языке.",
+  "why.whatsapp.title": "Подтверждение в WhatsApp",
+  "why.whatsapp.text": "Мы подтверждаем ваше бронирование в WhatsApp, шаг за шагом.",
+  "why.deposit.title": "Только депозит",
+  "why.deposit.text": "Вы вносите часть суммы в качестве депозита, а остальное — в день экскурсии.",
+
+  // Booking steps
+  "steps.eyebrow": "КАК ПРОИСХОДИТ БРОНИРОВАНИЕ",
+  "steps.title": "Бронирование в 3 простых шага",
+  "steps.1.title": "Отправьте заявку",
+  "steps.1.text": "Заполните форму бронирования на странице экскурсии.",
+  "steps.2.title": "Мы подтверждаем в WhatsApp",
+  "steps.2.text": "Мы отвечаем в WhatsApp и согласовываем с вами день.",
+  "steps.3.title": "Внесите депозит",
+  "steps.3.text": "Вы переводите часть суммы в качестве депозита, а остальное платите в день экскурсии.",
+
+  // Reviews (home)
+  "reviews.eyebrow": "ЧТО ГОВОРЯТ НАШИ ГОСТИ",
+  "reviews.title": "Наши гости нас любят",
+  "reviews.fromRealGuests": "★ 5.0 — от настоящих гостей, которые бронировали у нас",
+  "reviews.noneYet": "Отзывов пока нет — поделитесь своим днём первым.",
+  "reviews.imageAlt": "Ужин-круиз по Нилу",
+
+  // About section (home)
+  "aboutSection.eyebrow": "О НАС",
+  "aboutSection.title": "Мы помогаем увидеть Египет за один идеальный день",
+  "aboutSection.text": "Один день в Египте должен ощущаться как история, а не как список дел. Мы отвезём вас к пирамидам Гизы, на улицы Старого Каира, к морю Александрии и на ужин-круиз по Нилу — с местным гидом, который любит эту страну так же сильно, как полюбите её вы.",
+  "aboutSection.point1": "✓ Местные гиды, знающие каждую историю",
+  "aboutSection.point2": "✓ Частные экскурсии, без переполненных автобусов",
+  "aboutSection.point3": "✓ Только депозит, остальное в день экскурсии",
+  "aboutSection.more": "Подробнее о нас →",
+
+  // Blog section (home)
+  "blogSection.eyebrow": "ИЗ НАШЕГО БЛОГА",
+  "blogSection.title": "Истории из Египта",
+  "blogSection.viewAll": "Смотреть все статьи →",
+
+  // FAQ
+  "faq.eyebrow": "ВОПРОСЫ?",
+  "faq.title": "Часто задаваемые вопросы",
+  "faq.1.q": "Как забронировать экскурсию?",
+  "faq.1.a": "Заполните форму бронирования на странице экскурсии или напишите нам в WhatsApp. Мы подтвердим день и согласуем все детали.",
+  "faq.2.q": "Как оплатить?",
+  "faq.2.a": "Вы переводите часть суммы в качестве депозита, а остальное платите в день экскурсии. Онлайн-оплата не нужна.",
+  "faq.3.q": "Экскурсия частная?",
+  "faq.3.a": "Да, наши экскурсии на целый день частные — только вы, ваша группа и ваш местный гид.",
+  "faq.4.q": "Что входит в цену?",
+  "faq.4.a": "В цену входят местный гид, частный транспорт и входные билеты. Личные расходы и чаевые не включены.",
+  "faq.5.q": "Можно ли изменить дату бронирования?",
+  "faq.5.a": "Да, напишите нам в WhatsApp, и мы перенесём ваше бронирование на другой день, если он свободен.",
+
+  // Contact section (home)
+  "contactSection.eyebrow": "СВЯЖИТЕСЬ С НАМИ",
+  "contactSection.title": "Давайте спланируем ваш идеальный день",
+  "contactSection.text": "Есть вопрос об экскурсии или круизе? Напишите нам в WhatsApp, и мы ответим, чтобы подтвердить ваш день, шаг за шагом.",
+  "contactSection.hours": "⏰ Ежедневно с 9:00 до 22:00",
+  "contactSection.location": "📍 Каир, Гиза и Александрия",
+  "contactSection.contactPage": "Страница контактов →",
+
+  // Final CTA (currently unused on home, kept translated)
+  "finalCta.title": "Готовы к своему идеальному дню?",
+  "finalCta.text": "Посмотрите наши экскурсии, выберите свой день в Египте, а мы подтвердим всё в WhatsApp.",
+
+  // Search overlay
+  "search.placeholder": "Поиск экскурсий и историй…",
+  "search.close": "Закрыть поиск",
+  "search.tour": "Экскурсия",
+  "search.blog": "Блог",
+  "search.noResults": "По запросу «{query}» пока ничего не найдено.",
+  "search.typeMore": "Введите минимум 2 буквы — попробуйте «Гиза» или «Нил».",
+
+  // Tours page
+  "tours.eyebrow": "НАШИ ЭКСКУРСИИ",
+  "tours.title": "Куда отправимся сегодня?",
+  "tours.subtitle": "Экскурсии на целый день в Каире, Гизе и Александрии, а также ужин-круизы по Нилу — частный гид, встреча в отеле и подтверждение в WhatsApp.",
+  "tours.pickCity": "Выберите город ниже или воспользуйтесь фильтрами, чтобы найти свой идеальный день.",
+  "tours.loadError.title": "Не удалось загрузить экскурсии",
+  "tours.loadError.text": "Пожалуйста, попробуйте позже.",
+  "tours.imageAlt": "Круиз по Нилу на закате",
+
+  // Tours filter
+  "filter.giza.text": "Пирамиды и Сфинкс",
+  "filter.cairo.text": "Старый Каир и Цитадель",
+  "filter.alexandria.text": "Море и история",
+  "filter.cruise.text": "Ужин на Ниле",
+  "filter.fayoum.text": "Водопады и природа",
+  "filter.tourCount": "{count} экскурсий",
+  "filter.tourCountOne": "1 экскурсия",
+  "filter.tapToClear": "Нажмите, чтобы сбросить",
+  "filter.tapToFilter": "Нажмите, чтобы отфильтровать",
+  "filter.destination": "Направление",
+  "filter.allDestinations": "Все направления",
+  "filter.duration": "Продолжительность",
+  "filter.any": "Любая",
+  "filter.halfDay": "Полдня",
+  "filter.fullDay": "Целый день",
+  "filter.maxPrice": "Макс. цена: ${price}",
+  "filter.showing": "Показано {shown} из {total} экскурсий",
+  "filter.showingIn": "Показано {shown} из {total} экскурсий: {city}",
+  "filter.privateGuidePickup": "Частный гид • Встреча в отеле",
+  "filter.noMatch": "По этим фильтрам экскурсий пока нет. Попробуйте увеличить максимальную цену или выбрать другой город.",
+
+  // Tour details
+  "tour.backToTours": "← Назад к экскурсиям",
+  "tour.notFound": "Экскурсия не найдена",
+  "tour.lovedByGuests": "★ {rating} — Наши гости нас любят",
+  "tour.aboutThisTour": "ОБ ЭТОЙ ЭКСКУРСИИ",
+  "tour.included": "Включено",
+  "tour.excluded": "Не включено",
+  "tour.whatsappToBook": "Забронировать в WhatsApp",
+  "tour.guideLanguages": "🌍 Гид доступен на английском, испанском, французском, русском и турецком языках",
+  "tour.photo": "Фото {n}",
+
+  // Booking form
+  "booking.title": "Забронировать эту экскурсию",
+  "booking.yourName": "Ваше имя",
+  "booking.whatsappNumber": "Номер WhatsApp",
+  "booking.date": "Дата",
+  "booking.guests": "Гости",
+  "booking.send": "Отправить заявку на бронирование",
+  "booking.error": "Не удалось отправить бронирование. Пожалуйста, попробуйте ещё раз.",
+  "booking.success": "Спасибо, {name}! Ваша заявка на бронирование «{title}» на {date} для {guests} гостей получена. Ваш код бронирования — {code}, сохраните его, чтобы следить за поездкой на странице «Моё бронирование». Мы свяжемся с вами в WhatsApp для подтверждения.",
+
+  // Review form + list
+  "review.title": "Оставить отзыв",
+  "review.namePlaceholder": "Ваше имя, как в бронировании",
+  "review.yourRating": "Ваша оценка",
+  "review.star": "{n} звезда",
+  "review.stars": "{n} звёзд",
+  "review.commentPlaceholder": "Как прошёл ваш день?",
+  "review.photoOptional": "Ваше фото (необязательно)",
+  "review.send": "Отправить отзыв",
+  "review.onlyBooked": "Извините, оставить отзыв могут только клиенты, забронировавшие эту экскурсию.",
+  "review.uploadError": "Не удалось загрузить ваше фото: {message}",
+  "review.sendError": "Не удалось отправить ваш отзыв: {message}",
+  "review.success": "Спасибо, {name}! Ваш отзыв получен и ожидает одобрения.",
+  "review.listTitle": "Отзывы",
+  "review.noneYet": "Отзывов пока нет.",
+
+  // Blog page
+  "blog.eyebrow": "ИСТОРИИ И СОВЕТЫ ПУТЕШЕСТВЕННИКАМ",
+  "blog.title": "Наш блог",
+  "blog.subtitle": "Истории путешествий, советы и кухня из наших дней в Каире, Гизе, Александрии и на Ниле.",
+  "blog.noArticles": "Статей пока нет. Добавьте первую статью из панели администратора.",
+  "blog.searchPlaceholder": "Поиск историй…",
+  "blog.all": "Все",
+  "blog.noMatch": "По вашему поиску статей пока нет.",
+  "blog.featured": "Избранное",
+  "blog.latestStory": "ПОСЛЕДНЯЯ ИСТОРИЯ",
+  "blog.readStory": "Читать историю →",
+  "blog.backToBlog": "← Назад к блогу",
+  "blog.readyTitle": "Готовы прожить эту историю?",
+  "blog.readyText": "Забронируйте экскурсию, о которой эта статья, с местным гидом и подтверждением в WhatsApp.",
+  "blog.bookThisTour": "Забронировать эту экскурсию →",
+  "blog.sidebarText": "Частные экскурсии на целый день и ужин-круизы по Нилу с местным гидом.",
+  "blog.moreStories": "Ещё истории",
+
+  // About page
+  "about.eyebrow": "О NILE LIFE TRIP",
+  "about.title": "Египет таким, каким его живут местные",
+  "about.intro": "Nile Life Trip начался с простой идеи: один день в Египте должен ощущаться как история, а не как список дел. Мы отвезём вас к пирамидам Гизы, на улицы Старого Каира, к морю Александрии и на ужин-круиз по Нилу — с местным гидом, который любит эту страну так же сильно, как полюбите её вы.",
+  "about.contactUs": "Связаться с нами",
+  "about.howItWorks": "КАК ЭТО РАБОТАЕТ",
+  "about.fourSteps": "Ваш день в четырёх шагах",
+  "about.step1.title": "Напишите нам в WhatsApp",
+  "about.step1.text": "Расскажите нам вашу дату, размер группы и день, о котором вы мечтаете. Мы отвечаем ежедневно с 9:00 до 22:00 по каирскому времени.",
+  "about.step2.title": "Согласуйте всё заранее",
+  "about.step2.text": "Прозрачная цена, частный гид и встреча в отеле в Каире или Гизе. Вы вносите только депозит для подтверждения, а остальное — в день экскурсии.",
+  "about.step3.title": "Гид встречает вас",
+  "about.step3.text": "Местный гид, родившийся здесь, встречает вас в отеле — без переполненных автобусов и спешки, ваш день в вашем темпе.",
+  "about.step4.title": "Проживите идеальный день",
+  "about.step4.text": "Пирамиды, Старый Каир, Александрия или ужин-круиз по Нилу с поддержкой в WhatsApp от первого сообщения до последней остановки.",
+  "about.photo.nile": "Нил",
+  "about.photo.cairoDays": "Дни в Каире",
+
+  // Contact page + form
+  "contact.eyebrow": "СВЯЖИТЕСЬ С НАМИ",
+  "contact.title": "Давайте спланируем ваш идеальный день",
+  "contact.subtitle": "Есть вопрос об экскурсии или круизе? Напишите нам в WhatsApp, и мы ответим, чтобы подтвердить ваш день, шаг за шагом.",
+  "contact.whatsappTitle": "💬 WhatsApp — самый быстрый способ",
+  "contact.whatsappText": "Напишите нам, укажите дату и размер группы, и мы подтвердим вашу экскурсию.",
+  "contact.whereTitle": "📍 Где мы работаем",
+  "contact.whereText": "Экскурсии на целый день в Каире, Гизе и Александрии, а также ужин-круизы по Нилу в Каире. Встреча в вашем отеле в Каире или Гизе.",
+  "contact.whenTitle": "⏰ Когда мы отвечаем",
+  "contact.whenText": "Ежедневно с 9:00 до 22:00 (по каирскому времени). Обычно мы отвечаем в WhatsApp в течение часа.",
+  "contact.browseTours": "Смотреть экскурсии →",
+  "contactForm.title": "Отправьте нам сообщение",
+  "contactForm.name": "Ваше имя",
+  "contactForm.whatsapp": "Номер WhatsApp",
+  "contactForm.message": "Ваше сообщение — дата, размер группы, вопросы...",
+  "contactForm.send": "Отправить сообщение",
+  "contactForm.replyNote": "Мы отвечаем в WhatsApp и по электронной почте.",
+  "contactForm.error": "Не удалось отправить ваше сообщение. Пожалуйста, попробуйте написать в WhatsApp.",
+  "contactForm.success": "Спасибо, {name}! Ваше сообщение получено. Мы скоро ответим.",
+  "contactForm.tour.giza": "Экскурсия к пирамидам Гизы на день",
+  "contactForm.tour.cairo": "Экскурсия по Старому Каиру",
+  "contactForm.tour.alexandria": "Экскурсия в Александрию на день",
+  "contactForm.tour.cruise": "Ужин-круиз по Нилу",
+  "contactForm.tour.other": "Что-то другое",
+
+  // Gallery page
+  "galleryPage.title": "Египет глазами наших гостей",
+  "galleryPage.subtitle": "Настоящие моменты из Гизы, Каира, Александрии и с Нила. Нажмите на место, чтобы увидеть его фото.",
+  "galleryPage.imageAlt": "Гавань Александрии",
+
+  // My Booking page
+  "myBooking.eyebrow": "МОЁ БРОНИРОВАНИЕ",
+  "myBooking.title": "Ваша поездка, шаг за шагом",
+  "myBooking.subtitle": "Введите код бронирования ИЛИ номер WhatsApp — достаточно одного из них — чтобы увидеть детали поездки, депозит и оставшуюся сумму.",
+  "myBooking.code": "Код бронирования",
+  "myBooking.or": "— ИЛИ —",
+  "myBooking.whatsapp": "Номер WhatsApp",
+  "myBooking.searching": "Ищем…",
+  "myBooking.show": "Показать моё бронирование",
+  "myBooking.enterOne": "Введите код бронирования или номер WhatsApp — достаточно одного из них.",
+  "myBooking.notFound": "Мы не нашли бронирование с этим кодом или номером телефона. Проверьте и попробуйте ещё раз или напишите нам в WhatsApp.",
+  "myBooking.guests": "{count} гостей",
+  "myBooking.codeLabel": "Код",
+  "myBooking.total": "Итого",
+  "myBooking.depositPaid": "Депозит внесён",
+  "myBooking.leftToPay": "Осталось оплатить",
+  "myBooking.carComing": "🚗 Ваша машина уже выехала и едет вас встречать. Пожалуйста, будьте готовы в месте встречи у отеля.",
+  "myBooking.status.pending": "⏳ Ожидает подтверждения",
+  "myBooking.status.confirmed": "✅ Подтверждено",
+  "myBooking.status.car_on_way": "🚗 Ваша машина в пути",
+  "myBooking.status.completed": "🎉 Поездка завершена",
+  "myBooking.status.cancelled": "❌ Отменено",
+
+  // 404
+  "notFound.title": "Страница не найдена",
+  "notFound.text": "Извините, этой страницы не существует.",
+  "notFound.backHome": "На главную",
+  // Metadata (SEO titles/descriptions)
+  "meta.home.title": "Nile Life Trip | Экскурсии на день и полдня и ужин-круизы по Нилу",
+  "meta.home.description": "Частные экскурсии на целый день и полдня в Каире, Гизе, Александрии и Файюме, а также ужин-круизы по Нилу. Местный гид, встреча в отеле и подтверждение в WhatsApp.",
+  "meta.tours.title": "Экскурсии на день и полдня и круизы по Нилу",
+  "meta.tours.description": "Посмотрите частные экскурсии на целый день и полдня в Каире, Гизе, Александрии и Файюме, а также ужин-круизы по Нилу. Встреча в отеле и подтверждение в WhatsApp.",
+  "meta.blog.title": "Блог | Nile Life Trip",
+  "meta.blog.description": "Истории путешествий по Египту: Гиза, Каир, Александрия и Нил.",
+  "meta.about.title": "О нас",
+  "meta.about.description": "Nile Life Trip специализируется на частных экскурсиях на целый день и полдня и ужин-круизах по Нилу в Каире, Гизе, Александрии и Файюме.",
+  "meta.contact.title": "Связаться с нами",
+  "meta.contact.description": "Напишите Nile Life Trip в WhatsApp, чтобы спланировать частную экскурсию на день в Каире, Гизе, Александрии или Файюме, либо ужин-круиз по Нилу.",
+  "meta.gallery.title": "Галерея | Nile Life Trip",
+  "meta.gallery.description": "Фото с наших экскурсий на день в Гизе, Каире и Александрии и ужин-круизов по Нилу.",
+  "meta.tourNotFound.title": "Экскурсия не найдена | Nile Life Trip",
+  "meta.tourNotFound.description": "Этой экскурсии не существует.",
+  "common.readTime": "{n} мин чтения",
+};
+
+export const dictionaries: Record<Locale, Dictionary> = { en, es, fr, ru };
 
 // Translate a key, falling back to English, then to the key itself.
 // Supports {placeholder} interpolation.
@@ -1202,10 +1556,29 @@ const HERO_SLIDE_TEXT_FR: Record<string, string> = {
     fr["hero.fallback2.subtitle"],
 };
 
+const HERO_SLIDE_TEXT_RU: Record<string, string> = {
+  "See Egypt in One Perfect Day": ru["hero.fallback1.title"],
+  "Private day tours and Nile dinner cruises, with a local guide and WhatsApp confirmation.":
+    ru["hero.fallback1.subtitle"],
+  "Nile Dinner Cruise": ru["hero.fallback3.title"],
+  "Dinner, music and Cairo lights reflecting on the Nile.":
+    "Ужин, музыка и огни Каира, отражающиеся в Ниле.",
+  "Alexandria Day Tour": ru["hero.fallback4.title"],
+  "Qaitbay Citadel, the Corniche and the Mediterranean breeze.":
+    "Крепость Кайт-Бей, набережная Корниш и средиземноморский бриз.",
+  "Old Cairo on Foot": "Старый Каир пешком",
+  "Khan el-Khalili, historic mosques and streets full of stories.":
+    "Хан эль-Халили, исторические мечети и улицы, полные историй.",
+  "Giza Pyramids Day Tour": ru["hero.fallback2.title"],
+  "Pyramids, Sphinx and the Valley Temple with a local guide.":
+    ru["hero.fallback2.subtitle"],
+};
+
 export function heroSlideText(locale: Locale, text: string | null): string | null {
   if (!text || locale === "en") return text;
   if (locale === "es") return HERO_SLIDE_TEXT_ES[text] ?? text;
   if (locale === "fr") return HERO_SLIDE_TEXT_FR[text] ?? text;
+  if (locale === "ru") return HERO_SLIDE_TEXT_RU[text] ?? text;
   return text;
 }
 
@@ -1218,14 +1591,14 @@ export function readTime(locale: Locale, value: string | null | undefined): stri
 }
 
 const CATEGORY_NAMES: Record<string, Partial<Record<Locale, string>>> = {
-  Giza: { es: "Guiza", fr: "Guizeh" },
-  Cairo: { es: "El Cairo", fr: "Le Caire" },
-  Alexandria: { es: "Alejandría", fr: "Alexandrie" },
-  "Nile Cruise": { es: "Crucero por el Nilo", fr: "Croisière sur le Nil" },
-  Fayoum: { es: "Fayún", fr: "Fayoum" },
-  "Dinner Cruise": { es: "Crucero con cena", fr: "Croisière-dîner" },
-  Tips: { es: "Consejos", fr: "Conseils" },
-  Food: { es: "Comida", fr: "Gastronomie" },
+  Giza: { es: "Guiza", fr: "Guizeh", ru: "Гиза" },
+  Cairo: { es: "El Cairo", fr: "Le Caire", ru: "Каир" },
+  Alexandria: { es: "Alejandría", fr: "Alexandrie", ru: "Александрия" },
+  "Nile Cruise": { es: "Crucero por el Nilo", fr: "Croisière sur le Nil", ru: "Круиз по Нилу" },
+  Fayoum: { es: "Fayún", fr: "Fayoum", ru: "Файюм" },
+  "Dinner Cruise": { es: "Crucero con cena", fr: "Croisière-dîner", ru: "Ужин-круиз" },
+  Tips: { es: "Consejos", fr: "Conseils", ru: "Советы" },
+  Food: { es: "Comida", fr: "Gastronomie", ru: "Кухня" },
 };
 
 export function categoryName(locale: Locale, name: string): string {
@@ -1235,7 +1608,7 @@ export function categoryName(locale: Locale, name: string): string {
 export function formatDate(locale: Locale, iso: string): string {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return iso;
-  return d.toLocaleDateString(locale === "es" ? "es-ES" : locale === "fr" ? "fr-FR" : "en-GB", {
+  return d.toLocaleDateString(locale === "es" ? "es-ES" : locale === "fr" ? "fr-FR" : locale === "ru" ? "ru-RU" : "en-GB", {
     day: "numeric", month: "short", year: "numeric",
   });
 }

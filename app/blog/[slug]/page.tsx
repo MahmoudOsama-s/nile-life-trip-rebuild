@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     alternates: {
       canonical: localePath(locale, `/blog/${slug}`),
-      languages: { en: `/blog/${slug}`, es: `/es/blog/${slug}`, fr: `/fr/blog/${slug}`, "x-default": `/blog/${slug}` },
+      languages: { en: `/blog/${slug}`, es: `/es/blog/${slug}`, fr: `/fr/blog/${slug}`, ru: `/ru/blog/${slug}`, "x-default": `/blog/${slug}` },
     },
     title: post.seo_title ?? `${post.title} | Nile Life Trip Blog`,
     description: post.seo_description ?? post.excerpt,
@@ -39,15 +39,15 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   const { data: related } = await supabase.from("blog_posts").select("slug,title,image,category").neq("slug", slug).limit(4);
   return (
     <main className="bg-sand pt-24">
-      <div className="mx-auto grid w-full max-w-[1440px] gap-10 p-6 md:p-10 lg:grid-cols-[1fr_340px]"><article className="min-w-0 space-y-6">
+      <div className="mx-auto grid w-full max-w-[1440px] gap-10 p-4 sm:p-6 md:p-10 lg:grid-cols-[1fr_340px]"><article className="min-w-0 space-y-6">
         <Link href={localePath(locale, "/blog")} className="font-bold text-nile">{t(locale, "blog.backToBlog")}</Link>
         {post.image && (
           <div className="relative h-96 overflow-hidden rounded-3xl shadow-lg">
             <Image src={post.image} alt={post.title} fill className="object-cover"  sizes="(max-width: 768px) 100vw, 50vw" />
           </div>
         )}
-        <span className="inline-block rounded-full bg-gold px-3 py-1 text-xs font-bold text-nile">{post.category}</span>
-        <h1 className="text-4xl font-bold text-nile">{post.title}</h1>
+        <span className="inline-block max-w-full truncate rounded-full bg-gold px-3 py-1 text-xs font-bold text-nile">{post.category}</span>
+        <h1 className="break-words text-3xl font-bold leading-tight text-nile sm:text-4xl">{post.title}</h1>
         <p className="font-bold text-gray-600">{readTime(locale, post.read_time)}</p>
         <p className="text-lg leading-relaxed text-gray-700">{post.excerpt}</p>
         {post.content && <div className="rounded-3xl border border-nile/10 bg-white p-6 shadow-sm md:p-8"><RichText text={post.content} className="text-lg leading-relaxed text-gray-700" /></div>}

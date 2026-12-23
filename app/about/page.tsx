@@ -8,7 +8,7 @@ export async function generateMetadata() {
   return {
     alternates: {
       canonical: localePath(locale, "/about"),
-      languages: { en: "/about", es: "/es/about", fr: "/fr/about", "x-default": "/about" },
+      languages: { en: "/about", es: "/es/about", fr: "/fr/about", ru: "/ru/about", "x-default": "/about" },
     },
     title: t(locale, "meta.about.title"),
     description: t(locale, "meta.about.description"),
@@ -36,7 +36,7 @@ export default async function About() {
     <main className="bg-sand">
       <section className="grid pt-28 md:grid-cols-2">
         <div className="flex flex-col justify-center space-y-4 bg-nile p-8 text-sand md:p-14">
-          <p className="font-bold tracking-widest text-gold">{t(locale, "about.eyebrow")}</p>
+          <p className="break-words text-sm font-bold tracking-wide text-gold sm:text-base sm:tracking-widest">{t(locale, "about.eyebrow")}</p>
           <h1 className="text-4xl font-bold leading-tight md:text-5xl">{t(locale, "about.title")}</h1>
           <p className="text-lg leading-relaxed text-sand/90">{t(locale, "about.intro")}</p>
           <div className="flex flex-wrap gap-4 pt-2">
@@ -52,7 +52,7 @@ export default async function About() {
 
       <section className="mx-auto max-w-4xl space-y-8 p-6 md:p-10">
         <div className="text-center">
-          <p className="font-bold tracking-widest text-gold">{t(locale, "about.howItWorks")}</p>
+          <p className="break-words text-sm font-bold tracking-wide text-gold sm:text-base sm:tracking-widest">{t(locale, "about.howItWorks")}</p>
           <h2 className="mt-2 text-3xl font-bold text-nile">{t(locale, "about.fourSteps")}</h2>
         </div>
         <ol className="relative space-y-6 border-l-2 border-dashed border-gold/60 pl-8">

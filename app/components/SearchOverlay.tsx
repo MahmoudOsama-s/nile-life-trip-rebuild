@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { supabase } from "../lib/supabase";
 import { localePath, placeName, t } from "../lib/i18n";
-import { toursEs, blogsEs, toursFr, blogsFr } from "../lib/content-es";
+import { toursEs, blogsEs, toursFr, blogsFr, toursRu, blogsRu } from "../lib/content-es";
 import { useLocale } from "../lib/i18n-client";
 
 type Result = { label: string; href: string; kind: string };
@@ -23,8 +23,8 @@ export default function SearchOverlay({ open, onClose }: { open: boolean; onClos
         supabase.from("blog_posts").select("slug,title,category").eq("published", true).ilike("title", q).limit(5),
       ]);
       const needle = query.trim().toLowerCase();
-      const localTours = locale === "es" ? toursEs : locale === "fr" ? toursFr : null;
-      const localBlogs = locale === "es" ? blogsEs : locale === "fr" ? blogsFr : null;
+      const localTours = locale === "es" ? toursEs : locale === "fr" ? toursFr : locale === "ru" ? toursRu : null;
+      const localBlogs = locale === "es" ? blogsEs : locale === "fr" ? blogsFr : locale === "ru" ? blogsRu : null;
       const esTours = localTours
         ? Object.entries(localTours).filter(([, v]) => v.title.toLowerCase().includes(needle)).slice(0, 5)
             .map(([slug, v]) => ({ label: v.title, href: `/tours/${slug}`, kind: "tour" }))

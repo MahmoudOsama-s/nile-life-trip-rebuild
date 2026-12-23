@@ -12,7 +12,7 @@ export default async function BookingSteps() {
   return (
     <section className="space-y-6">
       <div className="text-center">
-        <p className="font-bold tracking-widest text-gold">{t(locale, "steps.eyebrow")}</p>
+        <p className="break-words text-sm font-bold tracking-wide text-gold sm:text-base sm:tracking-widest">{t(locale, "steps.eyebrow")}</p>
         <h2 className="text-3xl font-bold text-nile">{t(locale, "steps.title")}</h2>
       </div>
       <div className="relative grid gap-4 md:grid-cols-3">

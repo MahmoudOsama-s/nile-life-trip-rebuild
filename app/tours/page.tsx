@@ -9,7 +9,7 @@ export async function generateMetadata() {
   return {
     alternates: {
       canonical: localePath(locale, "/tours"),
-      languages: { en: "/tours", es: "/es/tours", fr: "/fr/tours", "x-default": "/tours" },
+      languages: { en: "/tours", es: "/es/tours", fr: "/fr/tours", ru: "/ru/tours", "x-default": "/tours" },
     },
     title: t(locale, "meta.tours.title"),
     description: t(locale, "meta.tours.description"),
@@ -39,7 +39,7 @@ export default async function Tours({ searchParams }: { searchParams: Promise<{ 
     <main className="bg-sand">
       <section className="grid pt-28 md:grid-cols-2">
         <div className="flex flex-col justify-center space-y-4 bg-nile p-8 text-sand md:p-14">
-          <p className="font-bold tracking-widest text-gold">{t(locale, "tours.eyebrow")}</p>
+          <p className="break-words text-sm font-bold tracking-wide text-gold sm:text-base sm:tracking-widest">{t(locale, "tours.eyebrow")}</p>
           <h1 className="text-4xl font-bold leading-tight md:text-5xl">{t(locale, "tours.title")}</h1>
           <p className="text-lg text-sand/90">{t(locale, "tours.subtitle")}</p>
           <p className="text-sand/80">{t(locale, "tours.pickCity")}</p>

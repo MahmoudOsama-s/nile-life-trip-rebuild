@@ -36,10 +36,10 @@ export default function BlogExplorer({ posts }: { posts: BlogPost[] }) {
         <Link href={localePath(locale, `/blog/${featured.slug}`)} className="group grid overflow-hidden rounded-3xl border border-white/40 bg-white/70 shadow-xl backdrop-blur-md transition hover:-translate-y-1 md:grid-cols-2">
           <div className="relative h-64 md:h-full md:min-h-[340px]">
             {featured.image && <Image src={featured.image} alt={featured.title} fill className="object-cover transition duration-500 group-hover:scale-105" />}
-            <span className="absolute left-4 top-4 rounded-full bg-gold px-3 py-1 text-xs font-bold text-nile">{t(locale, "blog.featured")} • {featured.category}</span>
+            <span className="absolute left-3 top-3 max-w-[calc(100%-1.5rem)] truncate rounded-full bg-gold px-3 py-1 text-xs font-bold text-nile sm:left-4 sm:top-4">{t(locale, "blog.featured")} • {featured.category}</span>
           </div>
           <div className="space-y-3 p-6 md:p-8">
-            <p className="text-xs font-bold tracking-widest text-gold">{t(locale, "blog.latestStory")} • {readTime(locale, featured.read_time)}</p>
+            <p className="text-xs break-words text-sm font-bold tracking-wide text-gold sm:text-base sm:tracking-widest">{t(locale, "blog.latestStory")} • {readTime(locale, featured.read_time)}</p>
             <h2 className="text-3xl font-bold leading-snug text-nile">{featured.title}</h2>
             <p className="text-gray-600">{featured.excerpt}</p>
             <span className="inline-block rounded-full bg-nile px-5 py-2 text-sm font-bold text-sand">{t(locale, "blog.readStory")}</span>
@@ -52,7 +52,7 @@ export default function BlogExplorer({ posts }: { posts: BlogPost[] }) {
           <Link key={post.slug} href={localePath(locale, `/blog/${post.slug}`)} className="group relative block h-[360px] overflow-hidden rounded-3xl shadow-xl transition duration-300 hover:-translate-y-2 hover:shadow-2xl">
             {post.image && <Image src={post.image} alt={post.title} fill className="object-cover transition duration-500 group-hover:scale-110" />}
             <div className="absolute inset-0 bg-gradient-to-t from-nile/95 via-nile/30 to-transparent" />
-            <span className="absolute left-4 top-4 rounded-full bg-gold px-3 py-1 text-xs font-bold text-nile">{post.category}</span>
+            <span className="absolute left-3 top-3 max-w-[calc(100%-1.5rem)] truncate rounded-full bg-gold px-3 py-1 text-xs font-bold text-nile sm:left-4 sm:top-4">{post.category}</span>
             <div className="absolute inset-x-0 bottom-0 p-5">
               <div className="rounded-2xl border border-white/30 bg-white/15 p-4 backdrop-blur-md">
                 <h3 className="text-lg font-bold leading-snug text-white">{post.title}</h3>

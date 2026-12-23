@@ -12,7 +12,7 @@ export default function Faq() {
   return (
     <section className="space-y-6">
       <div className="text-center">
-        <p className="font-bold tracking-widest text-gold">{t(locale, "faq.eyebrow")}</p>
+        <p className="break-words text-sm font-bold tracking-wide text-gold sm:text-base sm:tracking-widest">{t(locale, "faq.eyebrow")}</p>
         <h2 className="text-3xl font-bold text-nile">{t(locale, "faq.title")}</h2>
       </div>
       <div className="mx-auto max-w-3xl space-y-3">

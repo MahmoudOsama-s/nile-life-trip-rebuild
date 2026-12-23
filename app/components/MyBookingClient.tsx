@@ -44,7 +44,7 @@ export default function MyBookingClient() {
       <section className="relative overflow-hidden">
         <div className="absolute inset-0 bg-nile" />
         <div className="relative mx-auto max-w-3xl p-10 pt-32 text-center text-sand md:pt-36">
-          <p className="font-bold tracking-widest text-gold">{t(locale, "myBooking.eyebrow")}</p>
+          <p className="break-words text-sm font-bold tracking-wide text-gold sm:text-base sm:tracking-widest">{t(locale, "myBooking.eyebrow")}</p>
           <h1 className="mt-2 text-4xl font-bold md:text-5xl">{t(locale, "myBooking.title")}</h1>
           <p className="mx-auto mt-3 max-w-xl text-sand/90">{t(locale, "myBooking.subtitle")}</p>
         </div>

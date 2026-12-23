@@ -104,18 +104,18 @@ export default function ToursFilter({ tours, initialTab = "All" }: { tours: Tour
             <article key={tour.id} className="grid min-w-0 overflow-hidden rounded-3xl border border-white/40 bg-white/70 shadow-lg backdrop-blur-md transition hover:-translate-y-1 md:grid-cols-[300px_1fr]">
               <div className="relative h-52 md:h-full md:min-h-[220px]">
                 {tour.image && <Image src={tour.image} alt={tour.title} fill className="object-cover"  sizes="(max-width: 768px) 100vw, 50vw" />}
-                {tour.rating !== null && tour.rating >= 4 && <span className="absolute right-3 top-3 whitespace-nowrap rounded-full bg-gold px-3 py-1 text-xs font-bold text-nile">★ {tour.rating} • {t(locale, "common.topRated")}</span>}
+                {tour.rating !== null && tour.rating >= 4 && <span className="absolute right-3 top-3 max-w-[calc(100%-1.5rem)] truncate whitespace-nowrap rounded-full bg-gold px-2.5 py-1 text-[11px] font-bold text-nile sm:px-3 sm:text-xs">★ {tour.rating} • {t(locale, "common.topRated")}</span>}
               </div>
               <div className="min-w-0 space-y-2 p-5">
-                <p className="text-xs font-bold tracking-widest text-gold">{placeName(locale, tour.city).toUpperCase()}</p>
-                <h2 className="text-2xl font-bold text-nile">{tour.title}</h2>
+                <p className="text-xs break-words text-sm font-bold tracking-wide text-gold sm:text-base sm:tracking-widest">{placeName(locale, tour.city).toUpperCase()}</p>
+                <h2 className="break-words text-xl font-bold text-nile sm:text-2xl">{tour.title}</h2>
                 {tour.description && <p className="line-clamp-2 break-words text-gray-600 [overflow-wrap:anywhere]">{tour.description.replace(/\*\*|\*|\[([^\]]+)\]\([^)]+\)/g, "$1")}</p>}
                 <p className="text-sm text-gray-600">⏱ {tour.duration}h • {t(locale, "filter.privateGuidePickup")}</p>
                 <div className="flex flex-wrap items-center gap-3 pt-1 sm:flex-nowrap">
                   <p className="text-xl font-bold text-nile">{t(locale, "common.from")} ${tour.price} <span className="text-sm font-semibold text-gray-600">{t(locale, "common.perPerson")}</span>{tour.old_price && <span className="ml-2 text-base font-semibold text-red-700 line-through">${tour.old_price}</span>}</p>
                   <span className="flex-1" />
-                  <a href={whatsappTourUrl(locale, tour.title, tour.price)} target="_blank" rel="noopener noreferrer" className="whitespace-nowrap rounded-full bg-gold px-5 py-2 text-sm font-bold text-nile">WhatsApp</a>
-                  <Link href={localePath(locale, `/tours/${tour.slug}`)} className="whitespace-nowrap rounded-full bg-nile px-5 py-2 text-sm font-bold text-sand">{t(locale, "common.details")}</Link>
+                  <a href={whatsappTourUrl(locale, tour.title, tour.price)} target="_blank" rel="noopener noreferrer" className="whitespace-nowrap rounded-full bg-gold px-4 py-2 text-sm font-bold text-nile sm:px-5">WhatsApp</a>
+                  <Link href={localePath(locale, `/tours/${tour.slug}`)} className="whitespace-nowrap rounded-full bg-nile px-4 py-2 text-sm font-bold text-sand sm:px-5">{t(locale, "common.details")}</Link>
                 </div>
               </div>
             </article>
