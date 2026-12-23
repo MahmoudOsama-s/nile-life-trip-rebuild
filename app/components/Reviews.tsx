@@ -1,8 +1,11 @@
 import { supabase } from "../lib/supabase";
 import Image from "next/image";
 import Avatar from "./Avatar";
+import { t } from "../lib/i18n";
+import { getLocale } from "../lib/i18n-server";
 
 export default async function Reviews() {
+  const locale = await getLocale();
   const { data: reviews } = await supabase
     .from("reviews")
     .select("*")
@@ -13,21 +16,21 @@ export default async function Reviews() {
   if (!reviews || reviews.length === 0) {
     return (
       <section className="space-y-4 rounded-3xl bg-nile p-8 text-center text-sand md:p-12">
-        <p className="font-bold tracking-widest text-gold">WHAT OUR GUESTS SAY</p>
-        <h2 className="text-3xl font-bold">Loved by our guests</h2>
-        <p className="text-xl text-sand/80">No reviews yet — be the first to share your day.</p>
+        <p className="font-bold tracking-widest text-gold">{t(locale, "reviews.eyebrow")}</p>
+        <h2 className="text-3xl font-bold">{t(locale, "reviews.title")}</h2>
+        <p className="text-xl text-sand/80">{t(locale, "reviews.noneYet")}</p>
       </section>
     );
   }
 
   return (
     <section className="relative overflow-hidden rounded-3xl p-6 text-sand md:p-8">
-      <Image src="https://quhnwjgexfurajpagyzx.supabase.co/storage/v1/object/public/gallery-images/1785794410_IMG_5109.webp" alt="Nile dinner cruise" fill className="object-cover"  sizes="(max-width: 768px) 100vw, 50vw" />
+      <Image src="https://quhnwjgexfurajpagyzx.supabase.co/storage/v1/object/public/gallery-images/1785794410_IMG_5109.webp" alt={t(locale, "reviews.imageAlt")} fill className="object-cover"  sizes="(max-width: 768px) 100vw, 50vw" />
       <div className="absolute inset-0 bg-nile/85" />
       <div className="relative mb-6 text-center">
-        <p className="font-bold tracking-widest text-gold">WHAT OUR GUESTS SAY</p>
-        <h2 className="text-3xl font-bold">Loved by our guests</h2>
-        <p className="mt-2 font-bold text-gold">★ 5.0 — from real booked guests</p>
+        <p className="font-bold tracking-widest text-gold">{t(locale, "reviews.eyebrow")}</p>
+        <h2 className="text-3xl font-bold">{t(locale, "reviews.title")}</h2>
+        <p className="mt-2 font-bold text-gold">{t(locale, "reviews.fromRealGuests")}</p>
       </div>
       <div className="relative grid gap-4 md:grid-cols-3">
         {reviews.map((review) => (

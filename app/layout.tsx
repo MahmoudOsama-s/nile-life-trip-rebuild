@@ -36,6 +36,9 @@ export const metadata: Metadata = {
     images: ["/giza-pyramids.jpg"],
   },
   robots: { index: true, follow: true },
+  alternates: {
+    languages: { en: "/", es: "/es", "x-default": "/" },
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

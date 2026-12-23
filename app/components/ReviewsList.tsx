@@ -1,4 +1,6 @@
 import Image from "next/image";
+import { t } from "../lib/i18n";
+import { getLocale } from "../lib/i18n-server";
 
 type Review = {
   id: number;
@@ -8,14 +10,15 @@ type Review = {
   avatar_url?: string | null;
 };
 
-export default function ReviewsList({
+export default async function ReviewsList({
   reviews,
 }: {
   reviews: Review[];
 }) {
+  const locale = await getLocale();
   return (
     <section className="space-y-4">
-      <h2 className="text-xl font-bold text-nile">Reviews</h2>
+      <h2 className="text-xl font-bold text-nile">{t(locale, "review.listTitle")}</h2>
       {reviews.length > 0 ? (
         reviews.map((review) => (
           <article
@@ -37,7 +40,7 @@ export default function ReviewsList({
           </article>
         ))
       ) : (
-        <p className="text-gray-600">No reviews yet.</p>
+        <p className="text-gray-600">{t(locale, "review.noneYet")}</p>
       )}
     </section>
   );

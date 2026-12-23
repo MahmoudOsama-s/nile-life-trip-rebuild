@@ -2,8 +2,11 @@
 
 import { useState } from "react";
 import { supabase } from "../lib/supabase";
+import { t } from "../lib/i18n";
+import { useLocale } from "../lib/i18n-client";
 
 export default function BookingForm({ title }: { title: string }) {
+  const locale = useLocale();
   const [name, setName] = useState("");
   const [date, setDate] = useState("");
   const [guests, setGuests] = useState(1);
@@ -29,7 +32,7 @@ export default function BookingForm({ title }: { title: string }) {
     setBookingCode(code);
 
     if (error) {
-      setErrorMsg("Could not send your booking. Please try again.");
+      setErrorMsg(t(locale, "booking.error"));
       return;
     }
 
@@ -40,10 +43,7 @@ export default function BookingForm({ title }: { title: string }) {
   if (sent) {
     return (
       <p className="font-bold text-nile">
-        Thanks {name}! Your booking request for {title} on {date} for{" "}
-        {guests} guests was received. Your booking code is{" "}
-        <b>{bookingCode}</b> — keep it to follow your trip on the My Booking
-        page. We will contact you on WhatsApp to confirm.
+        {t(locale, "booking.success", { name, title, date, guests, code: bookingCode })}
       </p>
     );
   }
@@ -53,22 +53,22 @@ export default function BookingForm({ title }: { title: string }) {
       onSubmit={handleSubmit}
       className="space-y-4 rounded-2xl bg-white p-4 shadow"
     >
-      <h2 className="text-xl font-bold text-nile">Book this tour</h2>
+      <h2 className="text-xl font-bold text-nile">{t(locale, "booking.title")}</h2>
 
-      <label className="block text-sm font-bold text-nile">Your name</label>
+      <label className="block text-sm font-bold text-nile">{t(locale, "booking.yourName")}</label>
       <input
         type="text"
-        placeholder="Your name"
+        placeholder={t(locale, "booking.yourName")}
         required
         value={name}
         onChange={(e) => setName(e.target.value)}
         className="w-full rounded border p-2 text-gray-900"
       />
 
-      <label className="block text-sm font-bold text-nile">WhatsApp number</label>
+      <label className="block text-sm font-bold text-nile">{t(locale, "booking.whatsappNumber")}</label>
       <input type="tel" placeholder="+20 1xx xxx xxxx" required value={phone} onChange={(e) => setPhone(e.target.value)} className="w-full rounded border p-2 text-gray-900" />
 
-      <label className="block text-sm font-bold text-nile">Date</label>
+      <label className="block text-sm font-bold text-nile">{t(locale, "booking.date")}</label>
       <input
         type="date"
         required
@@ -77,7 +77,7 @@ export default function BookingForm({ title }: { title: string }) {
         className="w-full rounded border p-2 text-gray-900"
       />
 
-      <label className="block text-sm font-bold text-nile">Guests</label>
+      <label className="block text-sm font-bold text-nile">{t(locale, "booking.guests")}</label>
       <input
         type="number"
         min={1}
@@ -92,7 +92,7 @@ export default function BookingForm({ title }: { title: string }) {
         type="submit"
         className="w-full rounded-full bg-nile px-6 py-3 font-bold text-sand"
       >
-        Send booking request
+        {t(locale, "booking.send")}
       </button>
     </form>
   );

@@ -11,11 +11,19 @@ import Faq from "./components/Faq";
 import AboutSection from "./components/AboutSection";
 import ContactSection from "./components/ContactSection";
 import BlogSection from "./components/BlogSection";
+import { localePath } from "./lib/i18n";
+import { getLocale } from "./lib/i18n-server";
 export const instant = false;
 
-export const metadata = {
-  alternates: { canonical: "/" },
-};
+export async function generateMetadata() {
+  const locale = await getLocale();
+  return {
+    alternates: {
+      canonical: localePath(locale, "/"),
+      languages: { en: "/", es: "/es", "x-default": "/" },
+    },
+  };
+}
 
 export default async function Home() {
   // Opt out of static caching (Next.js 16.5 Cache Components):

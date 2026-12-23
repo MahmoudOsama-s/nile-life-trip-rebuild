@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { supabase } from "../lib/supabase";
 import { compressImage } from "../lib/compressImage";
+import { t } from "../lib/i18n";
+import { useLocale } from "../lib/i18n-client";
 
 export default function ReviewForm({
   tourSlug,
@@ -11,6 +13,7 @@ export default function ReviewForm({
   tourSlug: string;
   tourTitle: string;
 }) {
+  const locale = useLocale();
   const [name, setName] = useState("");
   const [rating, setRating] = useState(5);
   const [comment, setComment] = useState("");
@@ -30,7 +33,7 @@ export default function ReviewForm({
 
     if (!bookings || bookings.length === 0) {
       setErrorMsg(
-        "Sorry, only customers who booked this tour can leave a review."
+        t(locale, "review.onlyBooked")
       );
       return;
     }
@@ -43,7 +46,7 @@ export default function ReviewForm({
         .from("review-avatars")
         .upload(fileName, compressed);
       if (uploadError) {
-        setErrorMsg(`Could not upload your photo: ${uploadError.message}`);
+        setErrorMsg(t(locale, "review.uploadError", { message: uploadError.message }));
         return;
       }
       const { data } = supabase.storage.from("review-avatars").getPublicUrl(fileName);
@@ -60,7 +63,7 @@ export default function ReviewForm({
     });
 
     if (error) {
-      setErrorMsg(`Could not send your review: ${error.message}`);
+      setErrorMsg(t(locale, "review.sendError", { message: error.message }));
       return;
     }
 
@@ -70,7 +73,7 @@ export default function ReviewForm({
   if (sent) {
     return (
       <p className="font-bold text-nile">
-        Thanks {name}! Your review was received and is waiting for approval.
+        {t(locale, "review.success", { name })}
       </p>
     );
   }
@@ -80,22 +83,22 @@ export default function ReviewForm({
       onSubmit={handleSubmit}
       className="space-y-4 rounded-2xl bg-white p-4 shadow"
     >
-      <h2 className="text-xl font-bold text-nile">Leave a review</h2>
+      <h2 className="text-xl font-bold text-nile">{t(locale, "review.title")}</h2>
       <input
         type="text"
-        placeholder="Your name, as in your booking"
+        placeholder={t(locale, "review.namePlaceholder")}
         required
         value={name}
         onChange={(e) => setName(e.target.value)}
         className="w-full rounded border p-2 text-gray-900"
       />
-      <div className="flex items-center gap-1" role="radiogroup" aria-label="Your rating">
+      <div className="flex items-center gap-1" role="radiogroup" aria-label={t(locale, "review.yourRating")}>
         {[1, 2, 3, 4, 5].map((star) => (
           <button
             key={star}
             type="button"
             onClick={() => setRating(star)}
-            aria-label={`${star} star${star > 1 ? "s" : ""}`}
+            aria-label={t(locale, star > 1 ? "review.stars" : "review.star", { n: star })}
             className={`text-3xl leading-none ${star <= rating ? "text-gold" : "text-gray-300"}`}
           >
             ★
@@ -103,13 +106,13 @@ export default function ReviewForm({
         ))}
       </div>
       <textarea
-        placeholder="How was your day?"
+        placeholder={t(locale, "review.commentPlaceholder")}
         required
         value={comment}
         onChange={(e) => setComment(e.target.value)}
         className="w-full rounded border p-2 text-gray-900"
       />
-      <label className="block text-sm font-bold text-nile">Your photo (optional)</label>
+      <label className="block text-sm font-bold text-nile">{t(locale, "review.photoOptional")}</label>
       <input
         type="file"
         accept="image/*"
@@ -121,7 +124,7 @@ export default function ReviewForm({
         type="submit"
         className="w-full rounded-full bg-nile px-6 py-3 font-bold text-sand"
       >
-        Send review
+        {t(locale, "review.send")}
       </button>
     </form>
   );

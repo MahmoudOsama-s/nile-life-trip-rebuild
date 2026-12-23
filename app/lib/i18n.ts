@@ -1,0 +1,804 @@
+// Lightweight custom i18n for Nile Life Trip.
+//
+// How it works:
+// - English is the default locale and keeps unprefixed URLs (/, /tours, ...).
+// - Every other locale is prefixed (/es, /es/tours, ...). proxy.ts rewrites
+//   the prefixed URL to the unprefixed route and sets the `x-locale` request
+//   header, so server components read the locale via getLocale()
+//   (app/lib/i18n-server.ts) and client components derive it from the URL
+//   prefix via useLocale() (app/lib/i18n-client.ts).
+// - Adding a language later (fr/ru/tr/de): add the code to LOCALES,
+//   LOCALE_NAMES and PREFIXED_LOCALES below, add a dictionary with the same
+//   keys, and add the code to the matcher list in proxy.ts. Nothing else.
+//
+// Tour/blog/hero content from Supabase is NOT translated here; it stays in
+// English until the content-translation phase. Only static UI strings live
+// in these dictionaries.
+
+export const LOCALES = ["en", "es"] as const;
+export type Locale = (typeof LOCALES)[number];
+
+export const DEFAULT_LOCALE: Locale = "en";
+
+// Locales that appear as a URL prefix. English never does.
+export const PREFIXED_LOCALES: Locale[] = ["es"];
+
+export const LOCALE_NAMES: Record<Locale, string> = {
+  en: "English",
+  es: "Español",
+};
+
+export function isLocale(value: string | null | undefined): value is Locale {
+  return !!value && (LOCALES as readonly string[]).includes(value);
+}
+
+// Locale from a pathname: "/es/tours" -> "es", "/tours" -> "en".
+export function localeFromPathname(pathname: string | null | undefined): Locale {
+  if (!pathname) return DEFAULT_LOCALE;
+  const first = pathname.split("/")[1];
+  return isLocale(first) && first !== DEFAULT_LOCALE ? first : DEFAULT_LOCALE;
+}
+
+// Pathname without its locale prefix: "/es/tours" -> "/tours", "/es" -> "/".
+export function stripLocale(pathname: string): string {
+  const locale = localeFromPathname(pathname);
+  if (locale === DEFAULT_LOCALE) return pathname || "/";
+  const rest = pathname.slice(locale.length + 1);
+  return rest === "" ? "/" : rest;
+}
+
+// Prefix an internal path for a locale, preserving query string and hash.
+// localePath("es", "/tours?filter=Nile%20Cruise") -> "/es/tours?filter=..."
+// External URLs, mailto:, tel: and #anchors are returned unchanged.
+export function localePath(locale: Locale, path: string): string {
+  if (!path.startsWith("/") || path.startsWith("//")) return path;
+  const clean = stripLocale(path);
+  if (locale === DEFAULT_LOCALE) return clean;
+  return clean === "/" ? `/${locale}` : `/${locale}${clean}`;
+}
+
+// City/place names as shown in UI chrome (filter cards, badges, headings).
+// Unknown names (e.g. from the database) fall back to the original.
+const PLACE_NAMES: Record<string, Partial<Record<Locale, string>>> = {
+  Cairo: { es: "El Cairo" },
+  Alexandria: { es: "Alejandría" },
+  "Nile Cruise": { es: "Crucero por el Nilo" },
+  Giza: { es: "Guiza" },
+  Fayoum: { es: "Fayún" },
+};
+
+export function placeName(locale: Locale, name: string): string {
+  return PLACE_NAMES[name]?.[locale] ?? name;
+}
+
+// WhatsApp prefilled messages, per locale. The source tag with the domain
+// must stay so the team can tell website leads from social-media leads.
+export function whatsappGeneralUrl(locale: Locale): string {
+  const text =
+    locale === "es"
+      ? "Hola Nile Life Trip, os encontré en vuestra página web (nilelifetrip.com). Necesito ayuda para planificar mi viaje."
+      : "Hello Nile Life Trip, I found you on your website (nilelifetrip.com). I need help planning my trip.";
+  return `https://wa.me/201226036805?text=${encodeURIComponent(text)}`;
+}
+
+export function whatsappTourUrl(locale: Locale, title: string, price: number): string {
+  const text =
+    locale === "es"
+      ? `Hola Nile Life Trip, quiero reservar: ${title} - $${price} (desde vuestra página web nilelifetrip.com)`
+      : `Hello Nile Life Trip, I want to book: ${title} - $${price} (from your website nilelifetrip.com)`;
+  return `https://wa.me/201226036805?text=${encodeURIComponent(text)}`;
+}
+
+type Dictionary = Record<string, string>;
+
+const en: Dictionary = {
+  // Header / navigation
+  "nav.home": "Home",
+  "nav.tours": "Tours",
+  "nav.gallery": "Gallery",
+  "nav.blog": "Blog",
+  "nav.contact": "Contact",
+  "nav.about": "About",
+  "nav.myBooking": "🎫 My Booking",
+  "nav.search": "Search",
+  "nav.menu": "Menu",
+  "nav.language": "Language",
+  "header.hours": "⏰ Daily 9:00 AM – 10:00 PM",
+
+  // Footer
+  "footer.tagline": "See Egypt in One Perfect Day — private day tours in Cairo, Giza and Alexandria, plus Nile dinner cruises.",
+  "footer.chatWhatsApp": "💬 Chat on WhatsApp",
+  "footer.payment": "💳 We accept Visa, Mastercard & cash on arrival",
+  "footer.explore": "Explore",
+  "footer.allTours": "All Tours",
+  "footer.aboutUs": "About Us",
+  "footer.contactUs": "Contact Us",
+  "footer.popularTours": "Popular Tours",
+  "footer.popular.giza": "Giza, Saqqara & Memphis",
+  "footer.popular.alexandria": "Alexandria Day Tour",
+  "footer.popular.cruise": "Nile Dinner Cruise",
+  "footer.contact": "Contact",
+  "footer.location": "📍 Cairo, Giza & Alexandria",
+  "footer.hours": "⏰ Daily, 9:00 AM – 10:00 PM",
+  "footer.rights": "© 2026 Nile Life Trip — See Egypt in One Perfect Day. All rights reserved.",
+  "footer.nileSunset": "Nile sunset",
+
+  // Shared
+  "common.browseTours": "Browse Tours",
+  "common.chatWhatsApp": "Chat on WhatsApp",
+  "common.details": "Details →",
+  "common.from": "From",
+  "common.perPerson": "/ person",
+  "common.topRated": "Top rated",
+  "common.tagline": "See Egypt in One Perfect Day",
+  "common.close": "Close",
+
+  // Hero
+  "hero.eyebrow": "Cairo • Giza • Alexandria • Nile Cruises",
+  "hero.lovedByGuests": "★ 5.0 — Loved by our guests",
+  "hero.guestRating": "Guest rating",
+  "hero.dayToursCruises": "Day tours & cruises",
+  "hero.happyGuests": "Happy guests",
+  "hero.guideLanguages": "Guide languages",
+  "hero.slide": "Slide {n}",
+  "hero.previousSlide": "Previous slide",
+  "hero.nextSlide": "Next slide",
+  "hero.fallback1.title": "See Egypt in One Perfect Day",
+  "hero.fallback1.subtitle": "Private day tours and Nile dinner cruises, with a local guide and WhatsApp confirmation.",
+  "hero.fallback2.title": "Giza Pyramids Day Tour",
+  "hero.fallback2.subtitle": "Pyramids, Sphinx and the Valley Temple with a local guide.",
+  "hero.fallback3.title": "Nile Dinner Cruise",
+  "hero.fallback3.subtitle": "Dinner and a show on the Nile at night.",
+  "hero.fallback4.title": "Alexandria Day Tour",
+  "hero.fallback4.subtitle": "Qaitbay Citadel and the Corniche by the sea.",
+
+  // Choose your day
+  "choose.eyebrow": "CHOOSE YOUR DAY",
+  "choose.title": "Pick the day you will never forget",
+  "choose.subtitle": "Four ways to see Egypt in one perfect day — tap a photo and start your trip.",
+  "choose.explore": "Explore →",
+  "choose.giza.title": "Giza Day",
+  "choose.giza.text": "Pyramids, Sphinx and the Valley Temple",
+  "choose.cairo.title": "Cairo Day",
+  "choose.cairo.text": "Old Cairo, the Citadel and Khan El-Khalili",
+  "choose.alexandria.title": "Alexandria Day",
+  "choose.alexandria.text": "Qaitbay Citadel and the Corniche by the sea",
+  "choose.cruise.title": "Nile Cruise",
+  "choose.cruise.text": "Dinner and a show on the Nile at night",
+
+  // Popular tours
+  "popular.eyebrow": "POPULAR TOURS",
+  "popular.title": "Our guests love these days",
+  "popular.subtitle": "Private day tours and Nile cruises, with a local guide and WhatsApp confirmation.",
+  "popular.imageAlt": "Giza Pyramids",
+
+  // Gallery
+  "gallery.eyebrow": "GALLERY",
+  "gallery.title": "See Egypt through our guests' eyes",
+  "gallery.subtitle": "Tap a place to see all its photos.",
+  "gallery.photosComingSoon": "Photos coming soon",
+  "gallery.photoCount": "{count} photos",
+  "gallery.photoCountOne": "1 photo",
+  "gallery.allPhotos": "All photos",
+  "gallery.placePhotos": "{place} photos",
+  "gallery.backToAll": "← Back to all places",
+  "gallery.noPhotos": "No photos for this place yet.",
+  "gallery.showMore": "Show more photos ({count} left)",
+  "gallery.photoAlt": "Gallery photo",
+
+  // Why us
+  "why.eyebrow": "WHY NILE LIFE TRIP?",
+  "why.title": "Travel with people who love Egypt",
+  "why.guide.title": "Local guide, your language",
+  "why.guide.text": "Explore with a local guide in English, Spanish, French, Russian or Turkish.",
+  "why.whatsapp.title": "WhatsApp confirmation",
+  "why.whatsapp.text": "We confirm your booking on WhatsApp, step by step.",
+  "why.deposit.title": "Pay a deposit only",
+  "why.deposit.text": "You pay part of the amount as a deposit, and the rest on the day.",
+
+  // Booking steps
+  "steps.eyebrow": "HOW BOOKING WORKS",
+  "steps.title": "Book in 3 easy steps",
+  "steps.1.title": "Send your request",
+  "steps.1.text": "Fill the booking form on the tour page.",
+  "steps.2.title": "We confirm on WhatsApp",
+  "steps.2.text": "We reply on WhatsApp and agree the day with you.",
+  "steps.3.title": "Pay a deposit",
+  "steps.3.text": "You transfer part of the amount as a deposit, and the rest on the day.",
+
+  // Reviews (home)
+  "reviews.eyebrow": "WHAT OUR GUESTS SAY",
+  "reviews.title": "Loved by our guests",
+  "reviews.fromRealGuests": "★ 5.0 — from real booked guests",
+  "reviews.noneYet": "No reviews yet — be the first to share your day.",
+  "reviews.imageAlt": "Nile dinner cruise",
+
+  // About section (home)
+  "aboutSection.eyebrow": "ABOUT US",
+  "aboutSection.title": "We help you see Egypt in one perfect day",
+  "aboutSection.text": "One day in Egypt should feel like a story, not a checklist. We take you to the Pyramids of Giza, the streets of Old Cairo, the sea of Alexandria, and a dinner cruise on the Nile — with a local guide who loves this country as much as you will.",
+  "aboutSection.point1": "✓ Local guides who know every story",
+  "aboutSection.point2": "✓ Private days, no crowded buses",
+  "aboutSection.point3": "✓ Pay a deposit only, rest on the day",
+  "aboutSection.more": "More About Us →",
+
+  // Blog section (home)
+  "blogSection.eyebrow": "FROM OUR BLOG",
+  "blogSection.title": "Stories from Egypt",
+  "blogSection.viewAll": "View All Articles →",
+
+  // FAQ
+  "faq.eyebrow": "QUESTIONS?",
+  "faq.title": "Frequently asked questions",
+  "faq.1.q": "How do I book a tour?",
+  "faq.1.a": "Fill the booking form on the tour page, or message us on WhatsApp. We confirm the day with you and agree on the details.",
+  "faq.2.q": "How do I pay?",
+  "faq.2.a": "You transfer part of the amount as a deposit, and pay the rest on the day of the tour. No online payment is needed.",
+  "faq.3.q": "Is the tour private?",
+  "faq.3.a": "Yes, our day tours are private — just you, your group and your local guide.",
+  "faq.4.q": "What is included in the price?",
+  "faq.4.a": "A local guide, private transport and entrance tickets are included. Personal expenses and tips are not included.",
+  "faq.5.q": "Can I change my booking date?",
+  "faq.5.a": "Yes, message us on WhatsApp and we will move your booking to another day if it is available.",
+
+  // Contact section (home)
+  "contactSection.eyebrow": "CONTACT US",
+  "contactSection.title": "Let's plan your perfect day",
+  "contactSection.text": "Have a question about a tour or a cruise? Message us on WhatsApp and we reply to confirm your day, step by step.",
+  "contactSection.hours": "⏰ Every day, 9:00 AM – 10:00 PM",
+  "contactSection.location": "📍 Cairo, Giza and Alexandria",
+  "contactSection.contactPage": "Contact Page →",
+
+  // Final CTA (currently unused on home, kept translated)
+  "finalCta.title": "Ready for your perfect day?",
+  "finalCta.text": "Browse our tours, pick your day in Egypt, and we confirm everything on WhatsApp.",
+
+  // Search overlay
+  "search.placeholder": "Search tours and stories…",
+  "search.close": "Close search",
+  "search.tour": "Tour",
+  "search.blog": "Blog",
+  "search.noResults": "No results for “{query}” yet.",
+  "search.typeMore": "Type at least 2 letters — try “Giza” or “Nile”.",
+
+  // Tours page
+  "tours.eyebrow": "OUR TOURS",
+  "tours.title": "Where to today?",
+  "tours.subtitle": "Day tours in Cairo, Giza and Alexandria, plus Nile dinner cruises — private guide, hotel pickup, and WhatsApp confirmation.",
+  "tours.pickCity": "Pick a city below, or use the filters to find your perfect day.",
+  "tours.loadError.title": "Could not load tours",
+  "tours.loadError.text": "Please try again later.",
+  "tours.imageAlt": "Nile cruise at sunset",
+
+  // Tours filter
+  "filter.giza.text": "Pyramids & Sphinx",
+  "filter.cairo.text": "Old Cairo & Citadel",
+  "filter.alexandria.text": "Sea & history",
+  "filter.cruise.text": "Dinner on the Nile",
+  "filter.fayoum.text": "Waterfalls & nature",
+  "filter.tourCount": "{count} tours",
+  "filter.tourCountOne": "1 tour",
+  "filter.tapToClear": "Tap to clear",
+  "filter.tapToFilter": "Tap to filter",
+  "filter.destination": "Destination",
+  "filter.allDestinations": "All destinations",
+  "filter.duration": "Duration",
+  "filter.any": "Any",
+  "filter.halfDay": "Half day",
+  "filter.fullDay": "Full day",
+  "filter.maxPrice": "Max price: ${price}",
+  "filter.showing": "Showing {shown} of {total} tours",
+  "filter.showingIn": "Showing {shown} of {total} tours in {city}",
+  "filter.privateGuidePickup": "Private guide • Hotel pickup",
+  "filter.noMatch": "No tours match these filters yet. Try a higher max price or another city.",
+
+  // Tour details
+  "tour.backToTours": "← Back to Tours",
+  "tour.notFound": "Tour not found",
+  "tour.lovedByGuests": "★ {rating} — Loved by our guests",
+  "tour.aboutThisTour": "ABOUT THIS TOUR",
+  "tour.included": "Included",
+  "tour.excluded": "Excluded",
+  "tour.whatsappToBook": "WhatsApp to Book",
+  "tour.guideLanguages": "🌍 Guide available in English, Spanish, French, Russian & Turkish",
+  "tour.photo": "Photo {n}",
+
+  // Booking form
+  "booking.title": "Book this tour",
+  "booking.yourName": "Your name",
+  "booking.whatsappNumber": "WhatsApp number",
+  "booking.date": "Date",
+  "booking.guests": "Guests",
+  "booking.send": "Send booking request",
+  "booking.error": "Could not send your booking. Please try again.",
+  "booking.success": "Thanks {name}! Your booking request for {title} on {date} for {guests} guests was received. Your booking code is {code} — keep it to follow your trip on the My Booking page. We will contact you on WhatsApp to confirm.",
+
+  // Review form + list
+  "review.title": "Leave a review",
+  "review.namePlaceholder": "Your name, as in your booking",
+  "review.yourRating": "Your rating",
+  "review.star": "{n} star",
+  "review.stars": "{n} stars",
+  "review.commentPlaceholder": "How was your day?",
+  "review.photoOptional": "Your photo (optional)",
+  "review.send": "Send review",
+  "review.onlyBooked": "Sorry, only customers who booked this tour can leave a review.",
+  "review.uploadError": "Could not upload your photo: {message}",
+  "review.sendError": "Could not send your review: {message}",
+  "review.success": "Thanks {name}! Your review was received and is waiting for approval.",
+  "review.listTitle": "Reviews",
+  "review.noneYet": "No reviews yet.",
+
+  // Blog page
+  "blog.eyebrow": "STORIES & TRAVEL TIPS",
+  "blog.title": "Our Blog",
+  "blog.subtitle": "Travel stories, tips and food from our days in Cairo, Giza, Alexandria and the Nile.",
+  "blog.noArticles": "No articles yet. Add your first article from the admin dashboard.",
+  "blog.searchPlaceholder": "Search stories…",
+  "blog.all": "All",
+  "blog.noMatch": "No articles match your search yet.",
+  "blog.featured": "Featured",
+  "blog.latestStory": "LATEST STORY",
+  "blog.readStory": "Read the story →",
+  "blog.backToBlog": "← Back to Blog",
+  "blog.readyTitle": "Ready to live this story?",
+  "blog.readyText": "Book the tour behind this article, with a local guide and WhatsApp confirmation.",
+  "blog.bookThisTour": "Book this tour →",
+  "blog.sidebarText": "Private day tours and Nile dinner cruises with a local guide.",
+  "blog.moreStories": "More stories",
+
+  // About page
+  "about.eyebrow": "ABOUT NILE LIFE TRIP",
+  "about.title": "Egypt, the way locals live it",
+  "about.intro": "Nile Life Trip started with a simple idea: one day in Egypt should feel like a story, not a checklist. We take you to the Pyramids of Giza, the streets of Old Cairo, the sea of Alexandria, and a dinner cruise on the Nile — with a local guide who loves this country as much as you will.",
+  "about.contactUs": "Contact Us",
+  "about.howItWorks": "HOW IT WORKS",
+  "about.fourSteps": "Your day, in four steps",
+  "about.step1.title": "Message us on WhatsApp",
+  "about.step1.text": "Tell us your date, group size and the day you dream of. We reply every day, 9:00 AM – 10:00 PM Cairo time.",
+  "about.step2.title": "Agree everything upfront",
+  "about.step2.text": "Clear price, private guide and hotel pickup in Cairo or Giza. You pay a deposit only to confirm, and the rest on the day.",
+  "about.step3.title": "Your guide meets you",
+  "about.step3.text": "A local guide who was born here meets you at your hotel — no crowded buses, no rushing, your day at your pace.",
+  "about.step4.title": "Live the perfect day",
+  "about.step4.text": "Pyramids, Old Cairo, Alexandria or a dinner cruise on the Nile, with WhatsApp support from the first message to the last stop.",
+  "about.photo.nile": "The Nile",
+  "about.photo.cairoDays": "Cairo days",
+
+  // Contact page + form
+  "contact.eyebrow": "CONTACT US",
+  "contact.title": "Let's plan your perfect day",
+  "contact.subtitle": "Have a question about a tour or a cruise? Message us on WhatsApp and we reply to confirm your day, step by step.",
+  "contact.whatsappTitle": "💬 WhatsApp — fastest way",
+  "contact.whatsappText": "Chat with us, tell us your date and group size, and we confirm your tour.",
+  "contact.whereTitle": "📍 Where we operate",
+  "contact.whereText": "Day tours in Cairo, Giza and Alexandria, plus Nile dinner cruises in Cairo. Pick-up from your hotel in Cairo or Giza.",
+  "contact.whenTitle": "⏰ When we reply",
+  "contact.whenText": "Every day, 9:00 AM – 10:00 PM (Cairo time). We usually reply within an hour on WhatsApp.",
+  "contact.browseTours": "Browse Tours →",
+  "contactForm.title": "Send us a message",
+  "contactForm.name": "Your name",
+  "contactForm.whatsapp": "WhatsApp number",
+  "contactForm.message": "Your message — date, group size, questions...",
+  "contactForm.send": "Send message",
+  "contactForm.replyNote": "We reply by WhatsApp and email.",
+  "contactForm.error": "Could not send your message. Please try WhatsApp instead.",
+  "contactForm.success": "Thanks {name}! Your message was received. We will reply soon.",
+  "contactForm.tour.giza": "Giza Pyramids Day Tour",
+  "contactForm.tour.cairo": "Cairo Old City Tour",
+  "contactForm.tour.alexandria": "Alexandria Day Tour",
+  "contactForm.tour.cruise": "Nile Dinner Cruise",
+  "contactForm.tour.other": "Something else",
+
+  // Gallery page
+  "galleryPage.title": "Egypt through our guests' eyes",
+  "galleryPage.subtitle": "Real moments from Giza, Cairo, Alexandria and the Nile. Tap a place to see its photos.",
+  "galleryPage.imageAlt": "Alexandria harbour",
+
+  // My Booking page
+  "myBooking.eyebrow": "MY BOOKING",
+  "myBooking.title": "Your trip, step by step",
+  "myBooking.subtitle": "Enter your booking code OR your WhatsApp number — one of them is enough — to see your trip details, deposit and what is left to pay.",
+  "myBooking.code": "Booking code",
+  "myBooking.or": "— OR —",
+  "myBooking.whatsapp": "WhatsApp number",
+  "myBooking.searching": "Searching…",
+  "myBooking.show": "Show my booking",
+  "myBooking.enterOne": "Enter your booking code or your WhatsApp number — one of them is enough.",
+  "myBooking.notFound": "We could not find a booking with this code or phone number. Check it and try again, or message us on WhatsApp.",
+  "myBooking.guests": "{count} guests",
+  "myBooking.codeLabel": "Code",
+  "myBooking.total": "Total",
+  "myBooking.depositPaid": "Deposit paid",
+  "myBooking.leftToPay": "Left to pay",
+  "myBooking.carComing": "🚗 Your car has left and is coming to meet you. Please be ready at your hotel pickup point.",
+  "myBooking.status.pending": "⏳ Waiting for confirmation",
+  "myBooking.status.confirmed": "✅ Confirmed",
+  "myBooking.status.car_on_way": "🚗 Your car is on the way",
+  "myBooking.status.completed": "🎉 Trip completed",
+  "myBooking.status.cancelled": "❌ Cancelled",
+
+  // 404
+  "notFound.title": "Page not found",
+  "notFound.text": "Sorry, this page does not exist.",
+  "notFound.backHome": "Back to home",
+};
+
+const es: Dictionary = {
+  // Header / navigation
+  "nav.home": "Inicio",
+  "nav.tours": "Excursiones",
+  "nav.gallery": "Galería",
+  "nav.blog": "Blog",
+  "nav.contact": "Contacto",
+  "nav.about": "Nosotros",
+  "nav.myBooking": "🎫 Mi reserva",
+  "nav.search": "Buscar",
+  "nav.menu": "Menú",
+  "nav.language": "Idioma",
+  "header.hours": "⏰ Todos los días, 9:00–22:00",
+
+  // Footer
+  "footer.tagline": "Descubre Egipto en un día perfecto: excursiones privadas de un día en El Cairo, Guiza y Alejandría, además de cruceros con cena por el Nilo.",
+  "footer.chatWhatsApp": "💬 Chatea por WhatsApp",
+  "footer.payment": "💳 Aceptamos Visa, Mastercard y efectivo a la llegada",
+  "footer.explore": "Explorar",
+  "footer.allTours": "Todas las excursiones",
+  "footer.aboutUs": "Sobre nosotros",
+  "footer.contactUs": "Contáctanos",
+  "footer.popularTours": "Excursiones populares",
+  "footer.popular.giza": "Guiza, Saqqara y Menfis",
+  "footer.popular.alexandria": "Excursión de un día a Alejandría",
+  "footer.popular.cruise": "Crucero con cena por el Nilo",
+  "footer.contact": "Contacto",
+  "footer.location": "📍 El Cairo, Guiza y Alejandría",
+  "footer.hours": "⏰ Todos los días, 9:00–22:00",
+  "footer.rights": "© 2026 Nile Life Trip — Descubre Egipto en un día perfecto. Todos los derechos reservados.",
+  "footer.nileSunset": "Atardecer en el Nilo",
+
+  // Shared
+  "common.browseTours": "Ver excursiones",
+  "common.chatWhatsApp": "Chatea por WhatsApp",
+  "common.details": "Detalles →",
+  "common.from": "Desde",
+  "common.perPerson": "/ persona",
+  "common.topRated": "Muy bien valorada",
+  "common.tagline": "Descubre Egipto en un día perfecto",
+  "common.close": "Cerrar",
+
+  // Hero
+  "hero.eyebrow": "El Cairo • Guiza • Alejandría • Cruceros por el Nilo",
+  "hero.lovedByGuests": "★ 5,0 — Nuestros huéspedes nos adoran",
+  "hero.guestRating": "Valoración de huéspedes",
+  "hero.dayToursCruises": "Excursiones y cruceros",
+  "hero.happyGuests": "Huéspedes felices",
+  "hero.guideLanguages": "Idiomas de guía",
+  "hero.slide": "Diapositiva {n}",
+  "hero.previousSlide": "Diapositiva anterior",
+  "hero.nextSlide": "Diapositiva siguiente",
+  "hero.fallback1.title": "Descubre Egipto en un día perfecto",
+  "hero.fallback1.subtitle": "Excursiones privadas de un día y cruceros con cena por el Nilo, con guía local y confirmación por WhatsApp.",
+  "hero.fallback2.title": "Excursión a las Pirámides de Guiza",
+  "hero.fallback2.subtitle": "Pirámides, Esfinge y Templo del Valle con un guía local.",
+  "hero.fallback3.title": "Crucero con cena por el Nilo",
+  "hero.fallback3.subtitle": "Cena y espectáculo en el Nilo por la noche.",
+  "hero.fallback4.title": "Excursión de un día a Alejandría",
+  "hero.fallback4.subtitle": "Ciudadela de Qaitbay y la Corniche junto al mar.",
+
+  // Choose your day
+  "choose.eyebrow": "ELIGE TU DÍA",
+  "choose.title": "Elige el día que nunca olvidarás",
+  "choose.subtitle": "Cuatro formas de ver Egipto en un día perfecto: toca una foto y empieza tu viaje.",
+  "choose.explore": "Explorar →",
+  "choose.giza.title": "Día en Guiza",
+  "choose.giza.text": "Pirámides, Esfinge y Templo del Valle",
+  "choose.cairo.title": "Día en El Cairo",
+  "choose.cairo.text": "El Cairo antiguo, la Ciudadela y Jan el-Jalili",
+  "choose.alexandria.title": "Día en Alejandría",
+  "choose.alexandria.text": "Ciudadela de Qaitbay y la Corniche junto al mar",
+  "choose.cruise.title": "Crucero por el Nilo",
+  "choose.cruise.text": "Cena y espectáculo en el Nilo por la noche",
+
+  // Popular tours
+  "popular.eyebrow": "EXCURSIONES POPULARES",
+  "popular.title": "A nuestros huéspedes les encantan estos días",
+  "popular.subtitle": "Excursiones privadas de un día y cruceros por el Nilo, con guía local y confirmación por WhatsApp.",
+  "popular.imageAlt": "Pirámides de Guiza",
+
+  // Gallery
+  "gallery.eyebrow": "GALERÍA",
+  "gallery.title": "Egipto a través de los ojos de nuestros huéspedes",
+  "gallery.subtitle": "Toca un lugar para ver todas sus fotos.",
+  "gallery.photosComingSoon": "Fotos próximamente",
+  "gallery.photoCount": "{count} fotos",
+  "gallery.photoCountOne": "1 foto",
+  "gallery.allPhotos": "Todas las fotos",
+  "gallery.placePhotos": "Fotos de {place}",
+  "gallery.backToAll": "← Volver a todos los lugares",
+  "gallery.noPhotos": "Aún no hay fotos de este lugar.",
+  "gallery.showMore": "Mostrar más fotos (quedan {count})",
+  "gallery.photoAlt": "Foto de la galería",
+
+  // Why us
+  "why.eyebrow": "¿POR QUÉ NILE LIFE TRIP?",
+  "why.title": "Viaja con gente que ama Egipto",
+  "why.guide.title": "Guía local, en tu idioma",
+  "why.guide.text": "Explora con un guía local en inglés, español, francés, ruso o turco.",
+  "why.whatsapp.title": "Confirmación por WhatsApp",
+  "why.whatsapp.text": "Confirmamos tu reserva por WhatsApp, paso a paso.",
+  "why.deposit.title": "Paga solo un depósito",
+  "why.deposit.text": "Pagas una parte como depósito y el resto el día de la excursión.",
+
+  // Booking steps
+  "steps.eyebrow": "CÓMO FUNCIONA LA RESERVA",
+  "steps.title": "Reserva en 3 pasos fáciles",
+  "steps.1.title": "Envía tu solicitud",
+  "steps.1.text": "Completa el formulario de reserva en la página de la excursión.",
+  "steps.2.title": "Confirmamos por WhatsApp",
+  "steps.2.text": "Te respondemos por WhatsApp y acordamos el día contigo.",
+  "steps.3.title": "Paga un depósito",
+  "steps.3.text": "Transfieres una parte como depósito y pagas el resto el día de la excursión.",
+
+  // Reviews (home)
+  "reviews.eyebrow": "LO QUE DICEN NUESTROS HUÉSPEDES",
+  "reviews.title": "Nuestros huéspedes nos adoran",
+  "reviews.fromRealGuests": "★ 5,0 — de huéspedes reales que reservaron",
+  "reviews.noneYet": "Aún no hay reseñas: sé el primero en compartir tu día.",
+  "reviews.imageAlt": "Crucero con cena por el Nilo",
+
+  // About section (home)
+  "aboutSection.eyebrow": "SOBRE NOSOTROS",
+  "aboutSection.title": "Te ayudamos a ver Egipto en un día perfecto",
+  "aboutSection.text": "Un día en Egipto debería sentirse como una historia, no como una lista. Te llevamos a las Pirámides de Guiza, las calles del Cairo antiguo, el mar de Alejandría y un crucero con cena por el Nilo, con un guía local que ama este país tanto como tú lo amarás.",
+  "aboutSection.point1": "✓ Guías locales que conocen cada historia",
+  "aboutSection.point2": "✓ Días privados, sin autobuses llenos",
+  "aboutSection.point3": "✓ Paga solo un depósito, el resto el mismo día",
+  "aboutSection.more": "Más sobre nosotros →",
+
+  // Blog section (home)
+  "blogSection.eyebrow": "DE NUESTRO BLOG",
+  "blogSection.title": "Historias de Egipto",
+  "blogSection.viewAll": "Ver todos los artículos →",
+
+  // FAQ
+  "faq.eyebrow": "¿PREGUNTAS?",
+  "faq.title": "Preguntas frecuentes",
+  "faq.1.q": "¿Cómo reservo una excursión?",
+  "faq.1.a": "Completa el formulario de reserva en la página de la excursión o escríbenos por WhatsApp. Confirmamos el día contigo y acordamos los detalles.",
+  "faq.2.q": "¿Cómo pago?",
+  "faq.2.a": "Transfieres una parte como depósito y pagas el resto el día de la excursión. No necesitas pago en línea.",
+  "faq.3.q": "¿La excursión es privada?",
+  "faq.3.a": "Sí, nuestras excursiones de un día son privadas: solo tú, tu grupo y tu guía local.",
+  "faq.4.q": "¿Qué incluye el precio?",
+  "faq.4.a": "Incluye guía local, transporte privado y entradas. No incluye gastos personales ni propinas.",
+  "faq.5.q": "¿Puedo cambiar la fecha de mi reserva?",
+  "faq.5.a": "Sí, escríbenos por WhatsApp y moveremos tu reserva a otro día si está disponible.",
+
+  // Contact section (home)
+  "contactSection.eyebrow": "CONTÁCTANOS",
+  "contactSection.title": "Planifiquemos tu día perfecto",
+  "contactSection.text": "¿Tienes una pregunta sobre una excursión o un crucero? Escríbenos por WhatsApp y te respondemos para confirmar tu día, paso a paso.",
+  "contactSection.hours": "⏰ Todos los días, 9:00–22:00",
+  "contactSection.location": "📍 El Cairo, Guiza y Alejandría",
+  "contactSection.contactPage": "Página de contacto →",
+
+  // Final CTA
+  "finalCta.title": "¿Listo para tu día perfecto?",
+  "finalCta.text": "Explora nuestras excursiones, elige tu día en Egipto y confirmamos todo por WhatsApp.",
+
+  // Search overlay
+  "search.placeholder": "Busca excursiones e historias…",
+  "search.close": "Cerrar búsqueda",
+  "search.tour": "Excursión",
+  "search.blog": "Blog",
+  "search.noResults": "Aún no hay resultados para «{query}».",
+  "search.typeMore": "Escribe al menos 2 letras: prueba «Guiza» o «Nilo».",
+
+  // Tours page
+  "tours.eyebrow": "NUESTRAS EXCURSIONES",
+  "tours.title": "¿Adónde vamos hoy?",
+  "tours.subtitle": "Excursiones de un día en El Cairo, Guiza y Alejandría, además de cruceros con cena por el Nilo: guía privado, recogida en el hotel y confirmación por WhatsApp.",
+  "tours.pickCity": "Elige una ciudad abajo o usa los filtros para encontrar tu día perfecto.",
+  "tours.loadError.title": "No se pudieron cargar las excursiones",
+  "tours.loadError.text": "Inténtalo de nuevo más tarde.",
+  "tours.imageAlt": "Crucero por el Nilo al atardecer",
+
+  // Tours filter
+  "filter.giza.text": "Pirámides y Esfinge",
+  "filter.cairo.text": "El Cairo antiguo y la Ciudadela",
+  "filter.alexandria.text": "Mar e historia",
+  "filter.cruise.text": "Cena en el Nilo",
+  "filter.fayoum.text": "Cascadas y naturaleza",
+  "filter.tourCount": "{count} excursiones",
+  "filter.tourCountOne": "1 excursión",
+  "filter.tapToClear": "Toca para quitar",
+  "filter.tapToFilter": "Toca para filtrar",
+  "filter.destination": "Destino",
+  "filter.allDestinations": "Todos los destinos",
+  "filter.duration": "Duración",
+  "filter.any": "Cualquiera",
+  "filter.halfDay": "Medio día",
+  "filter.fullDay": "Día completo",
+  "filter.maxPrice": "Precio máximo: ${price}",
+  "filter.showing": "Mostrando {shown} de {total} excursiones",
+  "filter.showingIn": "Mostrando {shown} de {total} excursiones en {city}",
+  "filter.privateGuidePickup": "Guía privado • Recogida en el hotel",
+  "filter.noMatch": "Ninguna excursión coincide con estos filtros todavía. Prueba con un precio máximo más alto u otra ciudad.",
+
+  // Tour details
+  "tour.backToTours": "← Volver a excursiones",
+  "tour.notFound": "Excursión no encontrada",
+  "tour.lovedByGuests": "★ {rating} — Nuestros huéspedes nos adoran",
+  "tour.aboutThisTour": "SOBRE ESTA EXCURSIÓN",
+  "tour.included": "Incluido",
+  "tour.excluded": "No incluido",
+  "tour.whatsappToBook": "Reservar por WhatsApp",
+  "tour.guideLanguages": "🌍 Guía disponible en inglés, español, francés, ruso y turco",
+  "tour.photo": "Foto {n}",
+
+  // Booking form
+  "booking.title": "Reserva esta excursión",
+  "booking.yourName": "Tu nombre",
+  "booking.whatsappNumber": "Número de WhatsApp",
+  "booking.date": "Fecha",
+  "booking.guests": "Huéspedes",
+  "booking.send": "Enviar solicitud de reserva",
+  "booking.error": "No se pudo enviar tu reserva. Inténtalo de nuevo.",
+  "booking.success": "¡Gracias, {name}! Recibimos tu solicitud de reserva para {title} el {date} para {guests} huéspedes. Tu código de reserva es {code}: guárdalo para seguir tu viaje en la página Mi reserva. Te contactaremos por WhatsApp para confirmar.",
+
+  // Review form + list
+  "review.title": "Deja una reseña",
+  "review.namePlaceholder": "Tu nombre, como en tu reserva",
+  "review.yourRating": "Tu valoración",
+  "review.star": "{n} estrella",
+  "review.stars": "{n} estrellas",
+  "review.commentPlaceholder": "¿Cómo fue tu día?",
+  "review.photoOptional": "Tu foto (opcional)",
+  "review.send": "Enviar reseña",
+  "review.onlyBooked": "Lo sentimos, solo los clientes que reservaron esta excursión pueden dejar una reseña.",
+  "review.uploadError": "No se pudo subir tu foto: {message}",
+  "review.sendError": "No se pudo enviar tu reseña: {message}",
+  "review.success": "¡Gracias, {name}! Recibimos tu reseña y está esperando aprobación.",
+  "review.listTitle": "Reseñas",
+  "review.noneYet": "Aún no hay reseñas.",
+
+  // Blog page
+  "blog.eyebrow": "HISTORIAS Y CONSEJOS DE VIAJE",
+  "blog.title": "Nuestro blog",
+  "blog.subtitle": "Historias de viaje, consejos y comida de nuestros días en El Cairo, Guiza, Alejandría y el Nilo.",
+  "blog.noArticles": "Aún no hay artículos.",
+  "blog.searchPlaceholder": "Busca historias…",
+  "blog.all": "Todos",
+  "blog.noMatch": "Ningún artículo coincide con tu búsqueda todavía.",
+  "blog.featured": "Destacado",
+  "blog.latestStory": "ÚLTIMA HISTORIA",
+  "blog.readStory": "Leer la historia →",
+  "blog.backToBlog": "← Volver al blog",
+  "blog.readyTitle": "¿Listo para vivir esta historia?",
+  "blog.readyText": "Reserva la excursión detrás de este artículo, con guía local y confirmación por WhatsApp.",
+  "blog.bookThisTour": "Reservar esta excursión →",
+  "blog.sidebarText": "Excursiones privadas de un día y cruceros con cena por el Nilo con un guía local.",
+  "blog.moreStories": "Más historias",
+
+  // About page
+  "about.eyebrow": "SOBRE NILE LIFE TRIP",
+  "about.title": "Egipto, como lo viven los locales",
+  "about.intro": "Nile Life Trip nació con una idea sencilla: un día en Egipto debería sentirse como una historia, no como una lista. Te llevamos a las Pirámides de Guiza, las calles del Cairo antiguo, el mar de Alejandría y un crucero con cena por el Nilo, con un guía local que ama este país tanto como tú lo amarás.",
+  "about.contactUs": "Contáctanos",
+  "about.howItWorks": "CÓMO FUNCIONA",
+  "about.fourSteps": "Tu día, en cuatro pasos",
+  "about.step1.title": "Escríbenos por WhatsApp",
+  "about.step1.text": "Cuéntanos tu fecha, el tamaño de tu grupo y el día que sueñas. Respondemos todos los días, de 9:00 a 22:00, hora de El Cairo.",
+  "about.step2.title": "Acordamos todo por adelantado",
+  "about.step2.text": "Precio claro, guía privado y recogida en tu hotel en El Cairo o Guiza. Pagas solo un depósito para confirmar y el resto el mismo día.",
+  "about.step3.title": "Tu guía te espera",
+  "about.step3.text": "Un guía local, nacido aquí, te espera en tu hotel: sin autobuses llenos, sin prisas, tu día a tu ritmo.",
+  "about.step4.title": "Vive el día perfecto",
+  "about.step4.text": "Pirámides, El Cairo antiguo, Alejandría o un crucero con cena por el Nilo, con apoyo por WhatsApp desde el primer mensaje hasta la última parada.",
+  "about.photo.nile": "El Nilo",
+  "about.photo.cairoDays": "Días en El Cairo",
+
+  // Contact page + form
+  "contact.eyebrow": "CONTÁCTANOS",
+  "contact.title": "Planifiquemos tu día perfecto",
+  "contact.subtitle": "¿Tienes una pregunta sobre una excursión o un crucero? Escríbenos por WhatsApp y te respondemos para confirmar tu día, paso a paso.",
+  "contact.whatsappTitle": "💬 WhatsApp: la forma más rápida",
+  "contact.whatsappText": "Chatea con nosotros, cuéntanos tu fecha y el tamaño de tu grupo, y confirmamos tu excursión.",
+  "contact.whereTitle": "📍 Dónde operamos",
+  "contact.whereText": "Excursiones de un día en El Cairo, Guiza y Alejandría, además de cruceros con cena por el Nilo en El Cairo. Recogida en tu hotel en El Cairo o Guiza.",
+  "contact.whenTitle": "⏰ Cuándo respondemos",
+  "contact.whenText": "Todos los días, de 9:00 a 22:00 (hora de El Cairo). Normalmente respondemos en menos de una hora por WhatsApp.",
+  "contact.browseTours": "Ver excursiones →",
+  "contactForm.title": "Envíanos un mensaje",
+  "contactForm.name": "Tu nombre",
+  "contactForm.whatsapp": "Número de WhatsApp",
+  "contactForm.message": "Tu mensaje: fecha, tamaño del grupo, preguntas...",
+  "contactForm.send": "Enviar mensaje",
+  "contactForm.replyNote": "Respondemos por WhatsApp y correo electrónico.",
+  "contactForm.error": "No se pudo enviar tu mensaje. Prueba por WhatsApp.",
+  "contactForm.success": "¡Gracias, {name}! Recibimos tu mensaje. Te responderemos pronto.",
+  "contactForm.tour.giza": "Excursión a las Pirámides de Guiza",
+  "contactForm.tour.cairo": "Excursión al Cairo antiguo",
+  "contactForm.tour.alexandria": "Excursión de un día a Alejandría",
+  "contactForm.tour.cruise": "Crucero con cena por el Nilo",
+  "contactForm.tour.other": "Otra cosa",
+
+  // Gallery page
+  "galleryPage.title": "Egipto a través de los ojos de nuestros huéspedes",
+  "galleryPage.subtitle": "Momentos reales de Guiza, El Cairo, Alejandría y el Nilo. Toca un lugar para ver sus fotos.",
+  "galleryPage.imageAlt": "Puerto de Alejandría",
+
+  // My Booking page
+  "myBooking.eyebrow": "MI RESERVA",
+  "myBooking.title": "Tu viaje, paso a paso",
+  "myBooking.subtitle": "Introduce tu código de reserva O tu número de WhatsApp (con uno basta) para ver los detalles de tu viaje, tu depósito y lo que queda por pagar.",
+  "myBooking.code": "Código de reserva",
+  "myBooking.or": "— O —",
+  "myBooking.whatsapp": "Número de WhatsApp",
+  "myBooking.searching": "Buscando…",
+  "myBooking.show": "Mostrar mi reserva",
+  "myBooking.enterOne": "Introduce tu código de reserva o tu número de WhatsApp: con uno basta.",
+  "myBooking.notFound": "No encontramos una reserva con este código o número de teléfono. Revísalo e inténtalo de nuevo, o escríbenos por WhatsApp.",
+  "myBooking.guests": "{count} huéspedes",
+  "myBooking.codeLabel": "Código",
+  "myBooking.total": "Total",
+  "myBooking.depositPaid": "Depósito pagado",
+  "myBooking.leftToPay": "Queda por pagar",
+  "myBooking.carComing": "🚗 Tu coche ya salió y viene a recogerte. Por favor, estate listo en el punto de recogida de tu hotel.",
+  "myBooking.status.pending": "⏳ Esperando confirmación",
+  "myBooking.status.confirmed": "✅ Confirmada",
+  "myBooking.status.car_on_way": "🚗 Tu coche está en camino",
+  "myBooking.status.completed": "🎉 Viaje completado",
+  "myBooking.status.cancelled": "❌ Cancelada",
+
+  // 404
+  "notFound.title": "Página no encontrada",
+  "notFound.text": "Lo sentimos, esta página no existe.",
+  "notFound.backHome": "Volver al inicio",
+};
+
+export const dictionaries: Record<Locale, Dictionary> = { en, es };
+
+// Translate a key, falling back to English, then to the key itself.
+// Supports {placeholder} interpolation.
+export function t(
+  locale: Locale,
+  key: string,
+  vars?: Record<string, string | number>
+): string {
+  let text = dictionaries[locale]?.[key] ?? en[key] ?? key;
+  if (vars) {
+    for (const [name, value] of Object.entries(vars)) {
+      text = text.replaceAll(`{${name}}`, String(value));
+    }
+  }
+  return text;
+}
+
+// Known hero slide titles/subtitles stored in Supabase (English) mapped to
+// their Spanish UI equivalents, so the Spanish home hero reads fully in
+// Spanish even before hero content is translated in the database.
+// Unknown slide text falls back to the stored English.
+const HERO_SLIDE_TEXT_ES: Record<string, string> = {
+  "See Egypt in One Perfect Day": es["hero.fallback1.title"],
+  "Private day tours and Nile dinner cruises, with a local guide and WhatsApp confirmation.":
+    es["hero.fallback1.subtitle"],
+  "Nile Dinner Cruise": es["hero.fallback3.title"],
+  "Dinner, music and Cairo lights reflecting on the Nile.":
+    "Cena, música y las luces de El Cairo reflejándose en el Nilo.",
+  "Alexandria Day Tour": es["hero.fallback4.title"],
+  "Qaitbay Citadel, the Corniche and the Mediterranean breeze.":
+    "Ciudadela de Qaitbay, la Corniche y la brisa del Mediterráneo.",
+  "Old Cairo on Foot": "El Cairo antiguo a pie",
+  "Khan el-Khalili, historic mosques and streets full of stories.":
+    "Jan el-Jalili, mezquitas históricas y calles llenas de historias.",
+  "Giza Pyramids Day Tour": es["hero.fallback2.title"],
+  "Pyramids, Sphinx and the Valley Temple with a local guide.":
+    es["hero.fallback2.subtitle"],
+};
+
+export function heroSlideText(locale: Locale, text: string | null): string | null {
+  if (!text || locale === "en") return text;
+  if (locale === "es") return HERO_SLIDE_TEXT_ES[text] ?? text;
+  return text;
+}
