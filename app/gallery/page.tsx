@@ -1,15 +1,25 @@
 import Image from "next/image";
 import { supabase } from "../lib/supabase";
 import Gallery from "../components/Gallery";
+import { localePath, t } from "../lib/i18n";
+import { getLocale } from "../lib/i18n-server";
 export const instant = false;
 
-export const metadata = {
-  alternates: { canonical: "/gallery" },
-  title: "Gallery | Nile Life Trip",
-  description: "Photos from our day tours in Giza, Cairo, Alexandria and Nile dinner cruises.",
-};
+export async function generateMetadata() {
+  const locale = await getLocale();
+  return {
+    alternates: {
+      canonical: localePath(locale, "/gallery"),
+      languages: { en: "/gallery", es: "/es/gallery", "x-default": "/gallery" },
+    },
+    title: t(locale, "meta.gallery.title"),
+    description: t(locale, "meta.gallery.description"),
+    openGraph: { title: t(locale, "meta.gallery.title"), description: t(locale, "meta.gallery.description") },
+  };
+}
 
 export default async function GalleryPage() {
+  const locale = await getLocale();
   const { data: photos } = await supabase
     .from("gallery_photos")
     .select("*")
@@ -17,12 +27,12 @@ export default async function GalleryPage() {
   return (
     <main className="bg-sand">
       <section className="relative overflow-hidden">
-        <Image src="/alexandria-harbour.jpg" alt="Alexandria harbour" fill className="object-cover" />
+        <Image src="/alexandria-harbour.jpg" alt={t(locale, "galleryPage.imageAlt")} fill className="object-cover" />
         <div className="absolute inset-0 bg-nile/70" />
         <div className="relative mx-auto max-w-[1440px] p-10 pt-32 text-center text-sand md:p-16 md:pt-36">
-          <p className="font-bold tracking-widest text-gold">GALLERY</p>
-          <h1 className="mt-2 text-5xl font-bold">Egypt through our guests&apos; eyes</h1>
-          <p className="mx-auto mt-3 max-w-xl text-sand/90">Real moments from Giza, Cairo, Alexandria and the Nile. Tap a place to see its photos.</p>
+          <p className="font-bold tracking-widest text-gold">{t(locale, "gallery.eyebrow")}</p>
+          <h1 className="mt-2 text-5xl font-bold">{t(locale, "galleryPage.title")}</h1>
+          <p className="mx-auto mt-3 max-w-xl text-sand/90">{t(locale, "galleryPage.subtitle")}</p>
         </div>
       </section>
       <div className="mx-auto max-w-[1440px] p-6 md:p-10">

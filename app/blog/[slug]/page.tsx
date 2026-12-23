@@ -5,14 +5,21 @@ import { connection } from "next/server";
 import { supabase } from "../../lib/supabase";
 import { getPostBySlug, type BlogPost } from "../../lib/blog";
 import RichText from "../../components/RichText";
+import { localePath, readTime, t } from "../../lib/i18n";
+import { localizeBlog } from "../../lib/content-es";
+import { getLocale } from "../../lib/i18n-server";
 export const instant = false;
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const locale = await getLocale();
   const { slug } = await params;
-  const post = await getPostBySlug(slug);
-  if (!post) return { title: "Blog | Nile Life Trip" };
+  const post = await getPostBySlug(slug, locale);
+  if (!post) return { title: t(locale, "meta.blog.title") };
   return {
-    alternates: { canonical: `/blog/${slug}` },
+    alternates: {
+      canonical: localePath(locale, `/blog/${slug}`),
+      languages: { en: `/blog/${slug}`, es: `/es/blog/${slug}`, "x-default": `/blog/${slug}` },
+    },
     title: post.seo_title ?? `${post.title} | Nile Life Trip Blog`,
     description: post.seo_description ?? post.excerpt,
     openGraph: {
@@ -24,15 +31,16 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 
 export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
+  const locale = await getLocale();
   await connection();
   const { slug } = await params;
-  const post: BlogPost | null = await getPostBySlug(slug);
+  const post: BlogPost | null = await getPostBySlug(slug, locale);
   if (!post) return notFound();
   const { data: related } = await supabase.from("blog_posts").select("slug,title,image,category").neq("slug", slug).limit(4);
   return (
     <main className="bg-sand pt-24">
       <div className="mx-auto grid w-full max-w-[1440px] gap-10 p-6 md:p-10 lg:grid-cols-[1fr_340px]"><article className="min-w-0 space-y-6">
-        <Link href="/blog" className="font-bold text-nile">← Back to Blog</Link>
+        <Link href={localePath(locale, "/blog")} className="font-bold text-nile">{t(locale, "blog.backToBlog")}</Link>
         {post.image && (
           <div className="relative h-96 overflow-hidden rounded-3xl shadow-lg">
             <Image src={post.image} alt={post.title} fill className="object-cover"  sizes="(max-width: 768px) 100vw, 50vw" />
@@ -40,34 +48,34 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         )}
         <span className="inline-block rounded-full bg-gold px-3 py-1 text-xs font-bold text-nile">{post.category}</span>
         <h1 className="text-4xl font-bold text-nile">{post.title}</h1>
-        <p className="font-bold text-gray-600">{post.read_time}</p>
+        <p className="font-bold text-gray-600">{readTime(locale, post.read_time)}</p>
         <p className="text-lg leading-relaxed text-gray-700">{post.excerpt}</p>
         {post.content && <div className="rounded-3xl border border-nile/10 bg-white p-6 shadow-sm md:p-8"><RichText text={post.content} className="text-lg leading-relaxed text-gray-700" /></div>}
-        <blockquote className="rounded-2xl border-l-4 border-gold bg-white/70 p-6 text-xl font-bold text-nile">See Egypt in One Perfect Day.</blockquote>
+        <blockquote className="rounded-2xl border-l-4 border-gold bg-white/70 p-6 text-xl font-bold text-nile">{t(locale, "common.tagline")}.</blockquote>
         {post.tour_slug && (
           <div className="rounded-3xl bg-nile p-8 text-center text-sand">
-            <h2 className="text-2xl font-bold">Ready to live this story?</h2>
-            <p className="mt-2 text-sand/80">Book the tour behind this article, with a local guide and WhatsApp confirmation.</p>
-            <Link href={`/tours/${post.tour_slug}`} className="mt-4 inline-block rounded-full bg-gold px-8 py-3 font-bold text-nile">Book this tour →</Link>
+            <h2 className="text-2xl font-bold">{t(locale, "blog.readyTitle")}</h2>
+            <p className="mt-2 text-sand/80">{t(locale, "blog.readyText")}</p>
+            <Link href={localePath(locale, `/tours/${post.tour_slug}`)} className="mt-4 inline-block rounded-full bg-gold px-8 py-3 font-bold text-nile">{t(locale, "blog.bookThisTour")}</Link>
           </div>
         )}
         </article>
         <aside className="space-y-6">
           <div className="sticky top-32 space-y-6">
             <div className="rounded-3xl bg-nile p-6 text-sand">
-              <h2 className="text-xl font-bold">See Egypt in One Perfect Day</h2>
-              <p className="mt-2 text-sand/80">Private day tours and Nile dinner cruises with a local guide.</p>
-              <Link href="/tours" className="mt-4 inline-block rounded-full bg-gold px-6 py-3 font-bold text-nile">Browse Tours</Link>
+              <h2 className="text-xl font-bold">{t(locale, "common.tagline")}</h2>
+              <p className="mt-2 text-sand/80">{t(locale, "blog.sidebarText")}</p>
+              <Link href={localePath(locale, "/tours")} className="mt-4 inline-block rounded-full bg-gold px-6 py-3 font-bold text-nile">{t(locale, "common.browseTours")}</Link>
             </div>
             <div className="rounded-3xl border border-nile/10 bg-white p-6 shadow-sm">
-              <h2 className="mb-4 font-bold text-nile">More stories</h2>
+              <h2 className="mb-4 font-bold text-nile">{t(locale, "blog.moreStories")}</h2>
               <ul className="space-y-4">
-                {(related ?? []).map((r) => (
-                  <li key={r.slug}><Link href={`/blog/${r.slug}`} className="group flex items-center gap-3">
+                {(related ?? []).map((r0) => { const r = localizeBlog(locale, r0); return (
+                  <li key={r.slug}><Link href={localePath(locale, `/blog/${r.slug}`)} className="group flex items-center gap-3">
                     {r.image && <span className="relative h-14 w-20 shrink-0 overflow-hidden rounded-xl"><Image src={r.image} alt={r.title} fill sizes="80px" className="object-cover" /></span>}
                     <span className="font-bold text-nile group-hover:text-gold">{r.title}</span>
                   </Link></li>
-                ))}
+                ); })}
               </ul>
             </div>
           </div>

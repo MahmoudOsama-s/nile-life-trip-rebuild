@@ -2,8 +2,11 @@
 
 import { useState } from "react";
 import { supabase } from "../lib/supabase";
+import { t } from "../lib/i18n";
+import { useLocale } from "../lib/i18n-client";
 
 export default function ContactForm() {
+  const locale = useLocale();
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [tour, setTour] = useState("Giza Pyramids Day Tour");
@@ -21,30 +24,30 @@ export default function ContactForm() {
       body: JSON.stringify({ subject: `New contact message: ${tour}`, Name: name, WhatsApp: phone, Tour: tour, Message: message }),
     }).catch(() => null);
     if (!res || !res.ok) {
-      setErrorMsg("Could not send your message. Please try WhatsApp instead.");
+      setErrorMsg(t(locale, "contactForm.error"));
       return;
     }
     setSent(true);
   }
 
-  if (sent) return <p className="font-bold text-nile">Thanks {name}! Your message was received. We will reply soon.</p>;
+  if (sent) return <p className="font-bold text-nile">{t(locale, "contactForm.success", { name })}</p>;
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
-      <h2 className="text-xl font-bold text-nile">Send us a message</h2>
-      <input placeholder="Your name" required value={name} onChange={(e) => setName(e.target.value)} className="w-full rounded-full border px-4 py-3" />
-      <input placeholder="WhatsApp number" required value={phone} onChange={(e) => setPhone(e.target.value)} className="w-full rounded-full border px-4 py-3" />
+      <h2 className="text-xl font-bold text-nile">{t(locale, "contactForm.title")}</h2>
+      <input placeholder={t(locale, "contactForm.name")} required value={name} onChange={(e) => setName(e.target.value)} className="w-full rounded-full border px-4 py-3" />
+      <input placeholder={t(locale, "contactForm.whatsapp")} required value={phone} onChange={(e) => setPhone(e.target.value)} className="w-full rounded-full border px-4 py-3" />
       <select value={tour} onChange={(e) => setTour(e.target.value)} className="w-full rounded-full border px-4 py-3">
-        <option>Giza Pyramids Day Tour</option>
-        <option>Cairo Old City Tour</option>
-        <option>Alexandria Day Tour</option>
-        <option>Nile Dinner Cruise</option>
-        <option>Something else</option>
+        <option value="Giza Pyramids Day Tour">{t(locale, "contactForm.tour.giza")}</option>
+        <option value="Cairo Old City Tour">{t(locale, "contactForm.tour.cairo")}</option>
+        <option value="Alexandria Day Tour">{t(locale, "contactForm.tour.alexandria")}</option>
+        <option value="Nile Dinner Cruise">{t(locale, "contactForm.tour.cruise")}</option>
+        <option value="Something else">{t(locale, "contactForm.tour.other")}</option>
       </select>
-      <textarea placeholder="Your message — date, group size, questions..." rows={4} required value={message} onChange={(e) => setMessage(e.target.value)} className="w-full rounded-3xl border px-4 py-3" />
+      <textarea placeholder={t(locale, "contactForm.message")} rows={4} required value={message} onChange={(e) => setMessage(e.target.value)} className="w-full rounded-3xl border px-4 py-3" />
       {errorMsg && <p className="text-red-600">{errorMsg}</p>}
-      <button type="submit" className="block w-full rounded-full bg-nile px-6 py-3 text-center font-bold text-sand">Send message</button>
-      <p className="text-center text-sm text-gray-500">We reply by WhatsApp and email.</p>
+      <button type="submit" className="block w-full rounded-full bg-nile px-6 py-3 text-center font-bold text-sand">{t(locale, "contactForm.send")}</button>
+      <p className="text-center text-sm text-gray-500">{t(locale, "contactForm.replyNote")}</p>
     </form>
   );
 }
