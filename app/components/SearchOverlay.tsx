@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { supabase } from "../lib/supabase";
 import { localePath, placeName, t } from "../lib/i18n";
-import { toursEs, blogsEs, toursFr, blogsFr, toursRu, blogsRu } from "../lib/content-es";
+import { toursEs, blogsEs, toursFr, blogsFr, toursRu, blogsRu, toursTr, blogsTr } from "../lib/content-es";
 import { useLocale } from "../lib/i18n-client";
 
 type Result = { label: string; href: string; kind: string };
@@ -22,15 +22,15 @@ export default function SearchOverlay({ open, onClose }: { open: boolean; onClos
         supabase.from("tours").select("slug,title,city").or(`title.ilike.${q},city.ilike.${q}`).limit(5),
         supabase.from("blog_posts").select("slug,title,category").eq("published", true).ilike("title", q).limit(5),
       ]);
-      const needle = query.trim().toLowerCase();
-      const localTours = locale === "es" ? toursEs : locale === "fr" ? toursFr : locale === "ru" ? toursRu : null;
-      const localBlogs = locale === "es" ? blogsEs : locale === "fr" ? blogsFr : locale === "ru" ? blogsRu : null;
+      const needle = query.trim().toLocaleLowerCase(locale === "tr" ? "tr-TR" : undefined);
+      const localTours = locale === "es" ? toursEs : locale === "fr" ? toursFr : locale === "ru" ? toursRu : locale === "tr" ? toursTr : null;
+      const localBlogs = locale === "es" ? blogsEs : locale === "fr" ? blogsFr : locale === "ru" ? blogsRu : locale === "tr" ? blogsTr : null;
       const esTours = localTours
-        ? Object.entries(localTours).filter(([, v]) => v.title.toLowerCase().includes(needle)).slice(0, 5)
+        ? Object.entries(localTours).filter(([, v]) => v.title.toLocaleLowerCase(locale === "tr" ? "tr-TR" : undefined).includes(needle)).slice(0, 5)
             .map(([slug, v]) => ({ label: v.title, href: `/tours/${slug}`, kind: "tour" }))
         : [];
       const esPosts = localBlogs
-        ? Object.entries(localBlogs).filter(([, v]) => v.title.toLowerCase().includes(needle)).slice(0, 5)
+        ? Object.entries(localBlogs).filter(([, v]) => v.title.toLocaleLowerCase(locale === "tr" ? "tr-TR" : undefined).includes(needle)).slice(0, 5)
             .map(([slug, v]) => ({ label: v.title, href: `/blog/${slug}`, kind: "blog" }))
         : [];
       const seen = new Set([...esTours, ...esPosts].map((r) => r.href));

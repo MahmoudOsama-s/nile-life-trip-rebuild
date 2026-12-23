@@ -10,7 +10,7 @@ export async function generateMetadata() {
   return {
     alternates: {
       canonical: localePath(locale, "/gallery"),
-      languages: { en: "/gallery", es: "/es/gallery", fr: "/fr/gallery", ru: "/ru/gallery", "x-default": "/gallery" },
+      languages: { en: "/gallery", es: "/es/gallery", fr: "/fr/gallery", ru: "/ru/gallery", tr: "/tr/gallery", "x-default": "/gallery" },
     },
     title: t(locale, "meta.gallery.title"),
     description: t(locale, "meta.gallery.description"),

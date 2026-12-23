@@ -121,8 +121,37 @@ const PLACE_LINKS_RU: [RegExp, string][] = [
   [/(?<![\p{L}])(Эль-Фишави|эль-Фишави)(?![\p{L}])/iu, "/blog/el-fishawy-cafe-khan-el-khalili-guide"],
   [/(?<![\p{L}])(центр\p{L}* Каира)(?![\p{L}])/iu, "/blog/downtown-cairo-walking-guide"],
 ];
+const PLACE_LINKS_TR: [RegExp, string][] = [
+  [/(?<![\p{L}])(Basamaklı Piramit|basamaklı piramit)(?![\p{L}])/iu, "/blog/step-pyramid-djoser-saqqara-guide"],
+  [/(?<![\p{L}])(Giza piramitleri|Giza Piramitleri|piramitler|piramitleri|piramitlere|piramitlerde)(?![\p{L}])/iu, "/blog/ultimate-guide-to-visiting-the-pyramids-of-giza-tips-amp-highlights"],
+  [/(?<![\p{L}])(Sakkara)(?![\p{L}])/iu, "/blog/discover-saqqara-home-of-the-step-pyramid-of-djoser-amp-ancient-tombs"],
+  [/(?<![\p{L}])(Memphis)(?![\p{L}])/iu, "/blog/exploring-memphis-egypt-the-ancient-capital-amp-colossus-of-ramesses-ii"],
+  [/(?<![\p{L}])(Dahşur)(?![\p{L}])/iu, "/blog/dahshur-pyramids-guide-the-bent-pyramid-and-red-pyramid-experience"],
+  [/(?<![\p{L}])(Büyük Mısır Müzesi|GEM)(?![\p{L}])/iu, "/blog/grand-egyptian-museum-gem-visitor-guide-to-cairo-39-s-modern-landmark"],
+  [/(?<![\p{L}])(Ulusal Mısır Medeniyeti Müzesi|NMEC)(?![\p{L}])/iu, "/blog/national-museum-of-egyptian-civilization-nmec-royal-mummies-guide"],
+  [/(?<![\p{L}])(Han el-Halili)(?![\p{L}])/iu, "/blog/khan-el-khalili-bazaar-shopping-coffeehouses-amp-islamic-cairo-guide"],
+  [/(?<![\p{L}])(Kıpti Kahire|Eski Kahire)(?![\p{L}])/iu, "/blog/coptic-cairo-amp-old-egypt-complete-guide-to-the-religious-complex"],
+  [/(?<![\p{L}])(akşam yemekli Nil turu|akşam yemekli tekne turu)(?![\p{L}])/iu, "/blog/nile-river-dinner-cruise-in-cairo-dining-shows-booking-guide"],
+  [/(?<![\p{L}])(Kahire Kulesi)(?![\p{L}])/iu, "/blog/cairo-tower-borg-el-qahira-panoramic-views-amp-dining-in-zamalek"],
+  [/(?<![\p{L}])(Mısır Müzesi)(?![\p{L}])/iu, "/blog/egyptian-museum-in-tahrir-square-ancient-masterpieces-guide"],
+  [/(?<![\p{L}])(Muhammed Ali Camii|Kaymak Taşı Camii)(?![\p{L}])/iu, "/blog/mohamed-ali-mosque-the-alabaster-gem-of-cairo-citadel"],
+  [/(?<![\p{L}])(Selahaddin Kalesi|Kahire Kalesi)(?![\p{L}])/iu, "/blog/citadel-of-saladin-cairo-citadel-complete-visiting-guide"],
+  [/(?<![\p{L}])(Kayıtbay Kalesi|Kayıtbay)(?![\p{L}])/iu, "/blog/citadel-of-qaitbay-alexandria-fortress-guide-visiting-tips"],
+  [/(?<![\p{L}])(İskenderiye Kütüphanesi|iskenderiye kütüphanesi)(?![\p{L}])/iu, "/blog/bibliotheca-alexandrina-modern-library-cultural-center-guide"],
+  [/(?<![\p{L}])(Montaza Sarayı|Montaza)(?![\p{L}])/iu, "/blog/montaza-palace-and-gardens-alexandria-39-s-royal-seaside-retreat"],
+  [/(?<![\p{L}])(Kom eş-Şukafa|katakomplar|katakompları)(?![\p{L}])/iu, "/blog/catacombs-of-kom-el-shoqafa-underground-roman-wonder-in-alexandria"],
+  [/(?<![\p{L}])(Pompey Sütunu)(?![\p{L}])/iu, "/blog/pompey-s-pillar-alexandria-ancient-roman-monolith-serapeum-ruins"],
+  [/(?<![\p{L}])(Wekalet el-Ghouri|tanoura|Tanoura)(?![\p{L}])/iu, "/blog/spinning-through-time-the-wekalet-el-ghouri-tanoura-show"],
+  [/(?<![\p{L}])(Büyük Sfenks|Sfenks)(?![\p{L}])/iu, "/blog/sphinx-of-giza-guide"],
+  [/(?<![\p{L}])(Vadi el-Rayan|Wadi El Rayan)(?![\p{L}])/iu, "/blog/wadi-el-rayan-waterfalls-fayoum-guide"],
+  [/(?<![\p{L}])(Tunus köyü)(?![\p{L}])/iu, "/blog/tunis-village-fayoum-pottery-guide"],
+  [/(?<![\p{L}])(Karun Gölü)(?![\p{L}])/iu, "/blog/lake-qarun-fayoum-guide"],
+  [/(?<![\p{L}])(feluka)(?![\p{L}])/iu, "/blog/nile-felucca-ride-cairo-guide"],
+  [/(?<![\p{L}])(El-Fişavi|El Fishawy)(?![\p{L}])/iu, "/blog/el-fishawy-cafe-khan-el-khalili-guide"],
+  [/(?<![\p{L}])(Kahire şehir merkezi|şehir merkezi)(?![\p{L}])/iu, "/blog/downtown-cairo-walking-guide"],
+];
 function autoLink(text: string, keyBase: string, locale: Locale) {
-  for (const [re, href] of locale === "es" ? PLACE_LINKS_ES : locale === "fr" ? PLACE_LINKS_FR : locale === "ru" ? PLACE_LINKS_RU : PLACE_LINKS) {
+  for (const [re, href] of locale === "es" ? PLACE_LINKS_ES : locale === "fr" ? PLACE_LINKS_FR : locale === "ru" ? PLACE_LINKS_RU : locale === "tr" ? PLACE_LINKS_TR : PLACE_LINKS) {
     const m = text.match(re);
     if (m && m.index !== undefined) {
       return [<span key={keyBase+"a"}>{text.slice(0, m.index)}</span>, <Link key={keyBase+"b"} href={localePath(locale, href)} className="font-bold text-gold underline">{m[0]}</Link>, <span key={keyBase+"c"}>{text.slice(m.index + m[0].length)}</span>];
@@ -134,7 +163,7 @@ function autoLink(text: string, keyBase: string, locale: Locale) {
 export default function RichText({ text, className = "" }: { text: string | null; className?: string }) {
   const locale = useLocale();
   if (!text) return null;
-  const cleaned = text.replace(/([^*\n])\s*-\s+(?=[A-ZÁÉÍÓÚÑÀ-ŸА-ЯЁ])/g, "$1\n- ").replace(/\*\*\s*-\s+/g, "**\n- ");
+  const cleaned = text.replace(/([^*\n])\s*-\s+(?=[A-ZÁÉÍÓÚÑÀ-ŸА-ЯЁİŞĞÜÖÇ])/g, "$1\n- ").replace(/\*\*\s*-\s+/g, "**\n- ");
   const lines = cleaned.split("\n");
   return (
     <div className={className}>

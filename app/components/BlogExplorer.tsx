@@ -14,8 +14,8 @@ export default function BlogExplorer({ posts }: { posts: BlogPost[] }) {
   const categories = ["All", ...Array.from(new Set(posts.map((p) => p.category)))];
   const filtered = useMemo(() => posts.filter((p) =>
     (category === "All" || p.category === category) &&
-    (p.title + " " + p.excerpt).toLowerCase().includes(query.toLowerCase())
-  ), [posts, query, category]);
+    (p.title + " " + p.excerpt).toLocaleLowerCase(locale === "tr" ? "tr-TR" : undefined).includes(query.toLocaleLowerCase(locale === "tr" ? "tr-TR" : undefined))
+  ), [posts, query, category, locale]);
   const featured = filtered[0];
   const rest = filtered.slice(1);
 

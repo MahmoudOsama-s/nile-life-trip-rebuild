@@ -107,7 +107,7 @@ export default function ToursFilter({ tours, initialTab = "All" }: { tours: Tour
                 {tour.rating !== null && tour.rating >= 4 && <span className="absolute right-3 top-3 max-w-[calc(100%-1.5rem)] truncate whitespace-nowrap rounded-full bg-gold px-2.5 py-1 text-[11px] font-bold text-nile sm:px-3 sm:text-xs">★ {tour.rating} • {t(locale, "common.topRated")}</span>}
               </div>
               <div className="min-w-0 space-y-2 p-5">
-                <p className="text-xs break-words text-sm font-bold tracking-wide text-gold sm:text-base sm:tracking-widest">{placeName(locale, tour.city).toUpperCase()}</p>
+                <p className="text-xs break-words text-sm font-bold tracking-wide text-gold sm:text-base sm:tracking-widest">{placeName(locale, tour.city).toLocaleUpperCase(locale === "tr" ? "tr-TR" : undefined)}</p>
                 <h2 className="break-words text-xl font-bold text-nile sm:text-2xl">{tour.title}</h2>
                 {tour.description && <p className="line-clamp-2 break-words text-gray-600 [overflow-wrap:anywhere]">{tour.description.replace(/\*\*|\*|\[([^\]]+)\]\([^)]+\)/g, "$1")}</p>}
                 <p className="text-sm text-gray-600">⏱ {tour.duration}h • {t(locale, "filter.privateGuidePickup")}</p>

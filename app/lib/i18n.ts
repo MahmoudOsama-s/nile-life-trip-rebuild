@@ -2,12 +2,12 @@
 //
 // How it works:
 // - English is the default locale and keeps unprefixed URLs (/, /tours, ...).
-// - Every other locale is prefixed (/es, /fr/tours, /ru, ...). proxy.ts rewrites
+// - Every other locale is prefixed (/es, /fr/tours, /ru, /tr, ...). proxy.ts rewrites
 //   the prefixed URL to the unprefixed route and sets the `x-locale` request
 //   header, so server components read the locale via getLocale()
 //   (app/lib/i18n-server.ts) and client components derive it from the URL
 //   prefix via useLocale() (app/lib/i18n-client.ts).
-// - Adding a language later (tr/de): add the code to LOCALES,
+// - Adding a language later (de): add the code to LOCALES,
 //   LOCALE_NAMES and PREFIXED_LOCALES below, add a dictionary with the same
 //   keys, and add the code to the matcher list in proxy.ts. Nothing else.
 //
@@ -15,19 +15,20 @@
 // English until the content-translation phase. Only static UI strings live
 // in these dictionaries.
 
-export const LOCALES = ["en", "es", "fr", "ru"] as const;
+export const LOCALES = ["en", "es", "fr", "ru", "tr"] as const;
 export type Locale = (typeof LOCALES)[number];
 
 export const DEFAULT_LOCALE: Locale = "en";
 
 // Locales that appear as a URL prefix. English never does.
-export const PREFIXED_LOCALES: Locale[] = ["es", "fr", "ru"];
+export const PREFIXED_LOCALES: Locale[] = ["es", "fr", "ru", "tr"];
 
 export const LOCALE_NAMES: Record<Locale, string> = {
   en: "English",
   es: "Español",
   fr: "Français",
   ru: "Русский",
+  tr: "Türkçe",
 };
 
 export function isLocale(value: string | null | undefined): value is Locale {
@@ -62,12 +63,12 @@ export function localePath(locale: Locale, path: string): string {
 // City/place names as shown in UI chrome (filter cards, badges, headings).
 // Unknown names (e.g. from the database) fall back to the original.
 const PLACE_NAMES: Record<string, Partial<Record<Locale, string>>> = {
-  Cairo: { es: "El Cairo", fr: "Le Caire", ru: "Каир" },
-  Alexandria: { es: "Alejandría", fr: "Alexandrie", ru: "Александрия" },
-  "Nile Cruise": { es: "Crucero por el Nilo", fr: "Croisière sur le Nil", ru: "Круиз по Нилу" },
-  Giza: { es: "Guiza", fr: "Guizeh", ru: "Гиза" },
-  Fayoum: { es: "Fayún", fr: "Fayoum", ru: "Файюм" },
-  "Dinner Cruise": { es: "Crucero con cena", fr: "Croisière-dîner", ru: "Ужин-круиз" },
+  Cairo: { es: "El Cairo", fr: "Le Caire", ru: "Каир", tr: "Kahire" },
+  Alexandria: { es: "Alejandría", fr: "Alexandrie", ru: "Александрия", tr: "İskenderiye" },
+  "Nile Cruise": { es: "Crucero por el Nilo", fr: "Croisière sur le Nil", ru: "Круиз по Нилу", tr: "Nil turu" },
+  Giza: { es: "Guiza", fr: "Guizeh", ru: "Гиза", tr: "Giza" },
+  Fayoum: { es: "Fayún", fr: "Fayoum", ru: "Файюм", tr: "Fayyum" },
+  "Dinner Cruise": { es: "Crucero con cena", fr: "Croisière-dîner", ru: "Ужин-круиз", tr: "Akşam yemekli Nil turu" },
 };
 
 export function placeName(locale: Locale, name: string): string {
@@ -84,7 +85,9 @@ export function whatsappGeneralUrl(locale: Locale): string {
         ? "Bonjour Nile Life Trip, je vous ai trouvé sur votre site web (nilelifetrip.com). J’ai besoin d’aide pour planifier mon voyage."
         : locale === "ru"
           ? "Здравствуйте, Nile Life Trip! Я нашёл вас на вашем сайте (nilelifetrip.com). Мне нужна помощь в планировании поездки."
-          : "Hello Nile Life Trip, I found you on your website (nilelifetrip.com). I need help planning my trip.";
+          : locale === "tr"
+            ? "Merhaba Nile Life Trip, sizi web sitenizden buldum (nilelifetrip.com). Seyahatimi planlamak için yardıma ihtiyacım var."
+            : "Hello Nile Life Trip, I found you on your website (nilelifetrip.com). I need help planning my trip.";
   return `https://wa.me/201226036805?text=${encodeURIComponent(text)}`;
 }
 
@@ -96,7 +99,9 @@ export function whatsappTourUrl(locale: Locale, title: string, price: number): s
         ? `Bonjour Nile Life Trip, je souhaite réserver : ${title} - ${price} $ (depuis votre site web nilelifetrip.com)`
         : locale === "ru"
           ? `Здравствуйте, Nile Life Trip! Хочу забронировать: ${title} - $${price} (с вашего сайта nilelifetrip.com)`
-          : `Hello Nile Life Trip, I want to book: ${title} - $${price} (from your website nilelifetrip.com)`;
+          : locale === "tr"
+            ? `Merhaba Nile Life Trip, rezervasyon yapmak istiyorum: ${title} - $${price} (web siteniz nilelifetrip.com üzerinden)`
+            : `Hello Nile Life Trip, I want to book: ${title} - $${price} (from your website nilelifetrip.com)`;
   return `https://wa.me/201226036805?text=${encodeURIComponent(text)}`;
 }
 
@@ -1498,7 +1503,356 @@ const ru: Dictionary = {
   "common.readTime": "{n} мин чтения",
 };
 
-export const dictionaries: Record<Locale, Dictionary> = { en, es, fr, ru };
+const tr: Dictionary = {
+  // Header / navigation
+  "nav.home": "Ana sayfa",
+  "nav.tours": "Turlar",
+  "nav.gallery": "Galeri",
+  "nav.blog": "Blog",
+  "nav.contact": "İletişim",
+  "nav.about": "Hakkımızda",
+  "nav.myBooking": "🎫 Rezervasyonum",
+  "nav.search": "Ara",
+  "nav.menu": "Menü",
+  "nav.language": "Dil",
+  "header.hours": "⏰ Her gün 09.00 – 22.00",
+
+  // Footer
+  "footer.tagline": "Mısır'ı tek mükemmel günde görün — Kahire, Giza ve İskenderiye'de özel günübirlik turlar ve akşam yemekli Nil turları.",
+  "footer.chatWhatsApp": "💬 WhatsApp'tan yazın",
+  "footer.payment": "💳 Visa, Mastercard ve varışta nakit kabul ediyoruz",
+  "footer.explore": "Keşfedin",
+  "footer.allTours": "Tüm Turlar",
+  "footer.aboutUs": "Hakkımızda",
+  "footer.contactUs": "İletişim",
+  "footer.popularTours": "Popüler Turlar",
+  "footer.popular.giza": "Giza, Sakkara ve Memfis",
+  "footer.popular.alexandria": "İskenderiye Günübirlik Turu",
+  "footer.popular.cruise": "Akşam Yemekli Nil Turu",
+  "footer.contact": "İletişim",
+  "footer.location": "📍 Kahire, Giza ve İskenderiye",
+  "footer.hours": "⏰ Her gün, 09.00 – 22.00",
+  "footer.rights": "© 2026 Nile Life Trip — Mısır'ı Tek Mükemmel Günde Görün. Tüm hakları saklıdır.",
+  "footer.nileSunset": "Nil'de gün batımı",
+
+  // Shared
+  "common.browseTours": "Turları Keşfedin",
+  "common.chatWhatsApp": "WhatsApp'tan yazın",
+  "common.details": "Detaylar →",
+  "common.from": "Fiyat",
+  "common.perPerson": "/ kişi",
+  "common.topRated": "Çok beğenildi",
+  "common.tagline": "Mısır'ı Tek Mükemmel Günde Görün",
+  "common.close": "Kapat",
+
+  // Hero
+  "hero.eyebrow": "Kahire • Giza • İskenderiye • Nil Turları",
+  "hero.lovedByGuests": "★ 5,0 — Misafirlerimiz çok sevdi",
+  "hero.guestRating": "Misafir puanı",
+  "hero.dayToursCruises": "Günübirlik turlar ve Nil turları",
+  "hero.happyGuests": "Mutlu misafir",
+  "hero.guideLanguages": "Rehber dilleri",
+  "hero.slide": "{n}. slayt",
+  "hero.previousSlide": "Önceki slayt",
+  "hero.nextSlide": "Sonraki slayt",
+  "hero.fallback1.title": "Mısır'ı Tek Mükemmel Günde Görün",
+  "hero.fallback1.subtitle": "Yerel rehber ve WhatsApp onayıyla özel günübirlik turlar ve akşam yemekli Nil turları.",
+  "hero.fallback2.title": "Giza Piramitleri Günübirlik Turu",
+  "hero.fallback2.subtitle": "Yerel rehber eşliğinde Piramitler, Sfenks ve Vadi Tapınağı.",
+  "hero.fallback3.title": "Akşam Yemekli Nil Turu",
+  "hero.fallback3.subtitle": "Gece Nil'de akşam yemeği ve gösteri.",
+  "hero.fallback4.title": "İskenderiye Günübirlik Turu",
+  "hero.fallback4.subtitle": "Kayıtbay Kalesi ve deniz kıyısındaki Corniche.",
+
+  // Choose your day
+  "choose.eyebrow": "GÜNÜNÜZÜ SEÇİN",
+  "choose.title": "Unutamayacağınız günü seçin",
+  "choose.subtitle": "Mısır'ı tek mükemmel günde görmenin dört yolu — bir fotoğrafa dokunun ve yolculuğunuza başlayın.",
+  "choose.explore": "Keşfedin →",
+  "choose.giza.title": "Giza Günü",
+  "choose.giza.text": "Piramitler, Sfenks ve Vadi Tapınağı",
+  "choose.cairo.title": "Kahire Günü",
+  "choose.cairo.text": "Eski Kahire, Kale ve Han el-Halili",
+  "choose.alexandria.title": "İskenderiye Günü",
+  "choose.alexandria.text": "Kayıtbay Kalesi ve deniz kıyısındaki Corniche",
+  "choose.cruise.title": "Nil Turu",
+  "choose.cruise.text": "Gece Nil'de akşam yemeği ve gösteri",
+
+  // Popular tours
+  "popular.eyebrow": "POPÜLER TURLAR",
+  "popular.title": "Misafirlerimizin sevdiği günler",
+  "popular.subtitle": "Yerel rehber ve WhatsApp onayıyla özel günübirlik turlar ve Nil turları.",
+  "popular.imageAlt": "Giza Piramitleri",
+
+  // Gallery
+  "gallery.eyebrow": "GALERİ",
+  "gallery.title": "Mısır'ı misafirlerimizin gözünden görün",
+  "gallery.subtitle": "Tüm fotoğraflarını görmek için bir yere dokunun.",
+  "gallery.photosComingSoon": "Fotoğraflar yakında geliyor",
+  "gallery.photoCount": "{count} fotoğraf",
+  "gallery.photoCountOne": "1 fotoğraf",
+  "gallery.allPhotos": "Tüm fotoğraflar",
+  "gallery.placePhotos": "{place} fotoğrafları",
+  "gallery.backToAll": "← Tüm yerlere dön",
+  "gallery.noPhotos": "Bu yer için henüz fotoğraf yok.",
+  "gallery.showMore": "Daha fazla fotoğraf göster ({count} kaldı)",
+  "gallery.photoAlt": "Galeri fotoğrafı",
+
+  // Why us
+  "why.eyebrow": "NEDEN NILE LIFE TRIP?",
+  "why.title": "Mısır'ı seven insanlarla seyahat edin",
+  "why.guide.title": "Yerel rehber, sizin dilinizde",
+  "why.guide.text": "İngilizce, İspanyolca, Fransızca, Rusça veya Türkçe konuşan yerel bir rehberle keşfedin.",
+  "why.whatsapp.title": "WhatsApp ile onay",
+  "why.whatsapp.text": "Rezervasyonunuzu WhatsApp üzerinden adım adım onaylıyoruz.",
+  "why.deposit.title": "Sadece kapora ödeyin",
+  "why.deposit.text": "Tutarın bir kısmını kapora olarak ödersiniz, kalanını tur günü ödersiniz.",
+
+  // Booking steps
+  "steps.eyebrow": "REZERVASYON NASIL YAPILIR?",
+  "steps.title": "3 kolay adımda rezervasyon yapın",
+  "steps.1.title": "Talebinizi gönderin",
+  "steps.1.text": "Tur sayfasındaki rezervasyon formunu doldurun.",
+  "steps.2.title": "WhatsApp'tan onaylıyoruz",
+  "steps.2.text": "WhatsApp'tan yanıt verip günü sizinle birlikte kararlaştırıyoruz.",
+  "steps.3.title": "Kapora ödeyin",
+  "steps.3.text": "Tutarın bir kısmını kapora olarak gönderirsiniz, kalanını tur günü ödersiniz.",
+
+  // Reviews (home)
+  "reviews.eyebrow": "MİSAFİRLERİMİZ NE DİYOR?",
+  "reviews.title": "Misafirlerimiz çok sevdi",
+  "reviews.fromRealGuests": "★ 5,0 — gerçekten rezervasyon yapan misafirlerden",
+  "reviews.noneYet": "Henüz yorum yok — gününüzü paylaşan ilk kişi siz olun.",
+  "reviews.imageAlt": "Akşam yemekli Nil turu",
+
+  // About section (home)
+  "aboutSection.eyebrow": "HAKKIMIZDA",
+  "aboutSection.title": "Mısır'ı tek mükemmel günde görmenize yardımcı oluyoruz",
+  "aboutSection.text": "Mısır'da bir gün, yapılacaklar listesi gibi değil, bir hikâye gibi hissettirmelidir. Sizi Giza Piramitleri'ne, Eski Kahire'nin sokaklarına, İskenderiye'nin denizine ve Nil'de akşam yemekli bir tura götürüyoruz — bu ülkeyi sizin de seveceğiniz kadar seven yerel bir rehberle.",
+  "aboutSection.point1": "✓ Her hikâyeyi bilen yerel rehberler",
+  "aboutSection.point2": "✓ Özel günler, kalabalık otobüsler yok",
+  "aboutSection.point3": "✓ Sadece kapora ödeyin, kalanı tur günü",
+  "aboutSection.more": "Hakkımızda Daha Fazlası →",
+
+  // Blog section (home)
+  "blogSection.eyebrow": "BLOGUMUZDAN",
+  "blogSection.title": "Mısır'dan hikâyeler",
+  "blogSection.viewAll": "Tüm Yazıları Görün →",
+
+  // FAQ
+  "faq.eyebrow": "SORULARINIZ MI VAR?",
+  "faq.title": "Sıkça sorulan sorular",
+  "faq.1.q": "Tur rezervasyonu nasıl yapılır?",
+  "faq.1.a": "Tur sayfasındaki rezervasyon formunu doldurun veya bize WhatsApp'tan yazın. Günü sizinle onaylayıp detayları kararlaştırıyoruz.",
+  "faq.2.q": "Nasıl ödeme yaparım?",
+  "faq.2.a": "Tutarın bir kısmını kapora olarak gönderirsiniz, kalanını tur günü ödersiniz. Çevrimiçi ödeme gerekmez.",
+  "faq.3.q": "Tur özel mi?",
+  "faq.3.a": "Evet, günübirlik turlarımız özeldir — sadece siz, grubunuz ve yerel rehberiniz.",
+  "faq.4.q": "Fiyata neler dahil?",
+  "faq.4.a": "Yerel rehber, özel ulaşım ve giriş biletleri dahildir. Kişisel harcamalar ve bahşişler dahil değildir.",
+  "faq.5.q": "Rezervasyon tarihimi değiştirebilir miyim?",
+  "faq.5.a": "Evet, bize WhatsApp'tan yazın; müsaitse rezervasyonunuzu başka bir güne alalım.",
+
+  // Contact section (home)
+  "contactSection.eyebrow": "BİZE ULAŞIN",
+  "contactSection.title": "Mükemmel gününüzü planlayalım",
+  "contactSection.text": "Bir tur veya Nil turu hakkında sorunuz mu var? Bize WhatsApp'tan yazın, gününüzü adım adım onaylamak için yanıt verelim.",
+  "contactSection.hours": "⏰ Her gün, 09.00 – 22.00",
+  "contactSection.location": "📍 Kahire, Giza ve İskenderiye",
+  "contactSection.contactPage": "İletişim Sayfası →",
+
+  // Final CTA (currently unused on home, kept translated)
+  "finalCta.title": "Mükemmel gününüze hazır mısınız?",
+  "finalCta.text": "Turlarımızı inceleyin, Mısır'daki gününüzü seçin, her şeyi WhatsApp'tan onaylayalım.",
+
+  // Search overlay
+  "search.placeholder": "Tur ve hikâye arayın…",
+  "search.close": "Aramayı kapat",
+  "search.tour": "Tur",
+  "search.blog": "Blog",
+  "search.noResults": "“{query}” için henüz sonuç yok.",
+  "search.typeMore": "En az 2 harf yazın — “Giza” veya “Nil” deneyin.",
+
+  // Tours page
+  "tours.eyebrow": "TURLARIMIZ",
+  "tours.title": "Bugün nereye?",
+  "tours.subtitle": "Kahire, Giza ve İskenderiye'de günübirlik turlar ve akşam yemekli Nil turları — özel rehber, otelden alma ve WhatsApp ile onay.",
+  "tours.pickCity": "Aşağıdan bir şehir seçin veya mükemmel gününüzü bulmak için filtreleri kullanın.",
+  "tours.loadError.title": "Turlar yüklenemedi",
+  "tours.loadError.text": "Lütfen daha sonra tekrar deneyin.",
+  "tours.imageAlt": "Gün batımında Nil turu",
+
+  // Tours filter
+  "filter.giza.text": "Piramitler ve Sfenks",
+  "filter.cairo.text": "Eski Kahire ve Kale",
+  "filter.alexandria.text": "Deniz ve tarih",
+  "filter.cruise.text": "Nil'de akşam yemeği",
+  "filter.fayoum.text": "Şelaleler ve doğa",
+  "filter.tourCount": "{count} tur",
+  "filter.tourCountOne": "1 tur",
+  "filter.tapToClear": "Temizlemek için dokunun",
+  "filter.tapToFilter": "Filtrelemek için dokunun",
+  "filter.destination": "Destinasyon",
+  "filter.allDestinations": "Tüm destinasyonlar",
+  "filter.duration": "Süre",
+  "filter.any": "Fark etmez",
+  "filter.halfDay": "Yarım gün",
+  "filter.fullDay": "Tam gün",
+  "filter.maxPrice": "Maksimum fiyat: ${price}",
+  "filter.showing": "{total} turdan {shown} tanesi gösteriliyor",
+  "filter.showingIn": "{city} için {total} turdan {shown} tanesi gösteriliyor",
+  "filter.privateGuidePickup": "Özel rehber • Otelden alma",
+  "filter.noMatch": "Bu filtrelere uyan tur henüz yok. Daha yüksek bir maksimum fiyat veya başka bir şehir deneyin.",
+
+  // Tour details
+  "tour.backToTours": "← Turlara Dön",
+  "tour.notFound": "Tur bulunamadı",
+  "tour.lovedByGuests": "★ {rating} — Misafirlerimiz çok sevdi",
+  "tour.aboutThisTour": "Bu tur hakkında",
+  "tour.included": "Dahil olanlar",
+  "tour.excluded": "Dahil olmayanlar",
+  "tour.whatsappToBook": "WhatsApp ile Rezervasyon",
+  "tour.guideLanguages": "🌍 Rehber İngilizce, İspanyolca, Fransızca, Rusça ve Türkçe mevcuttur",
+  "tour.photo": "Fotoğraf {n}",
+
+  // Booking form
+  "booking.title": "Bu tur için rezervasyon yapın",
+  "booking.yourName": "Adınız",
+  "booking.whatsappNumber": "WhatsApp numaranız",
+  "booking.date": "Tarih",
+  "booking.guests": "Misafir sayısı",
+  "booking.send": "Rezervasyon talebini gönderin",
+  "booking.error": "Rezervasyonunuz gönderilemedi. Lütfen tekrar deneyin.",
+  "booking.success": "Teşekkürler {name}! {date} tarihinde {guests} misafir için {title} rezervasyon talebiniz alındı. Rezervasyon kodunuz: {code} — yolculuğunuzu Rezervasyonum sayfasından takip etmek için saklayın. Onaylamak için size WhatsApp'tan ulaşacağız.",
+
+  // Review form + list
+  "review.title": "Yorum bırakın",
+  "review.namePlaceholder": "Rezervasyonunuzdaki adınız",
+  "review.yourRating": "Puanınız",
+  "review.star": "{n} yıldız",
+  "review.stars": "{n} yıldız",
+  "review.commentPlaceholder": "Gününüz nasıldı?",
+  "review.photoOptional": "Fotoğrafınız (isteğe bağlı)",
+  "review.send": "Yorumu gönderin",
+  "review.onlyBooked": "Üzgünüz, yalnızca bu turu rezerve eden müşteriler yorum bırakabilir.",
+  "review.uploadError": "Fotoğrafınız yüklenemedi: {message}",
+  "review.sendError": "Yorumunuz gönderilemedi: {message}",
+  "review.success": "Teşekkürler {name}! Yorumunuz alındı ve onay bekliyor.",
+  "review.listTitle": "Yorumlar",
+  "review.noneYet": "Henüz yorum yok.",
+
+  // Blog page
+  "blog.eyebrow": "HİKÂYELER VE SEYAHAT İPUÇLARI",
+  "blog.title": "Blogumuz",
+  "blog.subtitle": "Kahire, Giza, İskenderiye ve Nil'deki günlerimizden seyahat hikâyeleri, ipuçları ve yemekler.",
+  "blog.noArticles": "Henüz yazı yok. İlk yazınızı yönetici panelinden ekleyin.",
+  "blog.searchPlaceholder": "Hikâye arayın…",
+  "blog.all": "Tümü",
+  "blog.noMatch": "Aramanızla eşleşen yazı henüz yok.",
+  "blog.featured": "Öne çıkan",
+  "blog.latestStory": "En yeni hikâye",
+  "blog.readStory": "Hikâyeyi okuyun →",
+  "blog.backToBlog": "← Bloga Dön",
+  "blog.readyTitle": "Bu hikâyeyi yaşamaya hazır mısınız?",
+  "blog.readyText": "Bu yazının arkasındaki turu yerel rehber ve WhatsApp onayıyla rezerve edin.",
+  "blog.bookThisTour": "Bu turu rezerve edin →",
+  "blog.sidebarText": "Yerel rehber eşliğinde özel günübirlik turlar ve akşam yemekli Nil turları.",
+  "blog.moreStories": "Daha fazla hikâye",
+
+  // About page
+  "about.eyebrow": "NILE LIFE TRIP HAKKINDA",
+  "about.title": "Mısır, yerlilerin yaşadığı gibi",
+  "about.intro": "Nile Life Trip basit bir fikirle başladı: Mısır'da bir gün, yapılacaklar listesi gibi değil, bir hikâye gibi hissettirmelidir. Sizi Giza Piramitleri'ne, Eski Kahire'nin sokaklarına, İskenderiye'nin denizine ve Nil'de akşam yemekli bir tura götürüyoruz — bu ülkeyi sizin de seveceğiniz kadar seven yerel bir rehberle.",
+  "about.contactUs": "Bize Ulaşın",
+  "about.howItWorks": "Nasıl çalışır?",
+  "about.fourSteps": "Gününüz, dört adımda",
+  "about.step1.title": "Bize WhatsApp'tan yazın",
+  "about.step1.text": "Tarihinizi, grup büyüklüğünüzü ve hayalinizdeki günü bize anlatın. Her gün Kahire saatiyle 09.00 – 22.00 arasında yanıt veriyoruz.",
+  "about.step2.title": "Her şeyi önceden kararlaştırın",
+  "about.step2.text": "Net fiyat, özel rehber ve Kahire veya Giza'da otelden alma. Onaylamak için sadece kapora ödersiniz, kalanını tur günü ödersiniz.",
+  "about.step3.title": "Rehberiniz sizi karşılar",
+  "about.step3.text": "Burada doğmuş yerel bir rehber sizi otelinizde karşılar — kalabalık otobüsler yok, acele yok, gününüz sizin temponuzda.",
+  "about.step4.title": "Mükemmel günü yaşayın",
+  "about.step4.text": "Piramitler, Eski Kahire, İskenderiye veya Nil'de akşam yemekli tur; ilk mesajdan son durağa kadar WhatsApp desteğiyle.",
+  "about.photo.nile": "Nil",
+  "about.photo.cairoDays": "Kahire günleri",
+
+  // Contact page + form
+  "contact.eyebrow": "BİZE ULAŞIN",
+  "contact.title": "Mükemmel gününüzü planlayalım",
+  "contact.subtitle": "Bir tur veya Nil turu hakkında sorunuz mu var? Bize WhatsApp'tan yazın, gününüzü adım adım onaylamak için yanıt verelim.",
+  "contact.whatsappTitle": "💬 WhatsApp — en hızlı yol",
+  "contact.whatsappText": "Bizimle sohbet edin, tarihinizi ve grup büyüklüğünüzü söyleyin, turunuzu onaylayalım.",
+  "contact.whereTitle": "📍 Nerelerde hizmet veriyoruz?",
+  "contact.whereText": "Kahire, Giza ve İskenderiye'de günübirlik turlar ve Kahire'de akşam yemekli Nil turları. Kahire veya Giza'daki otelinizden alma.",
+  "contact.whenTitle": "⏰ Ne zaman yanıt veriyoruz?",
+  "contact.whenText": "Her gün, 09.00 – 22.00 (Kahire saatiyle). Genellikle WhatsApp'ta bir saat içinde yanıt veriyoruz.",
+  "contact.browseTours": "Turları Keşfedin →",
+  "contactForm.title": "Bize mesaj gönderin",
+  "contactForm.name": "Adınız",
+  "contactForm.whatsapp": "WhatsApp numaranız",
+  "contactForm.message": "Mesajınız — tarih, grup büyüklüğü, sorular...",
+  "contactForm.send": "Mesajı gönderin",
+  "contactForm.replyNote": "WhatsApp ve e-posta ile yanıt veriyoruz.",
+  "contactForm.error": "Mesajınız gönderilemedi. Lütfen bunun yerine WhatsApp'ı deneyin.",
+  "contactForm.success": "Teşekkürler {name}! Mesajınız alındı. Yakında yanıt vereceğiz.",
+  "contactForm.tour.giza": "Giza Piramitleri Günübirlik Turu",
+  "contactForm.tour.cairo": "Kahire Eski Şehir Turu",
+  "contactForm.tour.alexandria": "İskenderiye Günübirlik Turu",
+  "contactForm.tour.cruise": "Akşam Yemekli Nil Turu",
+  "contactForm.tour.other": "Başka bir şey",
+
+  // Gallery page
+  "galleryPage.title": "Mısır, misafirlerimizin gözünden",
+  "galleryPage.subtitle": "Giza, Kahire, İskenderiye ve Nil'den gerçek anlar. Fotoğraflarını görmek için bir yere dokunun.",
+  "galleryPage.imageAlt": "İskenderiye limanı",
+
+  // My Booking page
+  "myBooking.eyebrow": "REZERVASYONUM",
+  "myBooking.title": "Yolculuğunuz, adım adım",
+  "myBooking.subtitle": "Yolculuk detaylarınızı, kaporanızı ve ödemeniz gereken kalan tutarı görmek için rezervasyon kodunuzu VEYA WhatsApp numaranızı girin — biri yeterlidir.",
+  "myBooking.code": "Rezervasyon kodu",
+  "myBooking.or": "— VEYA —",
+  "myBooking.whatsapp": "WhatsApp numaranız",
+  "myBooking.searching": "Aranıyor…",
+  "myBooking.show": "Rezervasyonumu göster",
+  "myBooking.enterOne": "Rezervasyon kodunuzu veya WhatsApp numaranızı girin — biri yeterlidir.",
+  "myBooking.notFound": "Bu kod veya telefon numarasıyla bir rezervasyon bulamadık. Kontrol edip tekrar deneyin veya bize WhatsApp'tan yazın.",
+  "myBooking.guests": "{count} misafir",
+  "myBooking.codeLabel": "Kod",
+  "myBooking.total": "Toplam",
+  "myBooking.depositPaid": "Ödenen kapora",
+  "myBooking.leftToPay": "Ödenecek kalan tutar",
+  "myBooking.carComing": "🚗 Aracınız yola çıktı ve sizi karşılamaya geliyor. Lütfen otelinizin karşılama noktasında hazır olun.",
+  "myBooking.status.pending": "⏳ Onay bekleniyor",
+  "myBooking.status.confirmed": "✅ Onaylandı",
+  "myBooking.status.car_on_way": "🚗 Aracınız yolda",
+  "myBooking.status.completed": "🎉 Yolculuk tamamlandı",
+  "myBooking.status.cancelled": "❌ İptal edildi",
+
+  // 404
+  "notFound.title": "Sayfa bulunamadı",
+  "notFound.text": "Üzgünüz, bu sayfa mevcut değil.",
+  "notFound.backHome": "Ana sayfaya dön",
+  // Metadata (SEO titles/descriptions)
+  "meta.home.title": "Nile Life Trip | Günübirlik Turlar, Yarım Günlük Turlar ve Akşam Yemekli Nil Turları",
+  "meta.home.description": "Kahire, Giza, İskenderiye ve Fayyum'da özel günübirlik ve yarım günlük turlar ve akşam yemekli Nil turları. Yerel rehber, otelden alma ve WhatsApp ile onay.",
+  "meta.tours.title": "Günübirlik Turlar, Yarım Günlük Turlar ve Nil Turları",
+  "meta.tours.description": "Kahire, Giza, İskenderiye ve Fayyum'da özel günübirlik ve yarım günlük turları ve akşam yemekli Nil turlarını keşfedin. Otelden alma ve WhatsApp ile onay.",
+  "meta.blog.title": "Blog | Nile Life Trip",
+  "meta.blog.description": "Mısır'dan seyahat hikâyeleri: Giza, Kahire, İskenderiye ve Nil.",
+  "meta.about.title": "Hakkımızda",
+  "meta.about.description": "Nile Life Trip, Kahire, Giza, İskenderiye ve Fayyum'da özel günübirlik turlar, yarım günlük turlar ve akşam yemekli Nil turlarında uzmanlaşmıştır.",
+  "meta.contact.title": "Bize Ulaşın",
+  "meta.contact.description": "Kahire, Giza, İskenderiye veya Fayyum'da özel günübirlik turunuzu ya da akşam yemekli Nil turunuzu planlamak için Nile Life Trip'e WhatsApp'tan yazın.",
+  "meta.gallery.title": "Galeri | Nile Life Trip",
+  "meta.gallery.description": "Giza, Kahire ve İskenderiye'deki günübirlik turlarımızdan ve akşam yemekli Nil turlarından fotoğraflar.",
+  "meta.tourNotFound.title": "Tur bulunamadı | Nile Life Trip",
+  "meta.tourNotFound.description": "Bu tur mevcut değil.",
+  "common.readTime": "{n} dk okuma",
+};
+
+export const dictionaries: Record<Locale, Dictionary> = { en, es, fr, ru, tr };
 
 // Translate a key, falling back to English, then to the key itself.
 // Supports {placeholder} interpolation.
@@ -1517,8 +1871,8 @@ export function t(
 }
 
 // Known hero slide titles/subtitles stored in Supabase (English) mapped to
-// their Spanish UI equivalents, so the Spanish home hero reads fully in
-// Spanish even before hero content is translated in the database.
+// their localized UI equivalents, so each localized home hero reads fully in
+// its language even before hero content is translated in the database.
 // Unknown slide text falls back to the stored English.
 const HERO_SLIDE_TEXT_ES: Record<string, string> = {
   "See Egypt in One Perfect Day": es["hero.fallback1.title"],
@@ -1574,11 +1928,30 @@ const HERO_SLIDE_TEXT_RU: Record<string, string> = {
     ru["hero.fallback2.subtitle"],
 };
 
+const HERO_SLIDE_TEXT_TR: Record<string, string> = {
+  "See Egypt in One Perfect Day": tr["hero.fallback1.title"],
+  "Private day tours and Nile dinner cruises, with a local guide and WhatsApp confirmation.":
+    tr["hero.fallback1.subtitle"],
+  "Nile Dinner Cruise": tr["hero.fallback3.title"],
+  "Dinner, music and Cairo lights reflecting on the Nile.":
+    "Akşam yemeği, müzik ve Nil'e yansıyan Kahire ışıkları.",
+  "Alexandria Day Tour": tr["hero.fallback4.title"],
+  "Qaitbay Citadel, the Corniche and the Mediterranean breeze.":
+    "Kayıtbay Kalesi, Corniche ve Akdeniz esintisi.",
+  "Old Cairo on Foot": "Yürüyerek Eski Kahire",
+  "Khan el-Khalili, historic mosques and streets full of stories.":
+    "Han el-Halili, tarihi camiler ve hikâyelerle dolu sokaklar.",
+  "Giza Pyramids Day Tour": tr["hero.fallback2.title"],
+  "Pyramids, Sphinx and the Valley Temple with a local guide.":
+    tr["hero.fallback2.subtitle"],
+};
+
 export function heroSlideText(locale: Locale, text: string | null): string | null {
   if (!text || locale === "en") return text;
   if (locale === "es") return HERO_SLIDE_TEXT_ES[text] ?? text;
   if (locale === "fr") return HERO_SLIDE_TEXT_FR[text] ?? text;
   if (locale === "ru") return HERO_SLIDE_TEXT_RU[text] ?? text;
+  if (locale === "tr") return HERO_SLIDE_TEXT_TR[text] ?? text;
   return text;
 }
 
@@ -1591,14 +1964,14 @@ export function readTime(locale: Locale, value: string | null | undefined): stri
 }
 
 const CATEGORY_NAMES: Record<string, Partial<Record<Locale, string>>> = {
-  Giza: { es: "Guiza", fr: "Guizeh", ru: "Гиза" },
-  Cairo: { es: "El Cairo", fr: "Le Caire", ru: "Каир" },
-  Alexandria: { es: "Alejandría", fr: "Alexandrie", ru: "Александрия" },
-  "Nile Cruise": { es: "Crucero por el Nilo", fr: "Croisière sur le Nil", ru: "Круиз по Нилу" },
-  Fayoum: { es: "Fayún", fr: "Fayoum", ru: "Файюм" },
-  "Dinner Cruise": { es: "Crucero con cena", fr: "Croisière-dîner", ru: "Ужин-круиз" },
-  Tips: { es: "Consejos", fr: "Conseils", ru: "Советы" },
-  Food: { es: "Comida", fr: "Gastronomie", ru: "Кухня" },
+  Giza: { es: "Guiza", fr: "Guizeh", ru: "Гиза", tr: "Giza" },
+  Cairo: { es: "El Cairo", fr: "Le Caire", ru: "Каир", tr: "Kahire" },
+  Alexandria: { es: "Alejandría", fr: "Alexandrie", ru: "Александрия", tr: "İskenderiye" },
+  "Nile Cruise": { es: "Crucero por el Nilo", fr: "Croisière sur le Nil", ru: "Круиз по Нилу", tr: "Nil turu" },
+  Fayoum: { es: "Fayún", fr: "Fayoum", ru: "Файюм", tr: "Fayyum" },
+  "Dinner Cruise": { es: "Crucero con cena", fr: "Croisière-dîner", ru: "Ужин-круиз", tr: "Akşam yemekli Nil turu" },
+  Tips: { es: "Consejos", fr: "Conseils", ru: "Советы", tr: "İpuçları" },
+  Food: { es: "Comida", fr: "Gastronomie", ru: "Кухня", tr: "Yemek" },
 };
 
 export function categoryName(locale: Locale, name: string): string {
@@ -1608,7 +1981,7 @@ export function categoryName(locale: Locale, name: string): string {
 export function formatDate(locale: Locale, iso: string): string {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return iso;
-  return d.toLocaleDateString(locale === "es" ? "es-ES" : locale === "fr" ? "fr-FR" : locale === "ru" ? "ru-RU" : "en-GB", {
+  return d.toLocaleDateString(locale === "es" ? "es-ES" : locale === "fr" ? "fr-FR" : locale === "ru" ? "ru-RU" : locale === "tr" ? "tr-TR" : "en-GB", {
     day: "numeric", month: "short", year: "numeric",
   });
 }
