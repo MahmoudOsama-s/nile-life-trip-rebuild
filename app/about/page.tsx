@@ -10,8 +10,9 @@ export async function generateMetadata() {
       canonical: localePath(locale, "/about"),
       languages: { en: "/about", es: "/es/about", "x-default": "/about" },
     },
-    title: "About Us",
-    description: "Nile Life Trip specialises in private day tours, half-day tours and Nile dinner cruises in Cairo, Giza, Alexandria and Fayoum.",
+    title: t(locale, "meta.about.title"),
+    description: t(locale, "meta.about.description"),
+    openGraph: { title: t(locale, "meta.about.title"), description: t(locale, "meta.about.description") },
   };
 }
 

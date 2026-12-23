@@ -3,6 +3,7 @@ import Image from "next/image";
 import ToursFilter from "../components/ToursFilter";
 import { localePath, t } from "../lib/i18n";
 import { getLocale } from "../lib/i18n-server";
+import { localizeTour } from "../lib/content-es";
 export async function generateMetadata() {
   const locale = await getLocale();
   return {
@@ -10,8 +11,9 @@ export async function generateMetadata() {
       canonical: localePath(locale, "/tours"),
       languages: { en: "/tours", es: "/es/tours", "x-default": "/tours" },
     },
-    title: "Day Tours, Half-Day Tours & Nile Cruises",
-    description: "Browse private day tours and half-day tours in Cairo, Giza, Alexandria and Fayoum, plus Nile dinner cruises. Hotel pickup and WhatsApp confirmation.",
+    title: t(locale, "meta.tours.title"),
+    description: t(locale, "meta.tours.description"),
+    openGraph: { title: t(locale, "meta.tours.title"), description: t(locale, "meta.tours.description") },
   };
 }
 export const instant = false;
@@ -48,7 +50,7 @@ export default async function Tours({ searchParams }: { searchParams: Promise<{ 
         </div>
       </section>
       <div className="mx-auto max-w-[1440px] p-6 md:p-10">
-        <ToursFilter tours={tours} initialTab={filter ?? "All"} />
+        <ToursFilter tours={tours.map((tour) => localizeTour(locale, tour))} initialTab={filter ?? "All"} />
       </div>
     </main>
   );

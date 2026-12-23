@@ -75,7 +75,7 @@ export default function LanguageSwitcher({
         aria-haspopup="menu"
         aria-expanded={open}
         aria-label={t(locale, "nav.language")}
-        className="flex h-11 items-center gap-1.5 rounded-full border border-white/30 bg-nile/60 px-3 font-bold backdrop-blur-md hover:text-gold"
+        className="flex h-10 shrink-0 items-center gap-1 rounded-full border border-white/30 bg-nile/60 px-2.5 sm:h-11 sm:gap-1.5 sm:px-3 font-bold backdrop-blur-md hover:text-gold"
       >
         <span aria-hidden="true">🌐</span>
         <span className="hidden xl:inline">{LOCALE_NAMES[locale]}</span>

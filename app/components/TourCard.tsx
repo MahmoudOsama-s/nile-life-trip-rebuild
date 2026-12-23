@@ -43,7 +43,7 @@ export default async function TourCard({
       )}
       <div className="absolute inset-x-0 bottom-0 p-5">
         <div className="rounded-2xl border border-white/30 bg-white/15 p-4 backdrop-blur-md">
-          <h2 className="text-xl font-bold leading-snug text-white">{title}</h2>
+          <h2 className="line-clamp-3 text-lg font-bold leading-snug text-white sm:text-xl">{title}</h2>
           <p className="mt-1 text-sm text-white/85">{placeName(locale, city)} • {duration}h</p>
           <p className="mt-2 text-xl font-bold text-white">
             {t(locale, "common.from")} ${price}{" "}

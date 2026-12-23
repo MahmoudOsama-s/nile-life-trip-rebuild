@@ -36,24 +36,24 @@ export default function HeroSlider({ slides }: { slides: Slide[] }) {
   const slideSubtitle = fallback ? t(locale, fallback.subtitleKey) : heroSlideText(locale, slide.subtitle);
 
   return (
-    <section className="relative h-[100svh] min-h-[560px] overflow-hidden">
+    <section className="relative flex min-h-[100svh] overflow-hidden">
       {slide.image && (
         <Image key={slide.id} src={slide.image} alt={slideTitle ?? "Nile Life Trip"} fill priority sizes="100vw" className="object-cover" />
       )}
       <div className="absolute inset-0 bg-gradient-to-r from-nile/90 via-nile/60 to-nile/20" />
-      <div className="relative mx-auto flex h-full max-w-[1440px] flex-col items-start justify-center px-4 pt-16 text-left text-sand lg:px-8">
+      <div className="relative mx-auto flex w-full max-w-[1440px] flex-col items-start justify-center px-4 pb-16 pt-28 text-left text-sand sm:pt-24 lg:px-8">
         <p className="mb-3 inline-block w-fit rounded-full border border-white/30 bg-white/10 px-4 py-1 text-sm backdrop-blur-md">{t(locale, "hero.eyebrow")}</p>
-        <h1 className="max-w-3xl text-4xl font-bold md:text-6xl">{slideTitle}</h1>
-        <p className="mt-4 max-w-xl text-lg">{slideSubtitle}</p>
-        <div className="mt-8 flex flex-wrap gap-4">
+        <h1 className="max-w-3xl text-[2rem] font-bold leading-tight sm:text-4xl md:text-6xl">{slideTitle}</h1>
+        <p className="mt-3 max-w-xl text-base sm:mt-4 sm:text-lg">{slideSubtitle}</p>
+        <div className="mt-6 flex flex-wrap gap-3 sm:mt-8 sm:gap-4">
           <Link href={localePath(locale, "/tours")} className="rounded-full bg-gold px-6 py-3 font-bold text-nile">{t(locale, "common.browseTours")}</Link>
           <span className="rounded-full border border-white/30 bg-white/10 px-6 py-3 backdrop-blur-md">{t(locale, "hero.lovedByGuests")}</span>
         </div>
-        <div className="mt-10 flex flex-wrap gap-3">
-          <span className="rounded-2xl border border-white/30 bg-white/10 px-5 py-3 backdrop-blur-md"><strong className="block text-xl text-gold">★ 5.0</strong><span className="text-sm text-sand/85">{t(locale, "hero.guestRating")}</span></span>
-          <span className="rounded-2xl border border-white/30 bg-white/10 px-5 py-3 backdrop-blur-md"><strong className="block text-xl text-gold">16</strong><span className="text-sm text-sand/85">{t(locale, "hero.dayToursCruises")}</span></span>
-          <span className="rounded-2xl border border-white/30 bg-white/10 px-5 py-3 backdrop-blur-md"><strong className="block text-xl text-gold">200+</strong><span className="text-sm text-sand/85">{t(locale, "hero.happyGuests")}</span></span>
-          <span className="rounded-2xl border border-white/30 bg-white/10 px-5 py-3 backdrop-blur-md"><strong className="block text-xl text-gold">5</strong><span className="text-sm text-sand/85">{t(locale, "hero.guideLanguages")}</span></span>
+        <div className="mt-8 grid w-full max-w-md grid-cols-2 gap-2 sm:mt-10 sm:flex sm:w-auto sm:max-w-none sm:flex-wrap sm:gap-3">
+          <span className="rounded-2xl border border-white/30 bg-white/10 px-4 py-2.5 backdrop-blur-md sm:px-5 sm:py-3"><strong className="block text-lg text-gold sm:text-xl">★ 5.0</strong><span className="text-xs text-sand/85 sm:text-sm">{t(locale, "hero.guestRating")}</span></span>
+          <span className="rounded-2xl border border-white/30 bg-white/10 px-4 py-2.5 backdrop-blur-md sm:px-5 sm:py-3"><strong className="block text-lg text-gold sm:text-xl">16</strong><span className="text-xs text-sand/85 sm:text-sm">{t(locale, "hero.dayToursCruises")}</span></span>
+          <span className="rounded-2xl border border-white/30 bg-white/10 px-4 py-2.5 backdrop-blur-md sm:px-5 sm:py-3"><strong className="block text-lg text-gold sm:text-xl">200+</strong><span className="text-xs text-sand/85 sm:text-sm">{t(locale, "hero.happyGuests")}</span></span>
+          <span className="rounded-2xl border border-white/30 bg-white/10 px-4 py-2.5 backdrop-blur-md sm:px-5 sm:py-3"><strong className="block text-lg text-gold sm:text-xl">5</strong><span className="text-xs text-sand/85 sm:text-sm">{t(locale, "hero.guideLanguages")}</span></span>
         </div>
       </div>
       <div className="absolute bottom-6 left-1/2 flex -translate-x-1/2 gap-2">

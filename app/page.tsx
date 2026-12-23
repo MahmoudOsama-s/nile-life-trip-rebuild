@@ -11,7 +11,8 @@ import Faq from "./components/Faq";
 import AboutSection from "./components/AboutSection";
 import ContactSection from "./components/ContactSection";
 import BlogSection from "./components/BlogSection";
-import { localePath } from "./lib/i18n";
+import { localePath, t } from "./lib/i18n";
+import { localizeTour } from "./lib/content-es";
 import { getLocale } from "./lib/i18n-server";
 export const instant = false;
 
@@ -22,6 +23,9 @@ export async function generateMetadata() {
       canonical: localePath(locale, "/"),
       languages: { en: "/", es: "/es", "x-default": "/" },
     },
+    title: t(locale, "meta.home.title"),
+    description: t(locale, "meta.home.description"),
+    openGraph: { title: t(locale, "meta.home.title"), description: t(locale, "meta.home.description") },
   };
 }
 
@@ -29,6 +33,7 @@ export default async function Home() {
   // Opt out of static caching (Next.js 16.5 Cache Components):
   // the home page must refetch tours and gallery order on every visit.
   await connection();
+  const locale = await getLocale();
   const { data: tours, error } = await supabase
     .from("tours")
     .select("*")
@@ -43,7 +48,7 @@ export default async function Home() {
       <Hero />
       <div className="space-y-16 p-6 md:p-10">
         <ChooseYourDay />
-        {tours && <PopularTours tours={tours} />}
+        {tours && <PopularTours tours={tours.map((tour) => localizeTour(locale, tour))} />}
         <Gallery photos={galleryPhotos ?? []} />
         <WhyUs />
         <BookingSteps />

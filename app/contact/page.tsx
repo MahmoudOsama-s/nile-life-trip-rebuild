@@ -11,8 +11,9 @@ export async function generateMetadata() {
       canonical: localePath(locale, "/contact"),
       languages: { en: "/contact", es: "/es/contact", "x-default": "/contact" },
     },
-    title: "Contact Us",
-    description: "Message Nile Life Trip on WhatsApp to plan your private day tour in Cairo, Giza, Alexandria or Fayoum, or your Nile dinner cruise.",
+    title: t(locale, "meta.contact.title"),
+    description: t(locale, "meta.contact.description"),
+    openGraph: { title: t(locale, "meta.contact.title"), description: t(locale, "meta.contact.description") },
   };
 }
 

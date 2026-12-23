@@ -12,14 +12,15 @@ export async function generateMetadata() {
       canonical: localePath(locale, "/blog"),
       languages: { en: "/blog", es: "/es/blog", "x-default": "/blog" },
     },
-    title: "Blog | Nile Life Trip",
-    description: "Travel stories from Egypt: Giza, Cairo, Alexandria and the Nile.",
+    title: t(locale, "meta.blog.title"),
+    description: t(locale, "meta.blog.description"),
+    openGraph: { title: t(locale, "meta.blog.title"), description: t(locale, "meta.blog.description") },
   };
 }
 
 export default async function BlogPage() {
   const locale = await getLocale();
-  const posts = await getPublishedPosts();
+  const posts = await getPublishedPosts(locale);
   return (
     <main className="bg-sand">
       <section className="relative overflow-hidden">

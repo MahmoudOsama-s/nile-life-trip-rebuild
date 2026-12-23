@@ -33,8 +33,38 @@ const PLACE_LINKS: [RegExp, string][] = [
   [/\b(Downtown Cairo)\b/, "/blog/downtown-cairo-walking-guide"],
   [/\b(Step Pyramid)\b/, "/blog/step-pyramid-djoser-saqqara-guide"],
 ];
+
+const PLACE_LINKS_ES: [RegExp, string][] = [
+  [/\b(Pirámides de Guiza|Pirámides|pirámides)\b/, "/blog/ultimate-guide-to-visiting-the-pyramids-of-giza-tips-amp-highlights"],
+  [/\b(Pirámide Escalonada)\b/, "/blog/step-pyramid-djoser-saqqara-guide"],
+  [/\b(Saqqara)\b/, "/blog/discover-saqqara-home-of-the-step-pyramid-of-djoser-amp-ancient-tombs"],
+  [/\b(Menfis)\b/, "/blog/exploring-memphis-egypt-the-ancient-capital-amp-colossus-of-ramesses-ii"],
+  [/\b(Dahshur)\b/, "/blog/dahshur-pyramids-guide-the-bent-pyramid-and-red-pyramid-experience"],
+  [/\b(Gran Museo Egipcio|GEM)\b/, "/blog/grand-egyptian-museum-gem-visitor-guide-to-cairo-39-s-modern-landmark"],
+  [/\b(Museo Nacional de la Civilización Egipcia|NMEC)\b/, "/blog/national-museum-of-egyptian-civilization-nmec-royal-mummies-guide"],
+  [/\b(Khan el-Khalili)\b/, "/blog/khan-el-khalili-bazaar-shopping-coffeehouses-amp-islamic-cairo-guide"],
+  [/\b(El Cairo copto|El Cairo antiguo)\b/, "/blog/coptic-cairo-amp-old-egypt-complete-guide-to-the-religious-complex"],
+  [/\b(crucero con cena por el Nilo|crucero con cena)\b/i, "/blog/nile-river-dinner-cruise-in-cairo-dining-shows-booking-guide"],
+  [/\b(Torre de El Cairo)\b/, "/blog/cairo-tower-borg-el-qahira-panoramic-views-amp-dining-in-zamalek"],
+  [/\b(Museo Egipcio)\b/, "/blog/egyptian-museum-in-tahrir-square-ancient-masterpieces-guide"],
+  [/\b(Mezquita de Mohamed Alí|mezquita de alabastro)\b/i, "/blog/mohamed-ali-mosque-the-alabaster-gem-of-cairo-citadel"],
+  [/\b(Ciudadela de Saladino|Ciudadela)\b/, "/blog/citadel-of-saladin-cairo-citadel-complete-visiting-guide"],
+  [/\b(Ciudadela de Qaitbay|Qaitbay)\b/, "/blog/citadel-of-qaitbay-alexandria-fortress-guide-visiting-tips"],
+  [/\b(Biblioteca de Alejandría)\b/, "/blog/bibliotheca-alexandrina-modern-library-cultural-center-guide"],
+  [/\b(Palacio de Montaza|Montaza)\b/, "/blog/montaza-palace-and-gardens-alexandria-39-s-royal-seaside-retreat"],
+  [/\b(Catacumbas de Kom el Shoqafa|Kom el Shoqafa|catacumbas)\b/i, "/blog/catacombs-of-kom-el-shoqafa-underground-roman-wonder-in-alexandria"],
+  [/\b(Columna de Pompeyo)\b/, "/blog/pompey-s-pillar-alexandria-ancient-roman-monolith-serapeum-ruins"],
+  [/\b(Wekalet El Ghouri|Tanoura)\b/, "/blog/spinning-through-time-the-wekalet-el-ghouri-tanoura-show"],
+  [/\b(Gran Esfinge|Esfinge)\b/, "/blog/sphinx-of-giza-guide"],
+  [/\b(Wadi El Rayan)\b/, "/blog/wadi-el-rayan-waterfalls-fayoum-guide"],
+  [/\b(pueblo de Tunis)\b/i, "/blog/tunis-village-fayoum-pottery-guide"],
+  [/\b(lago Qarun)\b/i, "/blog/lake-qarun-fayoum-guide"],
+  [/\b(feluca)\b/i, "/blog/nile-felucca-ride-cairo-guide"],
+  [/\b(El Fishawy)\b/, "/blog/el-fishawy-cafe-khan-el-khalili-guide"],
+  [/\b(centro de El Cairo)\b/i, "/blog/downtown-cairo-walking-guide"],
+];
 function autoLink(text: string, keyBase: string, locale: Locale) {
-  for (const [re, href] of PLACE_LINKS) {
+  for (const [re, href] of locale === "es" ? PLACE_LINKS_ES : PLACE_LINKS) {
     const m = text.match(re);
     if (m && m.index !== undefined) {
       return [<span key={keyBase+"a"}>{text.slice(0, m.index)}</span>, <Link key={keyBase+"b"} href={localePath(locale, href)} className="font-bold text-gold underline">{m[0]}</Link>, <span key={keyBase+"c"}>{text.slice(m.index + m[0].length)}</span>];
@@ -46,7 +76,7 @@ function autoLink(text: string, keyBase: string, locale: Locale) {
 export default function RichText({ text, className = "" }: { text: string | null; className?: string }) {
   const locale = useLocale();
   if (!text) return null;
-  const cleaned = text.replace(/([^*\n])\s*-\s+(?=[A-Z])/g, "$1\n- ").replace(/\*\*\s*-\s+/g, "**\n- ");
+  const cleaned = text.replace(/([^*\n])\s*-\s+(?=[A-ZÁÉÍÓÚÑ])/g, "$1\n- ").replace(/\*\*\s*-\s+/g, "**\n- ");
   const lines = cleaned.split("\n");
   return (
     <div className={className}>

@@ -51,7 +51,7 @@ export default function Footer() {
             <li>{t(locale, "footer.location")}</li>
             <li className="whitespace-nowrap">💬 WhatsApp +20 122 603 6805</li>
             <li><a href="mailto:info@nilelifetrip.com" className="hover:text-gold">✉️ info@nilelifetrip.com</a></li>
-            <li className="whitespace-nowrap">{t(locale, "footer.hours")}</li>
+            <li>{t(locale, "footer.hours")}</li>
           </ul>
         </div>
       </div>

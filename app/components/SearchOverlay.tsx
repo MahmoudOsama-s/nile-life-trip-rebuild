@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { supabase } from "../lib/supabase";
-import { localePath, t } from "../lib/i18n";
+import { localePath, placeName, t } from "../lib/i18n";
+import { toursEs, blogsEs } from "../lib/content-es";
 import { useLocale } from "../lib/i18n-client";
 
 type Result = { label: string; href: string; kind: string };
@@ -21,13 +22,31 @@ export default function SearchOverlay({ open, onClose }: { open: boolean; onClos
         supabase.from("tours").select("slug,title,city").or(`title.ilike.${q},city.ilike.${q}`).limit(5),
         supabase.from("blog_posts").select("slug,title,category").eq("published", true).ilike("title", q).limit(5),
       ]);
+      const needle = query.trim().toLowerCase();
+      const esTours = locale === "es"
+        ? Object.entries(toursEs).filter(([, v]) => v.title.toLowerCase().includes(needle)).slice(0, 5)
+            .map(([slug, v]) => ({ label: v.title, href: `/tours/${slug}`, kind: "tour" }))
+        : [];
+      const esPosts = locale === "es"
+        ? Object.entries(blogsEs).filter(([, v]) => v.title.toLowerCase().includes(needle)).slice(0, 5)
+            .map(([slug, v]) => ({ label: v.title, href: `/blog/${slug}`, kind: "blog" }))
+        : [];
+      const seen = new Set([...esTours, ...esPosts].map((r) => r.href));
       setResults([
-        ...(tours ?? []).map((t) => ({ label: `${t.title} — ${t.city}`, href: `/tours/${t.slug}`, kind: "tour" })),
-        ...(posts ?? []).map((p) => ({ label: p.title, href: `/blog/${p.slug}`, kind: "blog" })),
-      ]);
+        ...esTours,
+        ...(tours ?? []).filter((t) => !seen.has(`/tours/${t.slug}`)).map((t) => ({
+          label: locale === "es" && toursEs[t.slug] ? toursEs[t.slug].title : `${t.title} — ${placeName(locale, t.city)}`,
+          href: `/tours/${t.slug}`, kind: "tour",
+        })),
+        ...esPosts,
+        ...(posts ?? []).filter((p) => !seen.has(`/blog/${p.slug}`)).map((p) => ({
+          label: locale === "es" && blogsEs[p.slug] ? blogsEs[p.slug].title : p.title,
+          href: `/blog/${p.slug}`, kind: "blog",
+        })),
+      ].slice(0, 10));
     }, 300);
     return () => clearTimeout(t);
-  }, [query, open]);
+  }, [query, open, locale]);
 
   if (!open) return null;
   return (

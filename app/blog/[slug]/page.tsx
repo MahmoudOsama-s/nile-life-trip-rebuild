@@ -5,15 +5,16 @@ import { connection } from "next/server";
 import { supabase } from "../../lib/supabase";
 import { getPostBySlug, type BlogPost } from "../../lib/blog";
 import RichText from "../../components/RichText";
-import { localePath, t } from "../../lib/i18n";
+import { localePath, readTime, t } from "../../lib/i18n";
+import { localizeBlog } from "../../lib/content-es";
 import { getLocale } from "../../lib/i18n-server";
 export const instant = false;
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const locale = await getLocale();
   const { slug } = await params;
-  const post = await getPostBySlug(slug);
-  if (!post) return { title: "Blog | Nile Life Trip" };
+  const post = await getPostBySlug(slug, locale);
+  if (!post) return { title: t(locale, "meta.blog.title") };
   return {
     alternates: {
       canonical: localePath(locale, `/blog/${slug}`),
@@ -33,7 +34,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   const locale = await getLocale();
   await connection();
   const { slug } = await params;
-  const post: BlogPost | null = await getPostBySlug(slug);
+  const post: BlogPost | null = await getPostBySlug(slug, locale);
   if (!post) return notFound();
   const { data: related } = await supabase.from("blog_posts").select("slug,title,image,category").neq("slug", slug).limit(4);
   return (
@@ -47,7 +48,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         )}
         <span className="inline-block rounded-full bg-gold px-3 py-1 text-xs font-bold text-nile">{post.category}</span>
         <h1 className="text-4xl font-bold text-nile">{post.title}</h1>
-        <p className="font-bold text-gray-600">{post.read_time}</p>
+        <p className="font-bold text-gray-600">{readTime(locale, post.read_time)}</p>
         <p className="text-lg leading-relaxed text-gray-700">{post.excerpt}</p>
         {post.content && <div className="rounded-3xl border border-nile/10 bg-white p-6 shadow-sm md:p-8"><RichText text={post.content} className="text-lg leading-relaxed text-gray-700" /></div>}
         <blockquote className="rounded-2xl border-l-4 border-gold bg-white/70 p-6 text-xl font-bold text-nile">{t(locale, "common.tagline")}.</blockquote>
@@ -69,12 +70,12 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             <div className="rounded-3xl border border-nile/10 bg-white p-6 shadow-sm">
               <h2 className="mb-4 font-bold text-nile">{t(locale, "blog.moreStories")}</h2>
               <ul className="space-y-4">
-                {(related ?? []).map((r) => (
+                {(related ?? []).map((r0) => { const r = localizeBlog(locale, r0); return (
                   <li key={r.slug}><Link href={localePath(locale, `/blog/${r.slug}`)} className="group flex items-center gap-3">
                     {r.image && <span className="relative h-14 w-20 shrink-0 overflow-hidden rounded-xl"><Image src={r.image} alt={r.title} fill sizes="80px" className="object-cover" /></span>}
                     <span className="font-bold text-nile group-hover:text-gold">{r.title}</span>
                   </Link></li>
-                ))}
+                ); })}
               </ul>
             </div>
           </div>

@@ -65,6 +65,7 @@ const PLACE_NAMES: Record<string, Partial<Record<Locale, string>>> = {
   "Nile Cruise": { es: "Crucero por el Nilo" },
   Giza: { es: "Guiza" },
   Fayoum: { es: "Fayún" },
+  "Dinner Cruise": { es: "Crucero con cena" },
 };
 
 export function placeName(locale: Locale, name: string): string {
@@ -76,7 +77,7 @@ export function placeName(locale: Locale, name: string): string {
 export function whatsappGeneralUrl(locale: Locale): string {
   const text =
     locale === "es"
-      ? "Hola Nile Life Trip, os encontré en vuestra página web (nilelifetrip.com). Necesito ayuda para planificar mi viaje."
+      ? "Hola Nile Life Trip, llegué desde su página web (nilelifetrip.com). Necesito ayuda para planificar mi viaje."
       : "Hello Nile Life Trip, I found you on your website (nilelifetrip.com). I need help planning my trip.";
   return `https://wa.me/201226036805?text=${encodeURIComponent(text)}`;
 }
@@ -84,7 +85,7 @@ export function whatsappGeneralUrl(locale: Locale): string {
 export function whatsappTourUrl(locale: Locale, title: string, price: number): string {
   const text =
     locale === "es"
-      ? `Hola Nile Life Trip, quiero reservar: ${title} - $${price} (desde vuestra página web nilelifetrip.com)`
+      ? `Hola Nile Life Trip, quiero reservar: ${title} - $${price} (desde su página web nilelifetrip.com)`
       : `Hello Nile Life Trip, I want to book: ${title} - $${price} (from your website nilelifetrip.com)`;
   return `https://wa.me/201226036805?text=${encodeURIComponent(text)}`;
 }
@@ -422,6 +423,22 @@ const en: Dictionary = {
   "notFound.title": "Page not found",
   "notFound.text": "Sorry, this page does not exist.",
   "notFound.backHome": "Back to home",
+  // Metadata (SEO titles/descriptions)
+  "meta.home.title": "Nile Life Trip | Day Tours, Half-Day Tours & Nile Dinner Cruises",
+  "meta.home.description": "Private day tours and half-day tours in Cairo, Giza, Alexandria and Fayoum, plus Nile dinner cruises. Local guide, hotel pickup and WhatsApp confirmation.",
+  "meta.tours.title": "Day Tours, Half-Day Tours & Nile Cruises",
+  "meta.tours.description": "Browse private day tours and half-day tours in Cairo, Giza, Alexandria and Fayoum, plus Nile dinner cruises. Hotel pickup and WhatsApp confirmation.",
+  "meta.blog.title": "Blog | Nile Life Trip",
+  "meta.blog.description": "Travel stories from Egypt: Giza, Cairo, Alexandria and the Nile.",
+  "meta.about.title": "About Us",
+  "meta.about.description": "Nile Life Trip specialises in private day tours, half-day tours and Nile dinner cruises in Cairo, Giza, Alexandria and Fayoum.",
+  "meta.contact.title": "Contact Us",
+  "meta.contact.description": "Message Nile Life Trip on WhatsApp to plan your private day tour in Cairo, Giza, Alexandria or Fayoum, or your Nile dinner cruise.",
+  "meta.gallery.title": "Gallery | Nile Life Trip",
+  "meta.gallery.description": "Photos from our day tours in Giza, Cairo, Alexandria and Nile dinner cruises.",
+  "meta.tourNotFound.title": "Tour not found | Nile Life Trip",
+  "meta.tourNotFound.description": "This tour does not exist.",
+  "common.readTime": "{n} min read",
 };
 
 const es: Dictionary = {
@@ -755,6 +772,22 @@ const es: Dictionary = {
   "notFound.title": "Página no encontrada",
   "notFound.text": "Lo sentimos, esta página no existe.",
   "notFound.backHome": "Volver al inicio",
+  // Metadata (SEO titles/descriptions)
+  "meta.home.title": "Nile Life Trip | Excursiones de un día, medio día y cruceros con cena por el Nilo",
+  "meta.home.description": "Excursiones privadas de un día y medio día en El Cairo, Guiza, Alejandría y Fayún, además de cruceros con cena por el Nilo. Guía local, recogida en el hotel y confirmación por WhatsApp.",
+  "meta.tours.title": "Excursiones de un día, medio día y cruceros por el Nilo",
+  "meta.tours.description": "Explora excursiones privadas de un día y medio día en El Cairo, Guiza, Alejandría y Fayún, además de cruceros con cena por el Nilo. Recogida en el hotel y confirmación por WhatsApp.",
+  "meta.blog.title": "Blog | Nile Life Trip",
+  "meta.blog.description": "Historias de viaje de Egipto: Guiza, El Cairo, Alejandría y el Nilo.",
+  "meta.about.title": "Sobre nosotros",
+  "meta.about.description": "Nile Life Trip se especializa en excursiones privadas de un día, medio día y cruceros con cena por el Nilo en El Cairo, Guiza, Alejandría y Fayún.",
+  "meta.contact.title": "Contáctanos",
+  "meta.contact.description": "Escríbenos por WhatsApp para planificar tu excursión privada de un día en El Cairo, Guiza, Alejandría o Fayún, o tu crucero con cena por el Nilo.",
+  "meta.gallery.title": "Galería | Nile Life Trip",
+  "meta.gallery.description": "Fotos de nuestras excursiones en Guiza, El Cairo, Alejandría y cruceros con cena por el Nilo.",
+  "meta.tourNotFound.title": "Excursión no encontrada | Nile Life Trip",
+  "meta.tourNotFound.description": "Esta excursión no existe.",
+  "common.readTime": "{n} min de lectura",
 };
 
 export const dictionaries: Record<Locale, Dictionary> = { en, es };
@@ -791,7 +824,7 @@ const HERO_SLIDE_TEXT_ES: Record<string, string> = {
     "Ciudadela de Qaitbay, la Corniche y la brisa del Mediterráneo.",
   "Old Cairo on Foot": "El Cairo antiguo a pie",
   "Khan el-Khalili, historic mosques and streets full of stories.":
-    "Jan el-Jalili, mezquitas históricas y calles llenas de historias.",
+    "Khan el-Khalili, mezquitas históricas y calles llenas de historias.",
   "Giza Pyramids Day Tour": es["hero.fallback2.title"],
   "Pyramids, Sphinx and the Valley Temple with a local guide.":
     es["hero.fallback2.subtitle"],
@@ -801,4 +834,35 @@ export function heroSlideText(locale: Locale, text: string | null): string | nul
   if (!text || locale === "en") return text;
   if (locale === "es") return HERO_SLIDE_TEXT_ES[text] ?? text;
   return text;
+}
+
+// "5 min read" stored in DB -> localized. Unknown formats pass through.
+export function readTime(locale: Locale, value: string | null | undefined): string {
+  if (!value) return "";
+  const m = value.match(/(\d+)/);
+  if (!m) return value;
+  return t(locale, "common.readTime", { n: m[1] });
+}
+
+const CATEGORY_NAMES: Record<string, Partial<Record<Locale, string>>> = {
+  Giza: { es: "Guiza" },
+  Cairo: { es: "El Cairo" },
+  Alexandria: { es: "Alejandría" },
+  "Nile Cruise": { es: "Crucero por el Nilo" },
+  Fayoum: { es: "Fayún" },
+  "Dinner Cruise": { es: "Crucero con cena" },
+  Tips: { es: "Consejos" },
+  Food: { es: "Comida" },
+};
+
+export function categoryName(locale: Locale, name: string): string {
+  return CATEGORY_NAMES[name]?.[locale] ?? name;
+}
+
+export function formatDate(locale: Locale, iso: string): string {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return iso;
+  return d.toLocaleDateString(locale === "es" ? "es-ES" : "en-GB", {
+    day: "numeric", month: "short", year: "numeric",
+  });
 }

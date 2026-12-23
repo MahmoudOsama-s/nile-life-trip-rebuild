@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import type { BlogPost } from "../lib/blog";
-import { localePath, t } from "../lib/i18n";
+import { localePath, readTime, t } from "../lib/i18n";
 import { useLocale } from "../lib/i18n-client";
 
 export default function BlogExplorer({ posts }: { posts: BlogPost[] }) {
@@ -39,7 +39,7 @@ export default function BlogExplorer({ posts }: { posts: BlogPost[] }) {
             <span className="absolute left-4 top-4 rounded-full bg-gold px-3 py-1 text-xs font-bold text-nile">{t(locale, "blog.featured")} • {featured.category}</span>
           </div>
           <div className="space-y-3 p-6 md:p-8">
-            <p className="text-xs font-bold tracking-widest text-gold">{t(locale, "blog.latestStory")} • {featured.read_time}</p>
+            <p className="text-xs font-bold tracking-widest text-gold">{t(locale, "blog.latestStory")} • {readTime(locale, featured.read_time)}</p>
             <h2 className="text-3xl font-bold leading-snug text-nile">{featured.title}</h2>
             <p className="text-gray-600">{featured.excerpt}</p>
             <span className="inline-block rounded-full bg-nile px-5 py-2 text-sm font-bold text-sand">{t(locale, "blog.readStory")}</span>
@@ -56,7 +56,7 @@ export default function BlogExplorer({ posts }: { posts: BlogPost[] }) {
             <div className="absolute inset-x-0 bottom-0 p-5">
               <div className="rounded-2xl border border-white/30 bg-white/15 p-4 backdrop-blur-md">
                 <h3 className="text-lg font-bold leading-snug text-white">{post.title}</h3>
-                <p className="mt-1 text-sm text-white/85">{post.read_time}</p>
+                <p className="mt-1 text-sm text-white/85">{readTime(locale, post.read_time)}</p>
               </div>
             </div>
           </Link>

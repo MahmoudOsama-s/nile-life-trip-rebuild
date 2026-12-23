@@ -52,9 +52,9 @@ export default function Header() {
           </div>
         </div>
       </div>
-      <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between gap-4 px-4 py-3 lg:px-8">
+      <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between gap-2 px-3 py-3 sm:gap-4 sm:px-4 lg:px-8">
         <Link href={localePath(locale, "/")} className="flex items-center">
-          <Image src="/logo-light.svg" alt="Nile Life Trip" width={180} height={34} className="h-9 w-auto" priority />
+          <Image src="/logo-light.svg" alt="Nile Life Trip" width={180} height={34} className="h-7 w-auto sm:h-9" priority />
         </Link>
         <nav className="hidden items-center gap-1 lg:flex lg:gap-2">
           {LINKS.map((link) => {
@@ -68,11 +68,11 @@ export default function Header() {
           })}
         </nav>
         <div className="flex items-center gap-2">
-          <button onClick={() => setSearchOpen(true)} aria-label={t(locale, "nav.search")} className="flex h-11 w-11 items-center justify-center rounded-full border border-white/30 bg-nile/60 text-lg backdrop-blur-md hover:text-gold">🔍</button>
+          <button onClick={() => setSearchOpen(true)} aria-label={t(locale, "nav.search")} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/30 bg-nile/60 text-base sm:h-11 sm:w-11 sm:text-lg backdrop-blur-md hover:text-gold">🔍</button>
           <Link href={localePath(locale, "/my-booking")} className="hidden rounded-full border border-white/40 bg-white/15 px-4 py-2 font-bold backdrop-blur-md hover:text-gold lg:inline-block">{t(locale, "nav.myBooking")}</Link>
           <LanguageSwitcher />
         </div>
-        <button onClick={() => setOpen(!open)} aria-label={t(locale, "nav.menu")} aria-expanded={open} className="flex h-11 w-11 flex-col items-center justify-center gap-1.5 rounded-full border border-white/30 bg-nile/60 backdrop-blur-md lg:hidden">
+        <button onClick={() => setOpen(!open)} aria-label={t(locale, "nav.menu")} aria-expanded={open} className="flex h-10 w-10 shrink-0 flex-col items-center sm:h-11 sm:w-11 justify-center gap-1.5 rounded-full border border-white/30 bg-nile/60 backdrop-blur-md lg:hidden">
           <span className={`h-0.5 w-6 bg-sand transition-all ${open ? "translate-y-2 rotate-45" : ""}`} />
           <span className={`h-0.5 w-6 bg-sand transition-all ${open ? "opacity-0" : ""}`} />
           <span className={`h-0.5 w-6 bg-sand transition-all ${open ? "-translate-y-2 -rotate-45" : ""}`} />

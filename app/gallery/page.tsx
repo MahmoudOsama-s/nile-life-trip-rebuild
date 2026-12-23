@@ -12,8 +12,9 @@ export async function generateMetadata() {
       canonical: localePath(locale, "/gallery"),
       languages: { en: "/gallery", es: "/es/gallery", "x-default": "/gallery" },
     },
-    title: "Gallery | Nile Life Trip",
-    description: "Photos from our day tours in Giza, Cairo, Alexandria and Nile dinner cruises.",
+    title: t(locale, "meta.gallery.title"),
+    description: t(locale, "meta.gallery.description"),
+    openGraph: { title: t(locale, "meta.gallery.title"), description: t(locale, "meta.gallery.description") },
   };
 }
 
