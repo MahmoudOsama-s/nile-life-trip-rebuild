@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     alternates: {
       canonical: localePath(locale, `/blog/${slug}`),
-      languages: { en: `/blog/${slug}`, es: `/es/blog/${slug}`, fr: `/fr/blog/${slug}`, ru: `/ru/blog/${slug}`, tr: `/tr/blog/${slug}`, "x-default": `/blog/${slug}` },
+      languages: { en: `/blog/${slug}`, es: `/es/blog/${slug}`, fr: `/fr/blog/${slug}`, ru: `/ru/blog/${slug}`, tr: `/tr/blog/${slug}`, de: `/de/blog/${slug}`, "x-default": `/blog/${slug}` },
     },
     title: post.seo_title ?? `${post.title} | Nile Life Trip Blog`,
     description: post.seo_description ?? post.excerpt,

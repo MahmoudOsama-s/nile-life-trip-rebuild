@@ -2,12 +2,12 @@
 //
 // How it works:
 // - English is the default locale and keeps unprefixed URLs (/, /tours, ...).
-// - Every other locale is prefixed (/es, /fr/tours, /ru, /tr, ...). proxy.ts rewrites
+// - Every other locale is prefixed (/es, /fr/tours, /ru, /tr, /de, ...). proxy.ts rewrites
 //   the prefixed URL to the unprefixed route and sets the `x-locale` request
 //   header, so server components read the locale via getLocale()
 //   (app/lib/i18n-server.ts) and client components derive it from the URL
 //   prefix via useLocale() (app/lib/i18n-client.ts).
-// - Adding a language later (de): add the code to LOCALES,
+// - Adding a language later: add the code to LOCALES,
 //   LOCALE_NAMES and PREFIXED_LOCALES below, add a dictionary with the same
 //   keys, and add the code to the matcher list in proxy.ts. Nothing else.
 //
@@ -15,13 +15,13 @@
 // English until the content-translation phase. Only static UI strings live
 // in these dictionaries.
 
-export const LOCALES = ["en", "es", "fr", "ru", "tr"] as const;
+export const LOCALES = ["en", "es", "fr", "ru", "tr", "de"] as const;
 export type Locale = (typeof LOCALES)[number];
 
 export const DEFAULT_LOCALE: Locale = "en";
 
 // Locales that appear as a URL prefix. English never does.
-export const PREFIXED_LOCALES: Locale[] = ["es", "fr", "ru", "tr"];
+export const PREFIXED_LOCALES: Locale[] = ["es", "fr", "ru", "tr", "de"];
 
 export const LOCALE_NAMES: Record<Locale, string> = {
   en: "English",
@@ -29,6 +29,7 @@ export const LOCALE_NAMES: Record<Locale, string> = {
   fr: "Français",
   ru: "Русский",
   tr: "Türkçe",
+  de: "Deutsch",
 };
 
 export function isLocale(value: string | null | undefined): value is Locale {
@@ -63,12 +64,12 @@ export function localePath(locale: Locale, path: string): string {
 // City/place names as shown in UI chrome (filter cards, badges, headings).
 // Unknown names (e.g. from the database) fall back to the original.
 const PLACE_NAMES: Record<string, Partial<Record<Locale, string>>> = {
-  Cairo: { es: "El Cairo", fr: "Le Caire", ru: "Каир", tr: "Kahire" },
-  Alexandria: { es: "Alejandría", fr: "Alexandrie", ru: "Александрия", tr: "İskenderiye" },
-  "Nile Cruise": { es: "Crucero por el Nilo", fr: "Croisière sur le Nil", ru: "Круиз по Нилу", tr: "Nil turu" },
-  Giza: { es: "Guiza", fr: "Guizeh", ru: "Гиза", tr: "Giza" },
-  Fayoum: { es: "Fayún", fr: "Fayoum", ru: "Файюм", tr: "Fayyum" },
-  "Dinner Cruise": { es: "Crucero con cena", fr: "Croisière-dîner", ru: "Ужин-круиз", tr: "Akşam yemekli Nil turu" },
+  Cairo: { es: "El Cairo", fr: "Le Caire", ru: "Каир", tr: "Kahire", de: "Kairo" },
+  Alexandria: { es: "Alejandría", fr: "Alexandrie", ru: "Александрия", tr: "İskenderiye", de: "Alexandria" },
+  "Nile Cruise": { es: "Crucero por el Nilo", fr: "Croisière sur le Nil", ru: "Круиз по Нилу", tr: "Nil turu", de: "Nilkreuzfahrt" },
+  Giza: { es: "Guiza", fr: "Guizeh", ru: "Гиза", tr: "Giza", de: "Gizeh" },
+  Fayoum: { es: "Fayún", fr: "Fayoum", ru: "Файюм", tr: "Fayyum", de: "Fayyum" },
+  "Dinner Cruise": { es: "Crucero con cena", fr: "Croisière-dîner", ru: "Ужин-круиз", tr: "Akşam yemekli Nil turu", de: "Abendessen-Kreuzfahrt" },
 };
 
 export function placeName(locale: Locale, name: string): string {
@@ -87,7 +88,9 @@ export function whatsappGeneralUrl(locale: Locale): string {
           ? "Здравствуйте, Nile Life Trip! Я нашёл вас на вашем сайте (nilelifetrip.com). Мне нужна помощь в планировании поездки."
           : locale === "tr"
             ? "Merhaba Nile Life Trip, sizi web sitenizden buldum (nilelifetrip.com). Seyahatimi planlamak için yardıma ihtiyacım var."
-            : "Hello Nile Life Trip, I found you on your website (nilelifetrip.com). I need help planning my trip.";
+            : locale === "de"
+              ? "Hallo Nile Life Trip, ich habe Sie gefunden (über Ihre Website nilelifetrip.com). Ich brauche Hilfe bei der Planung meiner Reise."
+              : "Hello Nile Life Trip, I found you on your website (nilelifetrip.com). I need help planning my trip.";
   return `https://wa.me/201226036805?text=${encodeURIComponent(text)}`;
 }
 
@@ -101,7 +104,9 @@ export function whatsappTourUrl(locale: Locale, title: string, price: number): s
           ? `Здравствуйте, Nile Life Trip! Хочу забронировать: ${title} - $${price} (с вашего сайта nilelifetrip.com)`
           : locale === "tr"
             ? `Merhaba Nile Life Trip, rezervasyon yapmak istiyorum: ${title} - $${price} (web siteniz nilelifetrip.com üzerinden)`
-            : `Hello Nile Life Trip, I want to book: ${title} - $${price} (from your website nilelifetrip.com)`;
+            : locale === "de"
+              ? `Hallo Nile Life Trip, ich möchte buchen: ${title} - $${price} (über Ihre Website nilelifetrip.com)`
+              : `Hello Nile Life Trip, I want to book: ${title} - $${price} (from your website nilelifetrip.com)`;
   return `https://wa.me/201226036805?text=${encodeURIComponent(text)}`;
 }
 
@@ -1852,7 +1857,356 @@ const tr: Dictionary = {
   "common.readTime": "{n} dk okuma",
 };
 
-export const dictionaries: Record<Locale, Dictionary> = { en, es, fr, ru, tr };
+const de: Dictionary = {
+  // Header / navigation
+  "nav.home": "Start",
+  "nav.tours": "Touren",
+  "nav.gallery": "Galerie",
+  "nav.blog": "Blog",
+  "nav.contact": "Kontakt",
+  "nav.about": "Über uns",
+  "nav.myBooking": "🎫 Meine Buchung",
+  "nav.search": "Suche",
+  "nav.menu": "Menü",
+  "nav.language": "Sprache",
+  "header.hours": "⏰ Täglich 9–22 Uhr",
+
+  // Footer
+  "footer.tagline": "Ägypten an einem perfekten Tag — private Tagestouren in Kairo, Gizeh und Alexandria sowie Abendessen-Kreuzfahrten auf dem Nil.",
+  "footer.chatWhatsApp": "💬 Per WhatsApp chatten",
+  "footer.payment": "💳 Visa, Mastercard & Barzahlung bei Ankunft",
+  "footer.explore": "Entdecken",
+  "footer.allTours": "Alle Touren",
+  "footer.aboutUs": "Über uns",
+  "footer.contactUs": "Kontakt",
+  "footer.popularTours": "Beliebte Touren",
+  "footer.popular.giza": "Gizeh, Sakkara & Memphis",
+  "footer.popular.alexandria": "Alexandria Tagestour",
+  "footer.popular.cruise": "Abendessen-Kreuzfahrt auf dem Nil",
+  "footer.contact": "Kontakt",
+  "footer.location": "📍 Kairo, Gizeh & Alexandria",
+  "footer.hours": "⏰ Täglich, 9–22 Uhr",
+  "footer.rights": "© 2026 Nile Life Trip — Ägypten an einem perfekten Tag. Alle Rechte vorbehalten.",
+  "footer.nileSunset": "Sonnenuntergang am Nil",
+
+  // Shared
+  "common.browseTours": "Touren ansehen",
+  "common.chatWhatsApp": "Per WhatsApp chatten",
+  "common.details": "Details →",
+  "common.from": "ab",
+  "common.perPerson": "/ Person",
+  "common.topRated": "Top bewertet",
+  "common.tagline": "Ägypten an einem perfekten Tag",
+  "common.close": "Schließen",
+
+  // Hero
+  "hero.eyebrow": "Kairo • Gizeh • Alexandria • Nilkreuzfahrten",
+  "hero.lovedByGuests": "★ 5,0 — Von Gästen geliebt",
+  "hero.guestRating": "Bewertung",
+  "hero.dayToursCruises": "Touren & Kreuzfahrten",
+  "hero.happyGuests": "Zufriedene Gäste",
+  "hero.guideLanguages": "Guide-Sprachen",
+  "hero.slide": "Bild {n}",
+  "hero.previousSlide": "Vorheriges Bild",
+  "hero.nextSlide": "Nächstes Bild",
+  "hero.fallback1.title": "Ägypten an einem perfekten Tag",
+  "hero.fallback1.subtitle": "Private Tagestouren und Abendessen-Kreuzfahrten auf dem Nil, mit lokalem Guide und Bestätigung per WhatsApp.",
+  "hero.fallback2.title": "Tagestour zu den Pyramiden von Gizeh",
+  "hero.fallback2.subtitle": "Pyramiden, Sphinx und Taltempel mit einem lokalen Guide.",
+  "hero.fallback3.title": "Abendessen-Kreuzfahrt auf dem Nil",
+  "hero.fallback3.subtitle": "Abendessen und Show auf dem Nil bei Nacht.",
+  "hero.fallback4.title": "Alexandria Tagestour",
+  "hero.fallback4.subtitle": "Qaitbay-Zitadelle und die Corniche am Meer.",
+
+  // Choose your day
+  "choose.eyebrow": "WÄHLEN SIE IHREN TAG",
+  "choose.title": "Wählen Sie den Tag, den Sie nie vergessen",
+  "choose.subtitle": "Vier Wege, Ägypten an einem perfekten Tag zu erleben — tippen Sie auf ein Foto und starten Sie Ihre Reise.",
+  "choose.explore": "Entdecken →",
+  "choose.giza.title": "Gizeh-Tag",
+  "choose.giza.text": "Pyramiden, Sphinx und Taltempel",
+  "choose.cairo.title": "Kairo-Tag",
+  "choose.cairo.text": "Alt-Kairo, die Zitadelle und Khan el-Khalili",
+  "choose.alexandria.title": "Alexandria-Tag",
+  "choose.alexandria.text": "Qaitbay-Zitadelle und die Corniche am Meer",
+  "choose.cruise.title": "Nilkreuzfahrt",
+  "choose.cruise.text": "Abendessen und Show auf dem Nil bei Nacht",
+
+  // Popular tours
+  "popular.eyebrow": "BELIEBTE TOUREN",
+  "popular.title": "Diese Tage lieben unsere Gäste",
+  "popular.subtitle": "Private Tagestouren und Nilkreuzfahrten, mit lokalem Guide und Bestätigung per WhatsApp.",
+  "popular.imageAlt": "Pyramiden von Gizeh",
+
+  // Gallery
+  "gallery.eyebrow": "GALERIE",
+  "gallery.title": "Ägypten durch die Augen unserer Gäste",
+  "gallery.subtitle": "Tippen Sie auf einen Ort, um alle seine Fotos zu sehen.",
+  "gallery.photosComingSoon": "Fotos folgen bald",
+  "gallery.photoCount": "{count} Fotos",
+  "gallery.photoCountOne": "1 Foto",
+  "gallery.allPhotos": "Alle Fotos",
+  "gallery.placePhotos": "Fotos: {place}",
+  "gallery.backToAll": "← Zurück zu allen Orten",
+  "gallery.noPhotos": "Für diesen Ort gibt es noch keine Fotos.",
+  "gallery.showMore": "Mehr Fotos ({count} übrig)",
+  "gallery.photoAlt": "Galeriefoto",
+
+  // Why us
+  "why.eyebrow": "WARUM NILE LIFE TRIP?",
+  "why.title": "Reisen Sie mit Menschen, die Ägypten lieben",
+  "why.guide.title": "Lokaler Guide, Ihre Sprache",
+  "why.guide.text": "Entdecken Sie Ägypten mit einem lokalen Guide auf Englisch, Spanisch, Französisch, Russisch oder Türkisch.",
+  "why.whatsapp.title": "Bestätigung per WhatsApp",
+  "why.whatsapp.text": "Wir bestätigen Ihre Buchung Schritt für Schritt per WhatsApp.",
+  "why.deposit.title": "Nur eine Anzahlung",
+  "why.deposit.text": "Sie zahlen einen Teil als Anzahlung und den Rest am Tag der Tour.",
+
+  // Booking steps
+  "steps.eyebrow": "SO FUNKTIONIERT DIE BUCHUNG",
+  "steps.title": "In 3 einfachen Schritten buchen",
+  "steps.1.title": "Anfrage senden",
+  "steps.1.text": "Füllen Sie das Buchungsformular auf der Tourenseite aus.",
+  "steps.2.title": "Wir bestätigen per WhatsApp",
+  "steps.2.text": "Wir antworten per WhatsApp und stimmen den Tag mit Ihnen ab.",
+  "steps.3.title": "Anzahlung leisten",
+  "steps.3.text": "Sie überweisen einen Teil als Anzahlung und zahlen den Rest am Tag der Tour.",
+
+  // Reviews (home)
+  "reviews.eyebrow": "DAS SAGEN UNSERE GÄSTE",
+  "reviews.title": "Von unseren Gästen geliebt",
+  "reviews.fromRealGuests": "★ 5,0 — von echten gebuchten Gästen",
+  "reviews.noneYet": "Noch keine Bewertungen — teilen Sie als Erste Ihren Tag.",
+  "reviews.imageAlt": "Abendessen-Kreuzfahrt auf dem Nil",
+
+  // About section (home)
+  "aboutSection.eyebrow": "ÜBER UNS",
+  "aboutSection.title": "Wir zeigen Ihnen Ägypten an einem perfekten Tag",
+  "aboutSection.text": "Ein Tag in Ägypten sollte sich wie eine Geschichte anfühlen, nicht wie eine Checkliste. Wir bringen Sie zu den Pyramiden von Gizeh, in die Straßen von Alt-Kairo, ans Meer von Alexandria und auf eine Abendessen-Kreuzfahrt auf dem Nil — mit einem lokalen Guide, der dieses Land so liebt, wie Sie es lieben werden.",
+  "aboutSection.point1": "✓ Lokale Guides, die jede Geschichte kennen",
+  "aboutSection.point2": "✓ Private Tage, keine vollen Busse",
+  "aboutSection.point3": "✓ Nur Anzahlung, Rest am Tag",
+  "aboutSection.more": "Mehr über uns →",
+
+  // Blog section (home)
+  "blogSection.eyebrow": "AUS UNSEREM BLOG",
+  "blogSection.title": "Geschichten aus Ägypten",
+  "blogSection.viewAll": "Alle Artikel →",
+
+  // FAQ
+  "faq.eyebrow": "FRAGEN?",
+  "faq.title": "Häufige Fragen",
+  "faq.1.q": "Wie buche ich eine Tour?",
+  "faq.1.a": "Füllen Sie das Buchungsformular auf der Tourenseite aus oder schreiben Sie uns per WhatsApp. Wir bestätigen den Tag mit Ihnen und stimmen alle Details ab.",
+  "faq.2.q": "Wie bezahle ich?",
+  "faq.2.a": "Sie überweisen einen Teil als Anzahlung und zahlen den Rest am Tag der Tour. Eine Online-Zahlung ist nicht nötig.",
+  "faq.3.q": "Ist die Tour privat?",
+  "faq.3.a": "Ja, unsere Tagestouren sind privat — nur Sie, Ihre Gruppe und Ihr lokaler Guide.",
+  "faq.4.q": "Was ist im Preis enthalten?",
+  "faq.4.a": "Lokaler Guide, privater Transport und Eintrittskarten sind enthalten. Persönliche Ausgaben und Trinkgelder sind nicht enthalten.",
+  "faq.5.q": "Kann ich mein Buchungsdatum ändern?",
+  "faq.5.a": "Ja, schreiben Sie uns per WhatsApp und wir verschieben Ihre Buchung auf einen anderen Tag, wenn er verfügbar ist.",
+
+  // Contact section (home)
+  "contactSection.eyebrow": "KONTAKT",
+  "contactSection.title": "Planen wir Ihren perfekten Tag",
+  "contactSection.text": "Fragen zu einer Tour oder Kreuzfahrt? Schreiben Sie uns per WhatsApp und wir bestätigen Ihren Tag Schritt für Schritt.",
+  "contactSection.hours": "⏰ Täglich, 9–22 Uhr",
+  "contactSection.location": "📍 Kairo, Gizeh und Alexandria",
+  "contactSection.contactPage": "Kontaktseite →",
+
+  // Final CTA (currently unused on home, kept translated)
+  "finalCta.title": "Bereit für Ihren perfekten Tag?",
+  "finalCta.text": "Stöbern Sie in unseren Touren, wählen Sie Ihren Tag in Ägypten und wir bestätigen alles per WhatsApp.",
+
+  // Search overlay
+  "search.placeholder": "Touren & Geschichten suchen…",
+  "search.close": "Suche schließen",
+  "search.tour": "Tour",
+  "search.blog": "Blog",
+  "search.noResults": "Noch keine Ergebnisse für „{query}“.",
+  "search.typeMore": "Mindestens 2 Buchstaben — z. B. „Gizeh“ oder „Nil“.",
+
+  // Tours page
+  "tours.eyebrow": "UNSERE TOUREN",
+  "tours.title": "Wohin geht es heute?",
+  "tours.subtitle": "Tagestouren in Kairo, Gizeh und Alexandria sowie Abendessen-Kreuzfahrten auf dem Nil — privater Guide, Abholung vom Hotel und Bestätigung per WhatsApp.",
+  "tours.pickCity": "Wählen Sie unten eine Stadt oder nutzen Sie die Filter für Ihren perfekten Tag.",
+  "tours.loadError.title": "Touren konnten nicht geladen werden",
+  "tours.loadError.text": "Bitte versuchen Sie es später erneut.",
+  "tours.imageAlt": "Nilkreuzfahrt bei Sonnenuntergang",
+
+  // Tours filter
+  "filter.giza.text": "Pyramiden & Sphinx",
+  "filter.cairo.text": "Alt-Kairo & Zitadelle",
+  "filter.alexandria.text": "Meer & Geschichte",
+  "filter.cruise.text": "Abendessen auf dem Nil",
+  "filter.fayoum.text": "Wasserfälle & Natur",
+  "filter.tourCount": "{count} Touren",
+  "filter.tourCountOne": "1 Tour",
+  "filter.tapToClear": "Tippen zum Zurücksetzen",
+  "filter.tapToFilter": "Tippen zum Filtern",
+  "filter.destination": "Ziel",
+  "filter.allDestinations": "Alle Ziele",
+  "filter.duration": "Dauer",
+  "filter.any": "Egal",
+  "filter.halfDay": "Halber Tag",
+  "filter.fullDay": "Ganzer Tag",
+  "filter.maxPrice": "Max. Preis: ${price}",
+  "filter.showing": "{shown} von {total} Touren",
+  "filter.showingIn": "{shown} von {total} Touren in {city}",
+  "filter.privateGuidePickup": "Privater Guide • Hotelabholung",
+  "filter.noMatch": "Noch keine Touren für diese Filter. Versuchen Sie einen höheren Max.-Preis oder eine andere Stadt.",
+
+  // Tour details
+  "tour.backToTours": "← Zurück zu den Touren",
+  "tour.notFound": "Tour nicht gefunden",
+  "tour.lovedByGuests": "★ {rating} — Von Gästen geliebt",
+  "tour.aboutThisTour": "ÜBER DIESE TOUR",
+  "tour.included": "Inklusive",
+  "tour.excluded": "Nicht inklusive",
+  "tour.whatsappToBook": "Per WhatsApp buchen",
+  "tour.guideLanguages": "🌍 Guide auf Englisch, Spanisch, Französisch, Russisch & Türkisch",
+  "tour.photo": "Foto {n}",
+
+  // Booking form
+  "booking.title": "Diese Tour buchen",
+  "booking.yourName": "Ihr Name",
+  "booking.whatsappNumber": "WhatsApp-Nummer",
+  "booking.date": "Datum",
+  "booking.guests": "Gäste",
+  "booking.send": "Anfrage senden",
+  "booking.error": "Ihre Buchung konnte nicht gesendet werden. Bitte versuchen Sie es erneut.",
+  "booking.success": "Vielen Dank, {name}! Ihre Buchungsanfrage für {title} am {date} für {guests} Gäste ist eingegangen. Ihr Buchungscode lautet {code} — bewahren Sie ihn auf, um Ihre Reise auf der Seite „Meine Buchung“ zu verfolgen. Wir melden uns per WhatsApp zur Bestätigung.",
+
+  // Review form + list
+  "review.title": "Bewertung schreiben",
+  "review.namePlaceholder": "Ihr Name, wie in Ihrer Buchung",
+  "review.yourRating": "Ihre Bewertung",
+  "review.star": "{n} Stern",
+  "review.stars": "{n} Sterne",
+  "review.commentPlaceholder": "Wie war Ihr Tag?",
+  "review.photoOptional": "Ihr Foto (optional)",
+  "review.send": "Bewertung senden",
+  "review.onlyBooked": "Entschuldigung, nur Gäste, die diese Tour gebucht haben, können eine Bewertung schreiben.",
+  "review.uploadError": "Ihr Foto konnte nicht hochgeladen werden: {message}",
+  "review.sendError": "Ihre Bewertung konnte nicht gesendet werden: {message}",
+  "review.success": "Vielen Dank, {name}! Ihre Bewertung ist eingegangen und wartet auf Freigabe.",
+  "review.listTitle": "Bewertungen",
+  "review.noneYet": "Noch keine Bewertungen.",
+
+  // Blog page
+  "blog.eyebrow": "GESCHICHTEN & REISETIPPS",
+  "blog.title": "Unser Blog",
+  "blog.subtitle": "Reisegeschichten, Tipps und Essen von unseren Tagen in Kairo, Gizeh, Alexandria und auf dem Nil.",
+  "blog.noArticles": "Noch keine Artikel. Fügen Sie Ihren ersten Artikel im Admin-Dashboard hinzu.",
+  "blog.searchPlaceholder": "Geschichten suchen…",
+  "blog.all": "Alle",
+  "blog.noMatch": "Noch keine Artikel für Ihre Suche.",
+  "blog.featured": "Empfohlen",
+  "blog.latestStory": "NEUESTE GESCHICHTE",
+  "blog.readStory": "Geschichte lesen →",
+  "blog.backToBlog": "← Zurück zum Blog",
+  "blog.readyTitle": "Bereit, diese Geschichte zu erleben?",
+  "blog.readyText": "Buchen Sie die Tour hinter diesem Artikel, mit lokalem Guide und Bestätigung per WhatsApp.",
+  "blog.bookThisTour": "Diese Tour buchen →",
+  "blog.sidebarText": "Private Tagestouren und Abendessen-Kreuzfahrten auf dem Nil mit lokalem Guide.",
+  "blog.moreStories": "Weitere Geschichten",
+
+  // About page
+  "about.eyebrow": "ÜBER NILE LIFE TRIP",
+  "about.title": "Ägypten, wie Einheimische es leben",
+  "about.intro": "Nile Life Trip begann mit einer einfachen Idee: Ein Tag in Ägypten sollte sich wie eine Geschichte anfühlen, nicht wie eine Checkliste. Wir bringen Sie zu den Pyramiden von Gizeh, in die Straßen von Alt-Kairo, ans Meer von Alexandria und auf eine Abendessen-Kreuzfahrt auf dem Nil — mit einem lokalen Guide, der dieses Land so liebt, wie Sie es lieben werden.",
+  "about.contactUs": "Kontakt",
+  "about.howItWorks": "SO FUNKTIONIERT ES",
+  "about.fourSteps": "Ihr Tag in vier Schritten",
+  "about.step1.title": "Schreiben Sie uns per WhatsApp",
+  "about.step1.text": "Nennen Sie uns Ihr Datum, Ihre Gruppengröße und Ihren Wunschtag. Wir antworten täglich von 9 bis 22 Uhr Kairoer Zeit.",
+  "about.step2.title": "Alles vorab klären",
+  "about.step2.text": "Klarer Preis, privater Guide und Abholung vom Hotel in Kairo oder Gizeh. Zur Bestätigung zahlen Sie nur eine Anzahlung, den Rest am Tag.",
+  "about.step3.title": "Ihr Guide empfängt Sie",
+  "about.step3.text": "Ein lokaler Guide, der hier geboren ist, empfängt Sie an Ihrem Hotel — keine vollen Busse, keine Eile, Ihr Tag in Ihrem Tempo.",
+  "about.step4.title": "Den perfekten Tag erleben",
+  "about.step4.text": "Pyramiden, Alt-Kairo, Alexandria oder eine Abendessen-Kreuzfahrt auf dem Nil, mit WhatsApp-Support von der ersten Nachricht bis zum letzten Stopp.",
+  "about.photo.nile": "Der Nil",
+  "about.photo.cairoDays": "Tage in Kairo",
+
+  // Contact page + form
+  "contact.eyebrow": "KONTAKT",
+  "contact.title": "Planen wir Ihren perfekten Tag",
+  "contact.subtitle": "Fragen zu einer Tour oder Kreuzfahrt? Schreiben Sie uns per WhatsApp und wir bestätigen Ihren Tag Schritt für Schritt.",
+  "contact.whatsappTitle": "💬 WhatsApp — am schnellsten",
+  "contact.whatsappText": "Chatten Sie mit uns, nennen Sie Datum und Gruppengröße, und wir bestätigen Ihre Tour.",
+  "contact.whereTitle": "📍 Wo wir unterwegs sind",
+  "contact.whereText": "Tagestouren in Kairo, Gizeh und Alexandria sowie Abendessen-Kreuzfahrten auf dem Nil in Kairo. Abholung von Ihrem Hotel in Kairo oder Gizeh.",
+  "contact.whenTitle": "⏰ Wann wir antworten",
+  "contact.whenText": "Täglich, 9–22 Uhr (Kairoer Zeit). Per WhatsApp antworten wir meist innerhalb einer Stunde.",
+  "contact.browseTours": "Touren ansehen →",
+  "contactForm.title": "Nachricht senden",
+  "contactForm.name": "Ihr Name",
+  "contactForm.whatsapp": "WhatsApp-Nummer",
+  "contactForm.message": "Ihre Nachricht — Datum, Gruppengröße, Fragen...",
+  "contactForm.send": "Nachricht senden",
+  "contactForm.replyNote": "Wir antworten per WhatsApp und E-Mail.",
+  "contactForm.error": "Ihre Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es per WhatsApp.",
+  "contactForm.success": "Vielen Dank, {name}! Ihre Nachricht ist eingegangen. Wir antworten bald.",
+  "contactForm.tour.giza": "Tagestour Pyramiden von Gizeh",
+  "contactForm.tour.cairo": "Tour durch Alt-Kairo",
+  "contactForm.tour.alexandria": "Alexandria Tagestour",
+  "contactForm.tour.cruise": "Abendessen-Kreuzfahrt auf dem Nil",
+  "contactForm.tour.other": "Etwas anderes",
+
+  // Gallery page
+  "galleryPage.title": "Ägypten durch die Augen unserer Gäste",
+  "galleryPage.subtitle": "Echte Momente aus Gizeh, Kairo, Alexandria und vom Nil. Tippen Sie auf einen Ort für seine Fotos.",
+  "galleryPage.imageAlt": "Hafen von Alexandria",
+
+  // My Booking page
+  "myBooking.eyebrow": "MEINE BUCHUNG",
+  "myBooking.title": "Ihre Reise, Schritt für Schritt",
+  "myBooking.subtitle": "Geben Sie Ihren Buchungscode ODER Ihre WhatsApp-Nummer ein — eines genügt — um Reisedetails, Anzahlung und Restbetrag zu sehen.",
+  "myBooking.code": "Buchungscode",
+  "myBooking.or": "— ODER —",
+  "myBooking.whatsapp": "WhatsApp-Nummer",
+  "myBooking.searching": "Suche läuft…",
+  "myBooking.show": "Buchung anzeigen",
+  "myBooking.enterOne": "Geben Sie Ihren Buchungscode oder Ihre WhatsApp-Nummer ein — eines genügt.",
+  "myBooking.notFound": "Wir konnten keine Buchung mit diesem Code oder dieser Nummer finden. Prüfen Sie die Eingabe und versuchen Sie es erneut, oder schreiben Sie uns per WhatsApp.",
+  "myBooking.guests": "{count} Gäste",
+  "myBooking.codeLabel": "Code",
+  "myBooking.total": "Gesamt",
+  "myBooking.depositPaid": "Anzahlung gezahlt",
+  "myBooking.leftToPay": "Restbetrag",
+  "myBooking.carComing": "🚗 Ihr Auto ist losgefahren und kommt zu Ihnen. Bitte seien Sie am Abholpunkt Ihres Hotels bereit.",
+  "myBooking.status.pending": "⏳ Wartet auf Bestätigung",
+  "myBooking.status.confirmed": "✅ Bestätigt",
+  "myBooking.status.car_on_way": "🚗 Ihr Auto ist unterwegs",
+  "myBooking.status.completed": "🎉 Reise abgeschlossen",
+  "myBooking.status.cancelled": "❌ Storniert",
+
+  // 404
+  "notFound.title": "Seite nicht gefunden",
+  "notFound.text": "Entschuldigung, diese Seite existiert nicht.",
+  "notFound.backHome": "Zurück zur Startseite",
+  // Metadata (SEO titles/descriptions)
+  "meta.home.title": "Nile Life Trip | Tagestouren, Halbtagestouren & Nil-Abendkreuzfahrten",
+  "meta.home.description": "Private Tages- und Halbtagestouren in Kairo, Gizeh, Alexandria und Fayyum sowie Abendessen-Kreuzfahrten auf dem Nil. Lokaler Guide, Hotelabholung und Bestätigung per WhatsApp.",
+  "meta.tours.title": "Tagestouren, Halbtagestouren & Nilkreuzfahrten",
+  "meta.tours.description": "Private Tages- und Halbtagestouren in Kairo, Gizeh, Alexandria und Fayyum sowie Abendessen-Kreuzfahrten auf dem Nil entdecken. Hotelabholung und Bestätigung per WhatsApp.",
+  "meta.blog.title": "Blog | Nile Life Trip",
+  "meta.blog.description": "Reisegeschichten aus Ägypten: Gizeh, Kairo, Alexandria und der Nil.",
+  "meta.about.title": "Über uns",
+  "meta.about.description": "Nile Life Trip ist spezialisiert auf private Tages- und Halbtagestouren sowie Abendessen-Kreuzfahrten auf dem Nil in Kairo, Gizeh, Alexandria und Fayyum.",
+  "meta.contact.title": "Kontakt",
+  "meta.contact.description": "Schreiben Sie Nile Life Trip per WhatsApp und planen Sie Ihre private Tagestour in Kairo, Gizeh, Alexandria oder Fayyum oder Ihre Abendessen-Kreuzfahrt auf dem Nil.",
+  "meta.gallery.title": "Galerie | Nile Life Trip",
+  "meta.gallery.description": "Fotos von unseren Tagestouren in Gizeh, Kairo und Alexandria sowie von Abendessen-Kreuzfahrten auf dem Nil.",
+  "meta.tourNotFound.title": "Tour nicht gefunden | Nile Life Trip",
+  "meta.tourNotFound.description": "Diese Tour existiert nicht.",
+  "common.readTime": "{n} Min. Lesezeit",
+};
+
+export const dictionaries: Record<Locale, Dictionary> = { en, es, fr, ru, tr, de };
 
 // Translate a key, falling back to English, then to the key itself.
 // Supports {placeholder} interpolation.
@@ -1946,12 +2300,31 @@ const HERO_SLIDE_TEXT_TR: Record<string, string> = {
     tr["hero.fallback2.subtitle"],
 };
 
+const HERO_SLIDE_TEXT_DE: Record<string, string> = {
+  "See Egypt in One Perfect Day": de["hero.fallback1.title"],
+  "Private day tours and Nile dinner cruises, with a local guide and WhatsApp confirmation.":
+    de["hero.fallback1.subtitle"],
+  "Nile Dinner Cruise": de["hero.fallback3.title"],
+  "Dinner, music and Cairo lights reflecting on the Nile.":
+    "Abendessen, Musik und die Lichter Kairos, die sich im Nil spiegeln.",
+  "Alexandria Day Tour": de["hero.fallback4.title"],
+  "Qaitbay Citadel, the Corniche and the Mediterranean breeze.":
+    "Qaitbay-Zitadelle, die Corniche und die Meeresbrise des Mittelmeers.",
+  "Old Cairo on Foot": "Alt-Kairo zu Fuß",
+  "Khan el-Khalili, historic mosques and streets full of stories.":
+    "Khan el-Khalili, historische Moscheen und Straßen voller Geschichten.",
+  "Giza Pyramids Day Tour": de["hero.fallback2.title"],
+  "Pyramids, Sphinx and the Valley Temple with a local guide.":
+    de["hero.fallback2.subtitle"],
+};
+
 export function heroSlideText(locale: Locale, text: string | null): string | null {
   if (!text || locale === "en") return text;
   if (locale === "es") return HERO_SLIDE_TEXT_ES[text] ?? text;
   if (locale === "fr") return HERO_SLIDE_TEXT_FR[text] ?? text;
   if (locale === "ru") return HERO_SLIDE_TEXT_RU[text] ?? text;
   if (locale === "tr") return HERO_SLIDE_TEXT_TR[text] ?? text;
+  if (locale === "de") return HERO_SLIDE_TEXT_DE[text] ?? text;
   return text;
 }
 
@@ -1964,14 +2337,14 @@ export function readTime(locale: Locale, value: string | null | undefined): stri
 }
 
 const CATEGORY_NAMES: Record<string, Partial<Record<Locale, string>>> = {
-  Giza: { es: "Guiza", fr: "Guizeh", ru: "Гиза", tr: "Giza" },
-  Cairo: { es: "El Cairo", fr: "Le Caire", ru: "Каир", tr: "Kahire" },
-  Alexandria: { es: "Alejandría", fr: "Alexandrie", ru: "Александрия", tr: "İskenderiye" },
-  "Nile Cruise": { es: "Crucero por el Nilo", fr: "Croisière sur le Nil", ru: "Круиз по Нилу", tr: "Nil turu" },
-  Fayoum: { es: "Fayún", fr: "Fayoum", ru: "Файюм", tr: "Fayyum" },
-  "Dinner Cruise": { es: "Crucero con cena", fr: "Croisière-dîner", ru: "Ужин-круиз", tr: "Akşam yemekli Nil turu" },
-  Tips: { es: "Consejos", fr: "Conseils", ru: "Советы", tr: "İpuçları" },
-  Food: { es: "Comida", fr: "Gastronomie", ru: "Кухня", tr: "Yemek" },
+  Giza: { es: "Guiza", fr: "Guizeh", ru: "Гиза", tr: "Giza", de: "Gizeh" },
+  Cairo: { es: "El Cairo", fr: "Le Caire", ru: "Каир", tr: "Kahire", de: "Kairo" },
+  Alexandria: { es: "Alejandría", fr: "Alexandrie", ru: "Александрия", tr: "İskenderiye", de: "Alexandria" },
+  "Nile Cruise": { es: "Crucero por el Nilo", fr: "Croisière sur le Nil", ru: "Круиз по Нилу", tr: "Nil turu", de: "Nilkreuzfahrt" },
+  Fayoum: { es: "Fayún", fr: "Fayoum", ru: "Файюм", tr: "Fayyum", de: "Fayyum" },
+  "Dinner Cruise": { es: "Crucero con cena", fr: "Croisière-dîner", ru: "Ужин-круиз", tr: "Akşam yemekli Nil turu", de: "Abendessen-Kreuzfahrt" },
+  Tips: { es: "Consejos", fr: "Conseils", ru: "Советы", tr: "İpuçları", de: "Tipps" },
+  Food: { es: "Comida", fr: "Gastronomie", ru: "Кухня", tr: "Yemek", de: "Essen" },
 };
 
 export function categoryName(locale: Locale, name: string): string {
@@ -1981,7 +2354,7 @@ export function categoryName(locale: Locale, name: string): string {
 export function formatDate(locale: Locale, iso: string): string {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return iso;
-  return d.toLocaleDateString(locale === "es" ? "es-ES" : locale === "fr" ? "fr-FR" : locale === "ru" ? "ru-RU" : locale === "tr" ? "tr-TR" : "en-GB", {
+  return d.toLocaleDateString(locale === "es" ? "es-ES" : locale === "fr" ? "fr-FR" : locale === "ru" ? "ru-RU" : locale === "tr" ? "tr-TR" : locale === "de" ? "de-DE" : "en-GB", {
     day: "numeric", month: "short", year: "numeric",
   });
 }
