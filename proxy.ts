@@ -3,14 +3,14 @@ import type { NextRequest } from "next/server";
 
 // Locale routing (Next.js 16 proxy convention; middleware.ts is deprecated).
 //
-// English is unprefixed (/, /tours). Prefixed locales (/es, /es/tours) are
+// English is unprefixed (/, /tours). Prefixed locales (/es, /fr/tours) are
 // rewritten to the unprefixed route so the browser URL keeps the prefix,
 // while the `x-locale` request header tells server components which locale
 // to render. A `locale` cookie remembers the visitor's last language.
 //
-// To add a language (fr/ru/tr/de): add its code to PREFIXED_LOCALES here
+// To add a language (ru/tr/de): add its code to PREFIXED_LOCALES here
 // and in app/lib/i18n.ts, plus its dictionary there.
-const PREFIXED_LOCALES = ["es"];
+const PREFIXED_LOCALES = ["es", "fr"];
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;

@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   },
   robots: { index: true, follow: true },
   alternates: {
-    languages: { en: "/", es: "/es", "x-default": "/" },
+    languages: { en: "/", es: "/es", fr: "/fr", "x-default": "/" },
   },
 };
 

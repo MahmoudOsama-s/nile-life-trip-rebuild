@@ -9,7 +9,7 @@ export async function generateMetadata() {
   return {
     alternates: {
       canonical: localePath(locale, "/contact"),
-      languages: { en: "/contact", es: "/es/contact", "x-default": "/contact" },
+      languages: { en: "/contact", es: "/es/contact", fr: "/fr/contact", "x-default": "/contact" },
     },
     title: t(locale, "meta.contact.title"),
     description: t(locale, "meta.contact.description"),

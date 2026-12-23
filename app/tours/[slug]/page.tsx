@@ -33,7 +33,7 @@ export async function generateMetadata({
   return {
     alternates: {
       canonical: localePath(locale, `/tours/${slug}`),
-      languages: { en: `/tours/${slug}`, es: `/es/tours/${slug}`, "x-default": `/tours/${slug}` },
+      languages: { en: `/tours/${slug}`, es: `/es/tours/${slug}`, fr: `/fr/tours/${slug}`, "x-default": `/tours/${slug}` },
     },
     title: localized.seo_title ?? `${localized.title} | Nile Life Trip`,
     description: localized.seo_description ?? localized.description,

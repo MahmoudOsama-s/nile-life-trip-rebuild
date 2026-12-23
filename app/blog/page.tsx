@@ -10,7 +10,7 @@ export async function generateMetadata() {
   return {
     alternates: {
       canonical: localePath(locale, "/blog"),
-      languages: { en: "/blog", es: "/es/blog", "x-default": "/blog" },
+      languages: { en: "/blog", es: "/es/blog", fr: "/fr/blog", "x-default": "/blog" },
     },
     title: t(locale, "meta.blog.title"),
     description: t(locale, "meta.blog.description"),
